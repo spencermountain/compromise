@@ -33,7 +33,7 @@ const convert = (target, fn) => function (n) {
 const api = function (View) {
   class Verbs extends View {
     parse(n) {
-      return this.getNth(n).map(parseVerb)
+      return this.getNth(n).map(vb => parseVerb(vb, true))
     }
     json(opts, n) {
       const m = this.getNth(n)

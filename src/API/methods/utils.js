@@ -41,13 +41,18 @@ const utils = {
     return this.none()
   },
   /** */
-  first: function () {
-    return this.eq(0)
+  first: function (n = 1) {
+    if (!(n >= 1)) {
+      return this.none()
+    }
+    return this.slice(0, n)
   },
   /** */
-  last: function () {
-    const n = this.fullPointer.length - 1
-    return this.eq(n)
+  last: function (n = 1) {
+    if (!(n >= 1)) {
+      return this.none()
+    }
+    return this.slice(-n)
   },
 
   /** grab term[0] for every match */

@@ -12,7 +12,7 @@ const api = function (View) {
   class Nouns extends View {
 
     parse(n) {
-      return this.getNth(n).map(parseNoun, [])
+      return this.getNth(n).map(m => parseNoun(m, true), [])
     }
 
     json(n) {

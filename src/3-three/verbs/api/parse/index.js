@@ -1,5 +1,6 @@
 import getRoot from './root.js'
 import getAdverbs from './adverbs.js'
+import { cloneSelection } from '../../../_lib.js'
 
 const getAuxiliary = function (vb, root) {
   const parts = vb.splitBefore(root)
@@ -26,8 +27,9 @@ const getPhrasal = function (root) {
   }
 }
 
-const parseVerb = function (view) {
-  const vb = view.clone()
+// full: copy the whole document, for views that parse() hands to the caller
+const parseVerb = function (view, full) {
+  const vb = full ? view.clone() : cloneSelection(view)
   vb.contractions().expand()
   const root = getRoot(vb)
   const res = {

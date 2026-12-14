@@ -1,11 +1,11 @@
 import parseVerb from './parse/index.js'
 import getGrammar from './parse/grammar/index.js'
 import { infinitive } from './conjugate/inflect.js'
-import { toArray } from '../../_lib.js'
+import { toArray, cloneSelection } from '../../_lib.js'
 
 const toJSON = function (vb) {
   const parsed = parseVerb(vb)
-  vb = vb.clone().toView()
+  vb = cloneSelection(vb).toView()
   const info = getGrammar(vb, parsed)
   return {
     root: parsed.root.text(),

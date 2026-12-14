@@ -304,8 +304,8 @@ import nlp from 'compromise/one'
 let doc = nlp("Wayne's World, party time")
 let data = doc.json()
 /* [{
-  normal:"wayne's world party time",
-    terms:[{ text: "Wayne's", normal: "wayne" },
+  text:"Wayne's World, party time",
+    terms:[{ text: "Wayne's", normal: "wayne's" },
       ...
       ]
   }]
@@ -354,7 +354,7 @@ import nlp from 'compromise/two'
 
 let doc = nlp("Wayne's World, party time")
 let str = doc.match('#Possessive #Noun').text()
-// "Wayne's World"
+// "Wayne's World,"
 ```
 
 <div align="right">
@@ -407,7 +407,7 @@ import nlp from 'compromise/three'
 
 let doc = nlp("Wayne's World, party time")
 let str = doc.people().normalize().text()
-// "wayne"
+// "Wayne's"
 ```
 
 <div align="right">
@@ -437,7 +437,7 @@ doc.money().json()
 /*[{
     text: '$4.09CAD',
     terms: [ [Object] ],
-    number: { prefix: '$', num: 4.09, suffix: 'cad'}
+    money: { currency: 'CAD', num: 4.09 }
   }
 ]*/
 ```

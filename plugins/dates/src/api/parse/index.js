@@ -12,7 +12,7 @@ const parse = function (doc, context) {
   }
   // the implied duration of 'after june 2nd'
   context.punt ||= { weeks: 2 }
-  context.today ||= spacetime.now(context.timezone)
+  context.today ??= spacetime.now(context.timezone)
   context.today = spacetime(context.today, context.timezone)
 
   doc = normalize(doc)

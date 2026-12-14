@@ -242,7 +242,9 @@ declare class View {
   /** alias for .remove() */
   delete: (match?: Matchable | AgreeOptions, opts?: AgreeOptions) => View
   /** search and replace match with new content */
-  replace: (from: string | View, to?: string | View | ReplaceCallback, keep?: ReplaceWithProps | boolean) => View
+  replace(to: ReplaceCallback, unused?: undefined, keep?: ReplaceWithProps | boolean): View
+  replace(from: Matchable, to: string | View | ReplaceCallback, keep?: ReplaceWithProps | boolean): View
+  replace(from: string | View, to?: string | View | ReplaceCallback, keep?: ReplaceWithProps | boolean): View
   /** substitute-in new content */
   replaceWith: (to: string | View | ReplaceCallback, keep?: ReplaceWithProps | boolean) => View
 

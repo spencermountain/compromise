@@ -1,3 +1,5 @@
+import { makeFastOr } from '../_fastOr.js'
+
 // add all inflections of this verb/noun/adjective
 const inflect = function (token, world, kind, fallback) {
   const { all } = world.methods.two.transform[kind] || {}
@@ -43,7 +45,7 @@ const inflectRoot = function (regs, world) {
         choices = choices.filter(str => str)
         if (choices.length > 0) {
           token.operator = 'or'
-          token.fastOr = new Set(choices)
+          token.fastOr = makeFastOr(choices)
         }
       } else {
         // if no compromise/two, drop down into 'machine' lookup

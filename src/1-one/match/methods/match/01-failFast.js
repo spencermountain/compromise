@@ -1,6 +1,8 @@
+import { hasFastOr } from '../_fastOr.js'
+
 const anyIntersection = function (setA, setB) {
   for (const elem of setB) {
-    if (setA.has(elem)) {
+    if (hasFastOr(setA, elem)) {
       return true
     }
   }

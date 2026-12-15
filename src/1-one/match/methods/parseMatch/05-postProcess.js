@@ -1,3 +1,5 @@
+import { makeFastOr } from '../_fastOr.js'
+
 // a bracket split from its term by a space - '[ a b ]' or '[<name> a]'
 const isBare = token => token.groupStart !== token.groupEnd &&
   Object.keys(token).every(k => k === 'group' || k === 'groupStart' || k === 'groupEnd')
@@ -76,10 +78,7 @@ const doFastOrMode = function (tokens) {
         return false
       })
       if (shouldPack === true) {
-        token.fastOr = new Set()
-        token.choices.forEach(block => {
-          token.fastOr.add(block[0].word)
-        })
+        token.fastOr = makeFastOr(token.choices.map(block => block[0].word))
         delete token.choices
       }
     }

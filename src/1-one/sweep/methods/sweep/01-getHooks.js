@@ -12,12 +12,16 @@ const getIndexed = function (set, index, hookOrder, terms) {
     }
     for (let i = 0; i < bucket.length; i += 1) {
       const entry = bucket[i]
+      let id = entry
+      if (typeof entry.order === 'number') {
+        id = entry.order
+      }
       // Single-bucket entries cannot be encountered twice. Older nets fall back.
       if (entry.single !== true) {
-        if (seen.has(entry)) {
+        if (seen.has(id)) {
           continue
         }
-        seen.add(entry)
+        seen.add(id)
       }
       if (!canMatch(entry.rule, set, terms, entry.needs)) {
         continue

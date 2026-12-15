@@ -23,6 +23,19 @@ const doesMatch = function (full, m) {
   return full[1] <= m[1] && m[2] <= full[2]
 }
 
+const mergeMatches = function (matches) {
+  const res = []
+  matches.forEach(ptr => {
+    const prev = res[res.length - 1]
+    if (prev && ptr[1] < prev[2]) {
+      res[res.length - 1] = [ptr[0], prev[1], Math.max(prev[2], ptr[2])]
+      return
+    }
+    res.push(ptr)
+  })
+  return res
+}
+
 const splitAll = function (full, m) {
   const byN = indexN(m)
   const res = []
@@ -36,6 +49,7 @@ const splitAll = function (full, m) {
     }
     // ensure matches are in-order
     matches = matches.sort((a, b) => a[1] - b[1])
+    matches = mergeMatches(matches)
     // start splitting our left-to-right
     let carry = ptr
     matches.forEach((p, i) => {

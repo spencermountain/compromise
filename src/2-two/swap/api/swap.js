@@ -42,6 +42,7 @@ const swap = function (from, to, tag) {
   if (!m.has('#Verb') && !m.has('#NN') && !m.has('#Adv') && !m.has('#Adj')) {
     return this
   }
+  this.uncache()
   const ptrs = []
   m.forEach(one => {
     let out = one

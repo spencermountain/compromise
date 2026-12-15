@@ -1,4 +1,5 @@
 import symbols from './currencies.js'
+import { cloneSelection } from '../../_lib.js'
 // iso codes are not tagged as currencies
 const codes = '(cad|usd)'
 const currencyMatch = '(#Currency|cad|usd)'
@@ -21,7 +22,7 @@ const decimalName = (word, world) => {
 const qualifier = value => value.text().match(/(?:^|[^a-z])(cad|usd)(?=$|[^a-z])/i)?.[1].toUpperCase() || ''
 
 const unit = value => {
-  const m = value.clone()
+  const m = cloneSelection(value)
   let name = m.match('#Currency').not(codes).first().nouns().toSingular().text('normal')
   // Pounds can be tagged as measurement units.
   if (!name) {

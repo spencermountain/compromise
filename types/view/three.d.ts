@@ -143,13 +143,16 @@ export interface NumberParse {
   isMoney?: boolean
 }
 
+/** accepted unit names for Numbers.isUnit() */
+export type NumberUnitInput = string | number | readonly (string | number)[] | Readonly<Record<string, boolean>>
+
 export interface Numbers extends View {
   /** grab the parsed number */
   parse: (n?: number) => NumberParse[]
   /** grab the parsed number */
   get: (n?: number) => number | number[]
   /** grab 'kilos' from `25 kilos' */
-  // units: () => View
+  units: () => View
   /** return only ordinal numbers */
   /** drop matches that do not parse to a usable number */
   isValid: () => View
@@ -157,7 +160,7 @@ export interface Numbers extends View {
   /** return only cardinal numbers */
   isCardinal: () => View
   /** return only numbers with the given unit(s), like 'km' */
-  isUnit: (units: string | string[] | object) => View
+  isUnit: (units?: NumberUnitInput) => this
   /** convert number to `5` or `5th` */
   toNumber: () => View
   /** add commas, or nicer formatting for numbers */
@@ -206,7 +209,7 @@ export interface MoneyJson {
   [key: string]: unknown
 }
 
-export interface Money extends Omit<Numbers, 'parse' | 'toOrdinal' | 'toCardinal' | 'toFraction' | 'toPercentage' | 'toDecimal'> {
+export interface Money extends Omit<Numbers, 'parse' | 'isUnit' | 'toOrdinal' | 'toCardinal' | 'toFraction' | 'toPercentage' | 'toDecimal'> {
   parse: (n?: number) => MoneyValue[]
   get: (n?: number) => number[]
   json: {
@@ -220,7 +223,7 @@ export interface Money extends Omit<Numbers, 'parse' | 'toOrdinal' | 'toCardinal
   isValid: () => this
   isOrdinal: () => this
   isCardinal: () => this
-  isUnit: (units: string | string[] | object) => this
+  isUnit: (units?: NumberUnitInput) => this
   clone: (shallow?: boolean) => this
   filter: (fn: (m: this, i: number) => boolean) => this
   numbers: (n?: number, opts?: object) => Numbers

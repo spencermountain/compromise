@@ -81,3 +81,8 @@ const cjsMode: VerboseMode = 'tagger'
 nlp.verbose(cjsMode)
 // @ts-expect-error verbose mode is misspelled
 nlp.verbose('taggr')
+
+import type { NumberUnitInput } from 'compromise/view/three'
+const cjsUnitInput: NumberUnitInput = ['kg', 12] as const
+const cjsUnitNumbers: import('compromise/view/three').Numbers = doc.numbers().isUnit(cjsUnitInput)
+cjsUnitNumbers.units().text()

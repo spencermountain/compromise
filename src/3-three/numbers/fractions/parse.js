@@ -1,5 +1,6 @@
 const endS = /s$/
 import parseText from '../numbers/parse/toNumber/index.js'
+import { cloneSelection } from '../../_lib.js'
 
 // just using .toNumber() again may risk an infinite-loop
 const parseNumber = function (m) {
@@ -125,7 +126,7 @@ const round = n => {
 }
 
 const parseFraction = function (m) {
-  m = m.clone()
+  m = cloneSelection(m)
   const res = named(m) || slashForm(m) || nOutOfN(m) || compoundOrdinal(m) || nOrinalth(m) || oneNth(m) || null
   if (res !== null) {
     // do the math

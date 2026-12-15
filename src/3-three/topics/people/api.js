@@ -1,5 +1,5 @@
 import select from '../../_select.js'
-import keepClass, { jsonWith } from '../../_lib.js'
+import keepClass, { jsonWith, cloneSelection } from '../../_lib.js'
 import find from './find.js'
 import parse from './parse.js'
 import gender from './gender.js'
@@ -16,7 +16,7 @@ const addMethod = function (View) {
     json(n) {
       return jsonWith(this, n, 'person', p => {
         // read the names from a copy, without its possessive - "Biden's" → 'biden'
-        const tmp = p.clone()
+        const tmp = cloneSelection(p)
         tmp.possessives().strip()
         const parsed = parse(tmp)
         return {

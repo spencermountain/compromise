@@ -1,4 +1,5 @@
 const MAX_LEN = 250// ¯\_(ツ)_/¯
+const MAX_AHEAD = 5
 
 // support unicode variants?
 // https://stackoverflow.com/questions/13535172/list-of-all-unicodes-open-close-brackets
@@ -10,17 +11,25 @@ const mergeParens = function (splits) {
     const split = splits[i]
     const m = split.match(hasOpen)
     if (m !== null && m.length === 1) {
-      // look at next sentence, for closing parenthesis
-      if (splits[i + 1] && splits[i + 1].length < MAX_LEN) {
-        const m2 = splits[i + 1].match(hasClosed)
-        if (m2 !== null && m.length === 1 && !hasOpen.test(splits[i + 1])) {
-          // merge in 2nd sentence
-          splits[i] += splits[i + 1]
-          arr.push(splits[i])
-          splits[i + 1] = ''
-          i += 1
-          continue
+      // look ahead for the closing parenthesis
+      let toAdd = ''
+      let merged = false
+      for (let n = i + 1; n < splits.length && n - i <= MAX_AHEAD; n += 1) {
+        toAdd += splits[n]
+        if (toAdd.length >= MAX_LEN || hasOpen.test(splits[n])) {
+          break
         }
+        const m2 = splits[n].match(hasClosed)
+        if (m2 !== null && m2.length === 1) {
+          splits[i] += toAdd
+          arr.push(splits[i])
+          i = n
+          merged = true
+          break
+        }
+      }
+      if (merged) {
+        continue
       }
     }
     arr.push(splits[i])

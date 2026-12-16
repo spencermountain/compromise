@@ -115,6 +115,10 @@ declare class View {
   toView: (pointer: Pointer | null) => View
   /** create a new document */
   fromText: (text: string) => View
+  /** store term ids so the current pointers follow moved terms */
+  harden: () => this
+  /** drop stored term ids so the current pointers stay at their indexes */
+  soften: () => this
   /** .docs [alias] */
   termList: () => Term[]
 
@@ -351,6 +355,8 @@ declare class View {
   freeze: () => this
   /** allow current tags to be changed [default] */
   unfreeze: () => this
+  /** return each run of neighbouring frozen terms as one match */
+  isFrozen: () => View
 
   /** quick find for an array of string matches */
   lookup: (trie: object | string[], opts?: object) => View

@@ -146,8 +146,14 @@ declare class View {
   // Accessors
   /** split-up results by each individual term */
   terms: (n?: number) => View
-  /** grab a specific named capture group */
-  groups: (name?: string) => View | Groups
+  /** grab all capture groups */
+  groups(): { [name: string]: View }
+  /** numbers index unnamed capture groups in order (named groups are skipped) */
+  groups(name: number): View
+  /** grab a named capture group; an empty name returns all groups */
+  groups<Name extends string>(name: Name): string extends Name ? View | Groups : Name extends '' ? { [name: string]: View } : View
+  /** legacy signature retained for utility-type compatibility */
+  groups(name?: string | number): View | Groups
   /** use only the nth result */
   eq: (n: number) => View
   /** use only the first result(s) */

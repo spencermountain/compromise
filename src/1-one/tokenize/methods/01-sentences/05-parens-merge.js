@@ -10,7 +10,7 @@ const mergeParens = function (splits) {
   for (let i = 0; i < splits.length; i += 1) {
     const split = splits[i]
     const m = split.match(hasOpen)
-    if (m !== null && m.length === 1) {
+    if (m !== null && m.length === 1 && split.match(hasClosed) === null) {
       // look ahead for the closing parenthesis
       let toAdd = ''
       let merged = false

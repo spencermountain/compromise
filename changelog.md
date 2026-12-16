@@ -17,7 +17,23 @@ While all _Major_ releases should be reviewed, our only _large_ releases are **v
 
 #### 14.21.1 [Dec 2026]
 
+- **[fix]** - .wrap() runtime-error #1367
+- **[fix]** - .html() issue #1294
+- **[fix]** - .json() options #1299 #1337
+- **[fix]** - number-parsing issues #1333 #1373
+- **[fix]** - date-parsing issues #1314 #1309 #1342 #1344 #1355
+- **[fix]** - sweep issues #1291 #1361 #1363
+- **[fix]** - contractions issues #1321 #1316
+- **[fix]** - inflection-agreement issue #1370
+- **[fix]** - tagger issue #1296
+- **[fix]** - .swap() fixes #1318 #1313
 - **[fix]** - .wrap() runtime error #1367
+- **[fix]** - .union/difference issues #1289 #1329 #1359
+- **[fix]** - types improvements by @leninworld
+- **[change]** - pairing for quotations/parentheses #1327 #1349 #1372
+- **[change]** - return-format edge-cases #1325 #1323 #1351 #1365
+- **[perf]** - .clone() optimisations #1356 #1366
+- **[new]** - `.determiners()`
 
 #### 14.21.0 [Nov 2026]
 

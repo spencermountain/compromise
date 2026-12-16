@@ -5,17 +5,17 @@ catalogMode: prefer
 
 # Shared versions for the root library and maintained plugins.
 catalog:
-  '@types/node': ^26.6.10
-  '@rollup/plugin-node-resolve': '16.0.3'
-  '@rollup/plugin-terser': '1.0.2'
-  'rollup': 4.68.8
+  '@types/node': ^26.6.12
+  '@rollup/plugin-node-resolve': 16.1.0
+  '@rollup/plugin-terser': 1.1.0
+  'rollup': 4.71.1
   'rollup-plugin-filesize-check': '2.0.1'
   'tap-dancer': '0.4.4'
   'tape': 5.11.0
   'cross-env': '10.1.0'
   'nlp-corpus': '4.4.0'
-  'efrt': '2.9.0'
-  eslint: 10.15.0
+  'efrt': 2.9.1
+  eslint: 10.17.0
   mdast-util-from-markdown: ^2.1.0
   mdast-util-to-markdown: ^2.2.3
   micromark-extension-gfm-table: ^2.1.2
@@ -42,5 +42,10 @@ minimumReleaseAgeExclude:
   - suffix-thumb@6.1.0
 
 overrides:
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+  glob@<=14.0.5: ^14.0.6
   glob@>=9.0.0 <=14.0.1: ^14.0.2
+  minimatch@>=11.0.6 <=11.0.9: ^11.0.10
   minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  semver@>=6.0.0 <6.3.2: ^6.3.2
+  terser@>=5.0.0 <5.51.3: ^5.51.3

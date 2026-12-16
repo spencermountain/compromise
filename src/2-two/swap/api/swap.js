@@ -1,8 +1,17 @@
 import swapVerb from './swap-verb.js'
 
-const swapNoun = function (m, lemma) {
+const swapNoun = function (m, from, lemma) {
   let str = lemma
-  if (m.has('#Plur')) {
+  const terms = m.termList()
+  let isGerund = false
+  if (terms.length === 1 && m.has('%Noun|Gerund%')) {
+    const conjugate = m.methods.two.transform.verb.conjugate
+    isGerund = terms[0].normal === conjugate(from.toLowerCase().trim(), m.model).Gerund
+    if (isGerund) {
+      str = conjugate(lemma, m.model).Gerund
+    }
+  }
+  if (!isGerund && m.has('#Plur')) {
     const toPlural = m.methods.two.transform.noun.toPlural
     str = toPlural(lemma, m.model)
   }
@@ -49,7 +58,7 @@ const swap = function (from, to, tag) {
     if (one.has('#Verb')) {
       out = swapVerb(one, to)
     } else if (one.has('#NN')) {
-      out = swapNoun(one, to)
+      out = swapNoun(one, from, to)
     } else if (one.has('#Adv')) {
       out = swapAdverb(one, to)
     } else if (one.has('#Adj')) {

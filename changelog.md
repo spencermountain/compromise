@@ -15,6 +15,10 @@ While all _Major_ releases should be reviewed, our only _large_ releases are **v
 - **[fix]** - @hasHyphen on internal hyphens
 -->
 
+#### 14.21.1 [Dec 2026]
+
+- **[fix]** - .wrap() runtime error #1367
+
 #### 14.21.0 [Nov 2026]
 
 - **[fix]** - doc.debug() runtime error

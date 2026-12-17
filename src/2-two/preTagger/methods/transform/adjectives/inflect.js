@@ -27,19 +27,20 @@ const toSuperlative = (adj, model) => {
   return doubled(adj, 'est', modelToSuperlative(adj, model))
 }
 // ...and undo the doubling when going back to the root (saddest -> sad,
-// not sadd). only when the model left a doubled final consonant behind.
-const undoubled = (form, suffix, root) => {
+// not sadd). only undo consonants that CVC doubling makes, and keep
+// roots the lexicon already knows (dullest -> dull, odder -> odd).
+const undoubled = (form, suffix, root, model) => {
   const stem = form.slice(0, -suffix.length)
-  if (root === stem && /(.)\1$/.test(stem) && cvc.test(stem.slice(0, -1))) {
+  if (root === stem && /([bdgmnprt])\1$/.test(stem) && cvc.test(stem.slice(0, -1)) && !model.one.lexicon[stem]) {
     return stem.slice(0, -1)
   }
   return root
 }
 const fromComparative = (adj, model) => {
-  return undoubled(adj, 'er', modelFromComparative(adj, model))
+  return undoubled(adj, 'er', modelFromComparative(adj, model), model)
 }
 const fromSuperlative = (adj, model) => {
-  return undoubled(adj, 'est', modelFromSuperlative(adj, model))
+  return undoubled(adj, 'est', modelFromSuperlative(adj, model), model)
 }
 
 export {

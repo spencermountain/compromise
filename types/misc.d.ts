@@ -246,6 +246,13 @@ export interface Net {
 
 export type ParsedMatch = object[]
 
+/** compressed word graph returned by buildTrie() and accepted by View.lookup() */
+export interface Trie {
+  goNext: Array<{ [word: string]: number } | undefined>
+  endAs: Array<number[] | null | undefined>
+  failTo: Array<number | undefined>
+}
+
 export interface VerboseOptions {
   word?: string
   pattern?: string

@@ -1,4 +1,4 @@
-import type { Lexicon, Plugin, TypeaheadOptions, VerboseMode, VerboseOptions, matchOptions, Match, Net, World } from './misc.d.ts'
+import type { Lexicon, Plugin, TagMap, TypeaheadOptions, VerboseMode, VerboseOptions, matchOptions, Match, Net, World } from './misc.d.ts'
 import type View from './view/three.d.ts'
 
 /** parse a given text */
@@ -41,7 +41,7 @@ declare namespace nlp {
   /**  current semver version of the library */
   export const version: string
   /** connect new tags to tagset graph */
-  export function addTags<T extends object>(this: T, tags: object): T
+  export function addTags<T extends object, S extends TagMap<S>>(this: T, tags: S): T
   /** add new words to internal lexicon */
   export function addWords(words: Lexicon, isFrozen?: boolean): void
   /** turn a list of words into a searchable graph */

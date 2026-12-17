@@ -115,6 +115,35 @@ export interface Lexicon {
   [key: string]: string
 }
 
+/** one tag's inheritance, exclusions, and aliases */
+export interface TagDefinition {
+  is?: string | null
+  /** @deprecated Alias of is; only truthy values override is, so null cannot clear it. */
+  isA?: string
+  not?: string | readonly string[] | null
+  /** @deprecated Alias of not; only truthy values override not, so [] replaces it. */
+  notA?: string | readonly string[]
+  also?: string | readonly string[] | null
+  alias?: string | null
+  aliases?: string | null | readonly (string | null | undefined)[]
+  /** Ignored on input; children are rebuilt from is and also. */
+  children?: string | readonly string[] | null
+}
+
+/** preserve a caller's tag-map shape while checking each definition */
+export type TagMap<S> = {
+  [K in keyof S]: unknown extends S[K]
+    ? S[K]
+    : S[K] extends (...args: any[]) => any
+      ? S[K]
+      : TagDefinition | null | undefined
+}
+
+/** tag names mapped to their definitions */
+export interface TagSet {
+  [tag: string]: TagDefinition | null | undefined
+}
+
 /** constructable View class handed to plugin api() callbacks */
 export interface PluginView<V = View> {
   new (...args: any[]): V

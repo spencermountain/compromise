@@ -1,4 +1,4 @@
-import type { Lexicon, Plugin, TagMap, TypeaheadOptions, VerboseMode, VerboseOptions, matchOptions, Match, Net, ParsedMatch, World } from './misc.d.ts'
+import type { Lexicon, Plugin, TagMap, TypeaheadOptions, VerboseMode, VerboseOptions, matchOptions, Match, Net, ParsedMatch, Trie, World } from './misc.d.ts'
 import type View from './view/one.d.ts'
 
 /** parse a given text */
@@ -39,7 +39,7 @@ declare namespace nlp {
   /** add new words to internal lexicon */
   export function addWords(words: Lexicon, isFrozen?: boolean): void
   /** turn a list of words into a searchable graph */
-  export function buildTrie(words: string[]): object
+  export function buildTrie(words: readonly string[]): Trie
   /** compile a set of match objects to a more optimized form */
   export function buildNet(matches: Match[]): Net
   /** add words to the autoFill dictionary */

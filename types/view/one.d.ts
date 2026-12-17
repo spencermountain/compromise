@@ -10,6 +10,7 @@ import type {
   Term,
   Net,
   ParsedMatch,
+  Trie,
   TextFormat,
   TextOptions,
 } from '../misc.d.ts'
@@ -364,8 +365,12 @@ declare class View {
   /** return each run of neighbouring frozen terms as one match */
   isFrozen: () => View
 
-  /** quick find for an array of string matches */
-  lookup: (trie: object | string[], opts?: object) => View
+  /** quick find for a compiled trie or one or more string matches */
+  lookup: {
+    (trie: Trie | string | readonly string[], opts?: object): View
+    /** @deprecated Pass a Trie from buildTrie() or an array of strings. */
+    (trie: object, opts?: object): View
+  }
   /** assume any type-ahead prefixes */
   autoFill: () => View
 }

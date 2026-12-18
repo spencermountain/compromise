@@ -33,6 +33,7 @@ While all _Major_ releases should be reviewed, our only _large_ releases are **v
 - **[change]** - pairing for quotations/parentheses #1327 #1349 #1372
 - **[change]** - return-format edge-cases #1325 #1323 #1351 #1365
 - **[perf]** - .clone() optimisations #1356 #1366
+- **[fix]** - adjective conjugation fixes #1382
 - **[new]** - `.determiners()`
 
 #### 14.21.0 [Nov 2026]

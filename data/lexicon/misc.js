@@ -4,6 +4,13 @@ export default {
   farther: 'Comparative',
   fewer: 'Comparative',
   earlier: 'Superlative',
+  briskest: 'Superlative',
+  campest: 'Superlative',
+  cheerfulest: 'Superlative',
+  farthest: 'Superlative',
+  lightest: 'Superlative',
+  trimmest: 'Superlative',
+  untruest: 'Superlative',
 
   unless: 'Condition',
   lest: 'Condition',

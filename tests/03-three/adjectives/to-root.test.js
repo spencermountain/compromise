@@ -16,6 +16,25 @@ test('adjective root transformation', t => {
     t.equal(doc.has('#Comparative'), false, here + 'remove comparative tag')
     t.equal(doc.has('#Superlative'), false, here + 'remove superlative tag')
   }
+  // roots that really end in a double consonant keep it,
+  // CVC-doubled forms undo the doubling
+  for (const [input, expected] of [
+    ['duller', 'dull'], ['dullest', 'dull'],
+    ['fuller', 'full'], ['fullest', 'full'],
+    ['taller', 'tall'], ['tallest', 'tall'],
+    ['smaller', 'small'], ['smallest', 'small'],
+    ['stiffer', 'stiff'], ['stiffest', 'stiff'],
+    ['shriller', 'shrill'], ['shrillest', 'shrill'],
+    ['odder', 'odd'], ['oddest', 'odd'],
+    ['sadder', 'sad'], ['saddest', 'sad'],
+    ['redder', 'red'], ['reddest', 'red'],
+    ['dimmer', 'dim'], ['dimmest', 'dim'],
+    ['funner', 'fun'], ['funnest', 'fun'],
+  ]) {
+    const tag = input.endsWith('est') ? 'Superlative' : 'Comparative'
+    const res = nlp(input).tag(tag).adjectives().conjugate()[0] || {}
+    t.equal(res.Adjective, expected, here + input + ' root')
+  }
   const doc = nlp('a colder and snowier day')
   doc.adjectives().toRoot(1)
   t.equal(doc.text(), 'a colder and snowy day', 'select an adjective by index')

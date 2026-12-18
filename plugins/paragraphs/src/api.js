@@ -64,9 +64,7 @@ const api = function (View) {
       return this.update(res)
     }
     forEach(fn) {
-      this.views.forEach(p => {
-        p.forEach(fn)
-      })
+      this.views.forEach(fn)
       return this
     }
     map(fn) {

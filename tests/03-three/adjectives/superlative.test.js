@@ -72,7 +72,9 @@ test('.toSuperlative():', function (t) {
     // ['secure', 'securest'],
     ['strong', 'strongest'],
     ['quick', 'quickest'],
-
+    ['sad', 'saddest'],
+    ['red', 'reddest'],
+    ['dim', 'dimmest'],
   ]
   arr.forEach(a => {
     const doc = nlp(a[0])

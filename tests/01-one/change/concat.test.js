@@ -68,3 +68,44 @@ test('concat doc :', function (t) {
   t.equal(a.length, 3, here + 'have 3 mutable')
   t.end()
 })
+
+test('concat string after selection :', function (t) {
+  let doc = nlp('One. Two. Three.')
+  doc.eq(1).concat('New.')
+  t.equal(doc.text(), 'One. Two. New. Three.', here + 'middle sentence')
+
+  doc = nlp('One. Two. Three.')
+  doc.eq(2).concat('New.')
+  t.equal(doc.text(), 'One. Two. Three. New.', here + 'last sentence')
+
+  doc = nlp('One. Two.')
+  doc.eq(0).concat('New.')
+  t.equal(doc.text(), 'One. New. Two.', here + 'first sentence')
+
+  doc = nlp('One. Two. Three.')
+  doc.match('two').concat('New.')
+  t.equal(doc.text(), 'One. Two. New. Three.', here + 'match inside sentence')
+
+  doc = nlp('One. Two. Three.')
+  doc.eq(1).concat('New. Newer.')
+  t.deepEqual(doc.out('array'), ['One.', 'Two.', 'New.', 'Newer.', 'Three.'], here + 'multiple sentences')
+  t.equal(doc.match('new newer').found, false, here + 'insert remains separate sentences')
+  t.equal(doc.match('new').found, true, here + 'inserted sentence is matchable')
+
+  doc = nlp('One. Two. Three.')
+  doc.eq(2).concat(doc.eq(0)).concat('New.')
+  t.equal(doc.text(), 'One. Two. Three. New.', here + 'after the last sentence of an unordered view')
+
+  doc = nlp('One.\nTwo.')
+  doc.eq(0).concat('New.')
+  t.equal(doc.text(), 'One.\nNew. Two.', here + 'keep newline separator')
+
+  doc = nlp('One. Two.')
+  doc.eq(0).concat('New.\n')
+  t.equal(doc.text(), 'One. New.\nTwo.', here + 'keep trailing input whitespace')
+
+  doc = nlp('One. Two.')
+  doc.eq(0).concat('')
+  t.equal(doc.text(), 'One. Two.', here + 'empty string')
+  t.end()
+})

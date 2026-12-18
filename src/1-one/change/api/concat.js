@@ -38,8 +38,21 @@ export default {
         this.document = this.document.concat(more.document)
       } else {
         // if we are in the middle, this is actually a splice operation
-        const ptrs = this.fullPointer
-        const at = ptrs.at(-1)[0]
+        const at = Math.max(...this.fullPointer.map(ptr => ptr[0])) + 1
+        if (more.document.length > 0) {
+          const end = this.document[at - 1]
+          const last = end.at(-1)
+          if (!/\s/.test(last.post)) {
+            last.post += ' '
+          }
+          if (at < this.document.length) {
+            const moreEnd = more.document.at(-1)
+            const moreLast = moreEnd.at(-1)
+            if (!/\s/.test(moreLast.post)) {
+              moreLast.post += ' '
+            }
+          }
+        }
         this.document.splice(at, 0, ...more.document)
       }
       // put the docs

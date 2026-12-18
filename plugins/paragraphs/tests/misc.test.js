@@ -63,3 +63,29 @@ Second paragraph! Oh yeah! my friends`
 
   t.end()
 })
+
+test('paragraph-forEach', function (t) {
+  const doc = nlp('First sentence. Second sentence.\n\nThird sentence.').paragraphs()
+  const seen = []
+  const returned = doc.forEach((p, i) => {
+    seen.push([i, p.text()])
+  })
+  t.deepEqual(seen, [
+    [0, 'First sentence. Second sentence.'],
+    [1, 'Third sentence.'],
+  ], here + 'visits each paragraph with its index')
+  t.equal(returned, doc, here + 'returns same paragraphs object')
+
+  const single = []
+  nlp('One sentence. Another sentence.').paragraphs().forEach((p, i) => {
+    single.push([i, p.text()])
+  })
+  t.deepEqual(single, [[0, 'One sentence. Another sentence.']], here + 'single paragraph')
+
+  const empty = []
+  nlp('').paragraphs().forEach((p, i) => {
+    empty.push([i, p.text()])
+  })
+  t.deepEqual(empty, [], here + 'empty text')
+  t.end()
+})

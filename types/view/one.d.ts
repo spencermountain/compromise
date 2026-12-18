@@ -43,6 +43,9 @@ export type SortCallback = {
   callback(a: View, b: View): number
 }['callback']
 
+/** format each matched selection for wrap() or an object-form out() */
+export type WrapMatches<V> = { [match: string]: (match: V) => string | number }
+
 export type NormalizePreset = 'light' | 'medium' | 'heavy'
 
 /** normalize steps to run; a listed key runs even when its value is false */
@@ -316,6 +319,7 @@ declare class View {
   out(format: 'json'): JsonResult[]
   out(format: 'offset' | 'offsets'): (JsonResult & { offset: JsonOffset })[]
   out(format: 'debug'): this
+  out(format: WrapMatches<this>): string
   out(format: object): string
   out(format?: 'text' | 'normal' | 'root' | 'machine' | 'reduced' | 'hash' | 'md5' | 'spec' | 'best-tag'): string
   /** a format only known at run time keeps the old `any` */
@@ -323,8 +327,9 @@ declare class View {
   out(format?: outMethods): any
   /** produce an html string */
   html: (toHighlight: object) => string
-  /** produce an html string */
-  wrap: (matches: object) => string
+  /** wrap matches with custom output functions */
+  wrap(matches: WrapMatches<this>): string
+  wrap(matches: object): string
 
   // ### Pointers
   /** return all matches without duplicates */

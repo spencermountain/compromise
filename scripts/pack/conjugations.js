@@ -11,10 +11,6 @@ const packConjugations = () => {
       opts.reverse = false
     }
     const model = learn(pairs[key], opts)
-    if (key === 'Superlative') {
-      // Accept both forms while keeping far → furthest.
-      model.rev.farthest = 'far'
-    }
     packed[key] = compress(model)
   })
   return packed

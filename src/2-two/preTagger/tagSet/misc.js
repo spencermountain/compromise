@@ -37,6 +37,10 @@ export default {
   Comparable: {
     is: Adj,
   },
+  NonComparable: {
+    is: Adj,
+    not: [Comp, 'Superlative'],
+  },
   Comparative: {
     aliases: [null, 'Comp', 'JJR', 'AJC'],
     is: Adj,

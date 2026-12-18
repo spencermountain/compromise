@@ -89,7 +89,8 @@ const expandVariable = function (switchWords, model) {
   //add first tag as an assumption for each variable word
   Object.keys(switchWords).forEach(w => {
     const name = switchWords[w]
-    words[w] = switchDefaults[name]
+    // Preserve a more specific adjective tag on ambiguous words.
+    words[w] = lex[w] === 'NonComparable' ? lex[w] : switchDefaults[name]
     // Plural actors keep their actor reading until a verb clue wins.
     if (name === ActorVerb) {
       const plural = toPlural(w, model)

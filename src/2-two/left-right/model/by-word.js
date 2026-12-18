@@ -85,6 +85,12 @@ const rules = {
     // [so] he
     '_ #NN -> #Conj',
   ],
+  // cleaner than before
+  'cleaner|lighter|fitter|stranger': [
+    '^ _ than -> #Comp',
+    '(#Verb|#Adv|#Noun|#Pron|much|even) _ than -> #Comp',
+  ],
+  further: '_ than -> #Comp',
   // [way] hotter
   // [way] over
   way: '_ (#Comp|#Adj) -> #Adv',

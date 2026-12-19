@@ -41,6 +41,22 @@ test('concat string to document - input whitespace :', function (t) {
   doc.concat('\nTwo.')
   t.equal(doc.text(), 'One.\nTwo.', here + 'leading newline in input')
 
+  doc = nlp('Nice work 😀\n')
+  doc.concat('Thanks.')
+  t.equal(doc.text(), 'Nice work 😀\nThanks.', here + 'emoji before newline')
+
+  doc = nlp('Nice work :)\n')
+  doc.concat('Thanks.')
+  t.equal(doc.text(), 'Nice work :)\nThanks.', here + 'emoticon before newline')
+
+  doc = nlp('Nice work.')
+  doc.concat('\n😀 Thanks.')
+  t.equal(doc.text(), 'Nice work.\n😀 Thanks.', here + 'newline before emoji')
+
+  doc = nlp('Salt &\n')
+  doc.concat('Pepper.')
+  t.equal(doc.text(), 'Salt &\nPepper.', here + 'ampersand before newline')
+
   doc = nlp([{ terms: [] }])
   t.doesNotThrow(() => doc.concat('Two.'), here + 'empty last sentence')
   t.end()

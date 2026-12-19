@@ -35,10 +35,12 @@ export default {
       const more = this.fromText(input)
       // easy concat
       if (!this.found || !this.ptrs) {
-        // add a space, unless either side has one
+        // inspect full terms, as symbols can contain whitespace
         const last = (this.document.at(-1) || []).at(-1)
         const first = (more.document[0] || [])[0]
-        if (last && first && !/\s/.test(last.post) && !/^\s/.test(first.pre)) {
+        const before = last && last.pre + last.text + last.post
+        const after = first && first.pre + first.text
+        if (last && first && !/\s$/.test(before) && !/^\s/.test(after)) {
           last.post += ' '
         }
         this.document = this.document.concat(more.document)

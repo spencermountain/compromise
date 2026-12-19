@@ -4,7 +4,7 @@
   (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.compromiseParagraphs = factory());
 })(this, (function () { 'use strict';
 
-  var version = '0.3.0';
+  var version = '0.3.1';
 
   const concatDoc = function (paragraphs, cb) {
     let ptrs = [];

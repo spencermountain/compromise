@@ -1,6 +1,10 @@
 <!-- #### [Unreleased]
-- **[fix]** - #1268 -"8:30 this evening"
 -->
+
+### 3.13.0 [Dec 2026]
+
+- **[fix]** - #1268 -"8:30 this evening"
+- **[update]** - dependencies
 
 ### 3.12.0 [Nov 2026]
 

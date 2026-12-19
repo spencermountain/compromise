@@ -33,10 +33,13 @@ catalog:
   hast-util-format: ^1.1.0
   eslint-plugin-regexp: 3.3.3
   eslint-plugin-redos: ^4.6.2
-  vttpeg: ^0.0.6
+  vttpeg: ^0.1.0
   typescript: 7.1.2
 
 linkWorkspacePackages: false
 
 overrides:
   glob@<=14.0.5: ^14.0.6
+
+minimumReleaseAgeExclude:
+  - vttpeg@0.1.0

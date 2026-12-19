@@ -5740,7 +5740,7 @@
 
   ];
 
-  var version = '3.12.0';
+  var version = '3.13.0';
 
   /* eslint-disable no-console */
 

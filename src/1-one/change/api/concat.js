@@ -35,6 +35,12 @@ export default {
       const more = this.fromText(input)
       // easy concat
       if (!this.found || !this.ptrs) {
+        // add a space, unless either side has one
+        const last = (this.document.at(-1) || []).at(-1)
+        const first = (more.document[0] || [])[0]
+        if (last && first && !/\s/.test(last.post) && !/^\s/.test(first.pre)) {
+          last.post += ' '
+        }
         this.document = this.document.concat(more.document)
       } else {
         // if we are in the middle, this is actually a splice operation

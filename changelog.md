@@ -18,10 +18,10 @@ While all _Major_ releases should be reviewed, our only _large_ releases are **v
 - **[fix]** - inflection-agreement issue #1370 #1376 #1386
 - **[fix]** - tagger issue #1296
 - **[fix]** - .swap() fixes #1318 #1313 #1379
-- **[fix]** - .wrap() runtime error #1367
 - **[fix]** - .union/difference issues #1289 #1329 #1359
 - **[fix]** - types improvements by @leninworld
 - **[fix]** - adjective conjugation fixes #1382
+- **[fix]** - improved punctuation-agreement in .concat() #1391
 - **[perf]** - .clone() optimisations #1356 #1366
 - **[change]** - pairing for quotations/parentheses #1327 #1349 #1372
 - **[change]** - return-format edge-cases #1325 #1323 #1351 #1365

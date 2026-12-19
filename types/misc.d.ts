@@ -38,9 +38,15 @@ export interface Term {
   pre: string
   post: string
   normal: string
+  /** expanded word of a contraction (inserted terms have empty text), also set by typeahead and contract() */
+  implicit?: string
+  /** looser normalized form used for matching, usually set only when it differs from normal */
+  machine?: string
 
   // in /two
   tags?: Set<string>
+  /** base form from compute('root'), only when it differs from normal */
+  root?: string
   index?: [n?: number, start?: number]
   id?: string
   chunk?: string

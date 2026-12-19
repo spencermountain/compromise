@@ -365,6 +365,23 @@
     'late at night': '11:00pm'
   };
 
+  // 'q1 next year', 'christmas last year' - the year a trailing relative year points at
+  const relativeYear = function (doc, context) {
+    const m = doc.match('[<rel>(this|next|last|current)] year$');
+    if (!m.found) {
+      return null
+    }
+    const rel = m.groups('rel').text('reduced');
+    const year = context.today.year();
+    if (rel === 'next') {
+      return year + 1
+    }
+    if (rel === 'last') {
+      return year - 1
+    }
+    return year
+  };
+
   const minMap = {
     quarter: 15,
     half: 30,
@@ -473,6 +490,19 @@
     timeStr = timeStr.replace(/^12 (noon|midnight)$/, '$1');
     if (Object.hasOwn(knownTimes, timeStr)) {
       return { result: knownTimes[timeStr], m: time }
+    }
+    // commas are removed from reduced text, so read this clock shape from raw text
+    const commaTime = time.text().match(/^([0-9]{1,2}),([0-9]{2}) ?(am|pm)$/i);
+    if (commaTime) {
+      const hour = Number(commaTime[1]);
+      const minute = Number(commaTime[2]);
+      if (hour >= 1 && hour <= 12 && minute <= 59) {
+        s = s.hour(hour);
+        s = s.startOf('hour');
+        s = s.minute(minute);
+        s = s.ampm(commaTime[3].toLowerCase());
+        return { result: s.time(), m: time }
+      }
     }
     if (isImpossible(timeStr)) {
       return { result: null, m: time, invalid: true }
@@ -2283,9 +2313,12 @@
       return null
     }
     let year = context.today.year();
-    const hasYear = m.groups('year').found;
+    let hasYear = m.groups('year').found;
     if (hasYear) {
       year = Number(m.groups('year').text('reduced')) || year;
+    } else if (relativeYear(doc, context)) {
+      year = relativeYear(doc, context);
+      hasYear = true;
     }
     // "new year's eve" is listed as 'new years eve'
     const str = m.groups('holiday').text('reduced').replace(/'s\b/g, 's');
@@ -2383,6 +2416,8 @@
         if (num) {
           s = s.year(num);
         }
+      } else if (relativeYear(doc, context)) {
+        s = s.year(relativeYear(doc, context));
       }
       const unit = new Season(s, null, context);
       if (unit.d.isValid() === true) {
@@ -2398,6 +2433,8 @@
       if (m.groups('year').found) {
         const year = Number(m.groups('year').text()) || context.today.year();
         s = s.year(year);
+      } else if (relativeYear(doc, context)) {
+        s = s.year(relativeYear(doc, context));
       }
       const unit = new Quarter(s, null, context);
       if (unit.d.isValid() === true) {
@@ -2412,6 +2449,8 @@
       if (m.groups('year').found) {
         const year = Number(m.groups('year').text()) || context.today.year();
         s = s.year(year);
+      } else if (relativeYear(doc, context)) {
+        s = s.year(relativeYear(doc, context));
       }
       const unit = new Quarter(s, null, context);
       if (unit.d.isValid() === true) {
@@ -3632,6 +3671,10 @@
         const duration = unit.text('implicit');
         start = start.applyShift({ [duration]: min.numbers().get()[0] });
         end = end.applyShift({ [duration]: max.numbers().get()[0] });
+        // 'inclusive' counts the last unit in full - to the day before the next one
+        if (context.inclusive) {
+          end = end.applyShift({ [duration]: 1 }).applyShift({ day: -1 });
+        }
 
         return {
           start: start,
@@ -3653,6 +3696,10 @@
         const duration = unit.text('implicit');
         start = start.applyShift({ [duration]: -max.numbers().get()[0] });
         end = end.applyShift({ [duration]: -min.numbers().get()[0] });
+        // 'inclusive' counts the first unit in full - from the day after the one before
+        if (context.inclusive) {
+          start = start.applyShift({ [duration]: -1 }).applyShift({ day: 1 });
+        }
 
         return {
           start: start,
@@ -4117,7 +4164,7 @@
     }
     // the implied duration of 'after june 2nd'
     context.punt ||= { weeks: 2 };
-    context.today ||= Xt.now(context.timezone);
+    context.today ??= Xt.now(context.timezone);
     context.today = Xt(context.today, context.timezone);
 
     doc = normalize(doc);
@@ -4341,6 +4388,15 @@
   };
 
   const quickDate = function (view, str) {
+    // keep year-sized numbers on the existing parser
+    if (typeof str === 'number' && Number.isFinite(str) && Math.abs(str) >= 10000) {
+      let timezone = view.opts && view.opts.timezone;
+      if (timezone === false) {
+        timezone = 'UTC';
+      }
+      const d = Xt(str, timezone);
+      return d.isValid() ? d : null
+    }
     const tmp = view.fromText(str);
     const found = parse$2(tmp, view.opts)[0];
     if (!found || !found.start || !found.start.d) {

@@ -6,15 +6,6 @@ compromise uses semver, and pushes to npm and github frequently
 
 While all _Major_ releases should be reviewed, our only _large_ releases are **v6** in 2016 **v12** in 2019 and **v14** in 2022. Others have been mostly incremental.
 
-<!--
-#### [unreleased]
-
-- **[new]** - `compromise/shared` + quickSplit/left-right
-- **[fix]** - more support for root matching in {lemma/pos} form
-- **[fix]** - OR logic and fuzzy-matches in sweep()
-- **[fix]** - @hasHyphen on internal hyphens
--->
-
 #### 14.21.1 [Dec 2026]
 
 - **[fix]** - .wrap() runtime-error #1367
@@ -30,11 +21,11 @@ While all _Major_ releases should be reviewed, our only _large_ releases are **v
 - **[fix]** - .wrap() runtime error #1367
 - **[fix]** - .union/difference issues #1289 #1329 #1359
 - **[fix]** - types improvements by @leninworld
+- **[fix]** - adjective conjugation fixes #1382
+- **[perf]** - .clone() optimisations #1356 #1366
 - **[change]** - pairing for quotations/parentheses #1327 #1349 #1372
 - **[change]** - return-format edge-cases #1325 #1323 #1351 #1365
-- **[perf]** - .clone() optimisations #1356 #1366
-- **[fix]** - adjective conjugation fixes #1382
-- **[new]** - `.determiners()`
+- **[new]** - `.determiners()` method
 
 #### 14.21.0 [Nov 2026]
 

@@ -6,6 +6,11 @@ compromise uses semver, and pushes to npm and github frequently
 
 While all _Major_ releases should be reviewed, our only _large_ releases are **v6** in 2016 **v12** in 2019 and **v14** in 2022. Others have been mostly incremental.
 
+#### 0.1.1 [Dec 2026]
+
+- **[fix]** - types
+- **[update]** - dependencies
+
 #### 0.1.0 [Oct 2026]
 
 - **[fix]** - #1188 find stale payloads by term id

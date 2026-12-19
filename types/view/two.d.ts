@@ -7,6 +7,8 @@ interface Two extends View {
   contract: () => this
   /** Average measure of tag confidence */
   confidence: () => number
+  /** rerun the part-of-speech tagger (uncaches and unfreezes the view) */
+  tagger: () => this
   /** smart-replace root forms */
   swap: (fromLemma: string, toLemma: string, guardTag?: string) => Two
 }

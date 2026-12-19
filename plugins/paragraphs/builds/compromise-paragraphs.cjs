@@ -4,15 +4,7 @@
   (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.compromiseParagraphs = factory());
 })(this, (function () { 'use strict';
 
-  var version = '0.3.0';
-
-  const concatArr = function (views, fn) {
-    const arr = [];
-    views.forEach(m => {
-      arr.push(m[fn]());
-    });
-    return arr
-  };
+  var version = '0.3.1';
 
   const concatDoc = function (paragraphs, cb) {
     let ptrs = [];
@@ -51,8 +43,14 @@
         // each view trims its trailing whitespace, so re-separate the paragraphs
         return this.views.map(m => m.text(fmt)).filter(str => str).join('\n\n')
       }
-      json() {
-        return concatArr(this.views, 'json')
+      json(n) {
+        // a number picks a paragraph, like view.json(n) picks a sentence
+        const opts = typeof n === 'number' ? undefined : n;
+        const res = this.views.map(m => m.json(opts));
+        if (typeof n === 'number') {
+          return res[n]
+        }
+        return res
       }
       match(reg) {
         return concatDoc(this, (view) => view.match(reg))
@@ -73,9 +71,7 @@
         return this.update(res)
       }
       forEach(fn) {
-        this.views.forEach(p => {
-          p.forEach(fn);
-        });
+        this.views.forEach(fn);
         return this
       }
       map(fn) {

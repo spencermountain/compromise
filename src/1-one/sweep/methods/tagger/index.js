@@ -41,13 +41,14 @@ const tagger = function (list, document, world) {
           setTag([term], 'Singular', world, todo.safe, 'quick-singular')
         }
       }
-      // allow freezing this match, too
-      if (todo.freeze === true) {
-        terms.forEach(term => (term.frozen = true))
-      }
     }
     if (todo.unTag !== undefined) {
-      unTag(terms, todo.unTag, model.one.tagSet, reason)
+      const tags = Array.isArray(todo.unTag) ? todo.unTag : [todo.unTag]
+      tags.forEach(tag => unTag(terms, tag, model.one.tagSet, reason))
+    }
+    // freeze a tagged match after its tag and unTag changes
+    if (todo.tag !== undefined && todo.freeze === true) {
+      terms.forEach(term => (term.frozen = true))
     }
     // allow setting chunks, too
     if (todo.chunk) {

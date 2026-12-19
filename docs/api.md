@@ -36,7 +36,7 @@ _(available on every View)_
 ### Loops
 
 - **`.forEach(fn)`** — run a function on each phrase, as an individual document
-- **`.map(fn, emptyResult?)`** — run each phrase through a function, and create a new document
+- **`.map(fn, emptyResult?)`** — run each phrase through a function, returning an array for strings/objects (`[]` ensures an array for no matches)
 - **`.filter(fn)`** — return only the phrases that return true
 - **`.find(fn)`** — return a document with only the first phrase that matches
 - **`.some(fn)`** — return true or false if there is one matching phrase
@@ -121,7 +121,7 @@ _(available on every View)_
 - **`.text(options?)`** — return the document as text
 - **`.json(options?)`** — pull out desired metadata from the document
 - **`.debug()`** — pretty-print the current document and its tags
-- **`.out(format?)`** — some named output formats
+- **`.out(format?)`** — return the document in a named or custom format
 - **`.html(toHighlight)`** — produce an html string
 - **`.wrap(matches)`** — produce an html string
 
@@ -176,6 +176,7 @@ These return specialised sub-views with extra methods. e.g. `doc.verbs().toPastT
 - **`.pronouns(n?)`** — return terms like `'he'`
 - **`.conjunctions(n?)`** — return terms like `'but'`
 - **`.prepositions(n?)`** — return terms like `'of'`
+- **`.determiners(n?)`** — return terms like `'the'`
 - **`.honorifics(n?)`** — return terms like `'Dr.'`
 - **`.abbreviations(n?)`** — return terms like `'st.'`
 - **`.phoneNumbers(n?)`** — return terms like `'(939) 555-0113'`

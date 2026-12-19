@@ -42,3 +42,20 @@ test('out-wrap', function (t) {
   t.equal(out, `before (few more words) after`, here + 'pre+post')
   t.end()
 })
+
+test('out-wrap on a selection', function (t) {
+  const fmt = (m) => `[${m.text()}]`
+  // second sentence
+  let doc = nlp('First sentence here. The red cat sleeps.').eq(1)
+  t.equal(doc.wrap({ cat: fmt }), 'The red [cat] sleeps.', here + 'later sentence')
+
+  // match in the middle of a sentence
+  doc = nlp('The red cat sleeps.').match('red cat')
+  t.equal(doc.wrap({ cat: fmt }), 'red [cat] ', here + 'partial sentence')
+
+  // multiple-word match, with words after it
+  doc = nlp('One here. Then the big red cat sleeps well.').match('the big red cat sleeps')
+  t.equal(doc.wrap({ 'big red': fmt }), 'the [big red] cat sleeps ', here + 'multi-word match')
+  t.equal(doc.out({ 'big red': fmt }), 'the [big red] cat sleeps ', here + 'out() with an object')
+  t.end()
+})

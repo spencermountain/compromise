@@ -3,11 +3,16 @@ import type {
   Pointer,
   Groups,
   JsonProps,
+  JsonResult,
+  JsonOffset,
   outMethods,
   matchOptions,
   Term,
   Net,
   ParsedMatch,
+  Trie,
+  TextFormat,
+  TextOptions,
 } from '../misc.d.ts'
 
 export type Matchable = string | View | Net | ParsedMatch
@@ -27,6 +32,63 @@ export interface ReplaceWithProps {
   /** preserve all of the tags of the original, regardless of the tags of the replacement */
   tags?: boolean
 }
+
+/** create replacement content for each individual match */
+export type ReplaceCallback = {
+  callback(match: View, index: number): string | View | void
+}['callback']
+
+/** compare two matches for sort(), like an Array.prototype.sort() comparator */
+export type SortCallback = {
+  callback(a: View, b: View): number
+}['callback']
+
+/** format each matched selection for wrap() or an object-form out() */
+export type WrapMatches<V> = { [match: string]: (match: V) => string | number }
+
+export type NormalizePreset = 'light' | 'medium' | 'heavy'
+
+/** normalize steps to run; a listed key runs even when its value is false */
+export interface NormalizeOptions {
+  /** remove letter casing */
+  case?: boolean
+  /** convert unicode characters to ascii */
+  unicode?: boolean
+  /** standardize spaces and line breaks */
+  whitespace?: boolean
+  /** remove non-sentence punctuation */
+  punctuation?: boolean
+  /** expand contractions */
+  contractions?: boolean
+  /** remove emoji */
+  emoji?: boolean
+  /** remove honorifics */
+  honorifics?: boolean
+  /** remove adverbs */
+  adverbs?: boolean
+  /** convert nouns to singular form */
+  nouns?: boolean
+  /** convert verbs to infinitive form */
+  verbs?: boolean
+  /** convert written numbers to numeric form */
+  numbers?: boolean
+  /** remove leading bullet characters */
+  debullet?: boolean
+  /** remove periods from acronyms */
+  acronyms?: boolean
+  /** remove parentheses */
+  parentheses?: boolean
+  /** remove possessive suffixes */
+  possessives?: boolean
+  /** remove quotation marks */
+  quotations?: boolean
+}
+
+type Falsy = '' | 0 | 0n | false | null | undefined
+/** what .map() returns when there are no matches: a truthy emptyResult, or an empty view */
+type MapEmpty<E> = Exclude<E, Falsy> | ([Extract<Falsy, E>] extends [never] ? never : View)
+/** a .map() array item: the callback's value, or an empty view where it returned nothing */
+type MapItem<T> = Exclude<T, undefined> | (undefined extends T ? View : never)
 
 declare class View {
   // Utils
@@ -57,33 +119,45 @@ declare class View {
   toView: (pointer: Pointer | null) => View
   /** create a new document */
   fromText: (text: string) => View
+  /** store term ids so the current pointers follow moved terms */
+  harden: () => this
+  /** drop stored term ids so the current pointers stay at their indexes */
+  soften: () => this
   /** .docs [alias] */
   termList: () => Term[]
 
   /** run a named operation on the document */
-  compute: (method: string | string[], options?: any) => View
+  compute: (method: string | string[] | ((view: this, options?: any) => void), options?: any) => this
   /** deep-copy the document, so that no references remain */
   clone: (shallow?: boolean) => View
 
   // Loops
   /** run a function on each phrase, as an individual document */
-  forEach: (fn: (m: View) => void) => View
+  forEach: (fn: (m: View, i: number) => void) => View
   /** run each phrase through a function, and create a new document */
-  map: (fn: (m: View) => any, emptyResult?: any) => View | []
+  map<E = undefined>(fn: (m: View, i: number) => View | void, ...rest: [] | [emptyResult: E]): View | MapEmpty<E>
+  /** return callback strings or objects as an array (a phrase that returns nothing becomes an empty view); pass [] as emptyResult to always get an array */
+  map<T extends string | object | null | undefined, E = undefined>(fn: (m: View, i: number) => T, ...rest: [] | [emptyResult: E]): MapItem<T>[] | MapEmpty<E>
   /** return only the phrases that return true */
-  filter: (fn: (m: View) => boolean) => View
-  /** return a document with only the first phrase that matches */
-  find: (fn: (m: View) => boolean) => View | undefined
+  filter: (fn: (m: View, i: number) => boolean) => View
+  /** return a document with only the first phrase that matches, or an empty view when nothing matches */
+  find: (fn: (m: View, i: number) => boolean) => View
   /** return true or false if there is one matching phrase */
-  some: (fn: (m: View) => boolean) => View
+  some: (fn: (m: View, i: number) => boolean) => boolean
   /** sample a subset of the results */
   random: (n?: number) => View
 
   // Accessors
   /** split-up results by each individual term */
   terms: (n?: number) => View
-  /** grab a specific named capture group */
-  groups: (name?: string) => View | Groups
+  /** grab all capture groups */
+  groups(): { [name: string]: View }
+  /** numbers index unnamed capture groups in order (named groups are skipped) */
+  groups(name: number): View
+  /** grab a named capture group; an empty name returns all groups */
+  groups<Name extends string>(name: Name): string extends Name ? View | Groups : Name extends '' ? { [name: string]: View } : View
+  /** legacy signature retained for utility-type compatibility */
+  groups(name?: string | number): View | Groups
   /** use only the nth result */
   eq: (n: number) => View
   /** use only the first result(s) */
@@ -156,13 +230,13 @@ declare class View {
 
   // Case
   /** turn every letter of every term to lower-cse */
-  toLowerCase: () => View
+  toLowerCase: () => this
   /** turn every letter of every term to upper case */
-  toUpperCase: () => View
+  toUpperCase: () => this
   /** upper-case the first letter of each term */
-  toTitleCase: () => View
+  toTitleCase: () => this
   /** remove whitespace and title-case each term */
-  toCamelCase: () => View
+  toCamelCase: () => this
 
   // Insert
   /** add these new things to the end */
@@ -182,52 +256,80 @@ declare class View {
   /** alias for .remove() */
   delete: (match?: Matchable | AgreeOptions, opts?: AgreeOptions) => View
   /** search and replace match with new content */
-  replace: (from: string | View, to?: string | Function, keep?: object) => View
+  replace(to: ReplaceCallback, unused?: undefined, keep?: ReplaceWithProps | boolean): View
+  replace(from: Matchable, to: string | View | ReplaceCallback, keep?: ReplaceWithProps | boolean): View
+  replace(from: string | View, to?: string | View | ReplaceCallback, keep?: ReplaceWithProps | boolean): View
   /** substitute-in new content */
-  replaceWith: (to: string | Function, keep?: ReplaceWithProps | boolean) => View
+  replaceWith: (to: string | View | ReplaceCallback, keep?: ReplaceWithProps | boolean) => View
 
   /** remove any duplicate matches */
   unique: () => View
   /**reverse the order of the matches, but not the words */
   reverse: () => View
   /**re-arrange the order of the matches (in place) */
-  sort: (method?: string | Function) => View
+  sort: (method?: string | SortCallback) => View
   /**cleanup various aspects of the words*/
-  normalize: (options?: object) => View
+  normalize: (options?: NormalizePreset | NormalizeOptions) => View
 
   // Whitespace
+  /** return the text before the first match */
+  pre(): string
   /** add this punctuation or whitespace before each match */
-  pre: (str?: string, concat?: boolean) => View
+  pre(str: string, concat?: boolean): this
+  pre(str?: string, concat?: boolean): string | this
+  /** return the text after the last match */
+  post(): string
   /** add this punctuation or whitespace after each match */
-  post: (str?: string, concat?: boolean) => View
+  post(str: string, concat?: boolean): this
+  post(str?: string, concat?: boolean): string | this
   /** remove start and end whitespace */
-  trim: () => View
+  trim: () => this
   /** connect words with hyphen, and remove whitespace */
-  hyphenate: () => View
+  hyphenate: () => this
   /** remove hyphens between words, and set whitespace */
-  dehyphenate: () => View
+  dehyphenate: () => this
   /** alias for .dehyphenate() */
-  deHyphenate: () => View
+  deHyphenate: () => this
   /** add quotation marks around selections */
-  toQuotations: (start?: string, end?: string) => View
+  toQuotations: (start?: string, end?: string) => this
   /** alias for toQuotations() */
-  toQuotation: (start?: string, end?: string) => View
+  toQuotation: (start?: string, end?: string) => this
   /** add parentheses around selections */
-  toParentheses: (start?: string, end?: string) => View
+  toParentheses: (start?: string, end?: string) => this
 
   // Output
   /** return the document as text */
-  text: (options?: string | object) => string
-  /** pull out desired metadata from the document */
-  json: (options?: JsonProps | string) => any
-  /** pretty-print the current document and its tags */
-  debug: () => View
-  /** some named output formats */
-  out: (format?: outMethods) => any
+  text: {
+    (options?: TextFormat | (string & {})): string
+    (options: TextOptions): string
+    (options?: string | TextOptions): string
+  }
+  /** pull out desired metadata from the document (pass a row type, or assign to one, to describe option or plugin keys; it is not checked) */
+  json: {
+    <T extends object = JsonResult>(options?: JsonProps | string): T[]
+    // keeps ReturnType<View['json']> as JsonResult[]
+    (options?: JsonProps | string): JsonResult[]
+  }
+  /** pretty-print using tags, chunks, highlight, freeze, or frozen; unknown formats print tags */
+  debug: (format?: 'tags' | 'chunks' | 'highlight' | 'freeze' | 'frozen' | (string & {})) => this
+  /** return the document in a named or custom format */
+  out(format: 'array' | 'terms'): string[]
+  out(format: 'freq' | 'frequency' | 'topk'): { normal: string, count: number }[]
+  out(format: 'tags'): Record<string, string[]>[]
+  out(format: 'json'): JsonResult[]
+  out(format: 'offset' | 'offsets'): (JsonResult & { offset: JsonOffset })[]
+  out(format: 'debug'): this
+  out(format: WrapMatches<this>): string
+  out(format: object): string
+  out(format?: 'text' | 'normal' | 'root' | 'machine' | 'reduced' | 'hash' | 'md5' | 'spec' | 'best-tag'): string
+  /** a format only known at run time keeps the old `any` */
+  out<T extends string>(format: string extends T ? T : never): any
+  out(format?: outMethods): any
   /** produce an html string */
   html: (toHighlight: object) => string
-  /** produce an html string */
-  wrap: (matches: object) => string
+  /** wrap matches with custom output functions */
+  wrap(matches: WrapMatches<this>): string
+  wrap(matches: object): string
 
   // ### Pointers
   /** return all matches without duplicates */
@@ -236,38 +338,44 @@ declare class View {
   and: (match: Matchable) => View
   /** return only duplicate matches */
   intersection: (match: Matchable) => View
-  /** return all results except for this */
-  not: (match: Matchable, options?: any) => View
-  /** .not() alias */
-  difference: (match: Matchable, options?: any) => View
-  /** get everything that is not a match */
-  complement: (match: Matchable) => View
-  /** remove overlaps in matches */
-  settle: (match: Matchable) => View
+  /** return all results except for this; the options argument is ignored */
+  not: (match: Matchable, options?: unknown) => View
+  /** .not() alias; the options argument is ignored */
+  difference: (match: Matchable, options?: unknown) => View
+  /** get everything that is not a match; the argument is ignored */
+  complement: (match?: Matchable) => View
+  /** remove overlaps in matches; the argument is ignored */
+  settle: (match?: Matchable) => View
 
   // Tag
   /** Give all terms the given tag */
-  tag: (tag: string, reason?: string) => View
+  tag: (tag: string, reason?: string) => this
   /** Only apply tag to terms if it is consistent with current tags */
-  tagSafe: (tag: string, reason?: string) => View
+  tagSafe: (tag: string, reason?: string) => this
   /** Remove this term from the given terms */
-  unTag: (tag: string, reason?: string) => View
+  unTag: (tag: string, reason?: string) => this
   /** return only the terms that can be this tag */
   canBe: (tag: string) => View
 
   // Cache
   /** freeze the current state of the document, for speed-purposes */
-  cache: (options?: object) => View
+  cache: (options?: object) => this
   /** un-freezes the current state of the document, so it may be transformed */
-  uncache: (options?: object) => View
+  uncache: (options?: object) => this
 
   /** prevent current tags from being removed */
-  freeze: () => View
+  freeze: () => this
   /** allow current tags to be changed [default] */
-  unfreeze: () => View
+  unfreeze: () => this
+  /** return each run of neighbouring frozen terms as one match */
+  isFrozen: () => View
 
-  /** quick find for an array of string matches */
-  lookup: (trie: object | string[], opts?: object) => View
+  /** quick find for a compiled trie or one or more string matches */
+  lookup: {
+    (trie: Trie | string | readonly string[], opts?: object): View
+    /** @deprecated Pass a Trie from buildTrie() or an array of strings. */
+    (trie: object, opts?: object): View
+  }
   /** assume any type-ahead prefixes */
   autoFill: () => View
 }

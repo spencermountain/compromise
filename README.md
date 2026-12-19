@@ -304,8 +304,8 @@ import nlp from 'compromise/one'
 let doc = nlp("Wayne's World, party time")
 let data = doc.json()
 /* [{
-  normal:"wayne's world party time",
-    terms:[{ text: "Wayne's", normal: "wayne" },
+  text:"Wayne's World, party time",
+    terms:[{ text: "Wayne's", normal: "wayne's" },
       ...
       ]
   }]
@@ -354,7 +354,7 @@ import nlp from 'compromise/two'
 
 let doc = nlp("Wayne's World, party time")
 let str = doc.match('#Possessive #Noun').text()
-// "Wayne's World"
+// "Wayne's World,"
 ```
 
 <div align="right">
@@ -407,7 +407,7 @@ import nlp from 'compromise/three'
 
 let doc = nlp("Wayne's World, party time")
 let str = doc.people().normalize().text()
-// "wayne"
+// "Wayne's"
 ```
 
 <div align="right">
@@ -437,7 +437,7 @@ doc.money().json()
 /*[{
     text: '$4.09CAD',
     terms: [ [Object] ],
-    number: { prefix: '$', num: 4.09, suffix: 'cad'}
+    money: { currency: 'CAD', num: 4.09 }
   }
 ]*/
 ```
@@ -574,7 +574,7 @@ _(match methods use the [match-syntax](https://observablehq.com/@spencermountain
 
 ##### Loops
 
-- **[.map(fn)](https://observablehq.com/@spencermountain/compromise-loops)** - run each phrase through a function, and create a new document
+- **[.map(fn)](https://observablehq.com/@spencermountain/compromise-loops)** - run each phrase through a function, returning an array for strings/objects, or a new document for views
 - **[.forEach(fn)](https://observablehq.com/@spencermountain/compromise-loops)** - run a function on each phrase, as an individual document
 - **[.filter(fn)](https://observablehq.com/@spencermountain/compromise-loops)** - return only the phrases that return true
 - **[.find(fn)](https://observablehq.com/@spencermountain/compromise-loops)** - return a document with only the first phrase that matches
@@ -752,6 +752,7 @@ _(these methods are on the main `nlp` object)_
 - **[.pronouns()](https://observablehq.com/@spencermountain/compromise-selections)** - things like `'he'`
 - **[.conjunctions()](https://observablehq.com/@spencermountain/compromise-selections)** - things like `'but'`
 - **[.prepositions()](https://observablehq.com/@spencermountain/compromise-selections)** - things like `'of'`
+- **[.determiners()](https://observablehq.com/@spencermountain/compromise-selections)** - things like `'the'`
 - **[.abbreviations()](https://observablehq.com/@spencermountain/compromise-selections)** - things like `'Mrs.'`
 - **[.people()](https://observablehq.com/@spencermountain/topics-named-entity-recognition)** - names like 'John F. Kennedy'
   - **[.people().json()](https://observablehq.com/@spencermountain/topics-named-entity-recognition)** - get person-name metadata

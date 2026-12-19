@@ -33,9 +33,10 @@ const convert = (target, fn) => function (n) {
 const api = function (View) {
   class Verbs extends View {
     parse(n) {
-      return this.getNth(n).map(parseVerb)
+      return this.getNth(n).map(vb => parseVerb(vb, true), [])
     }
-    json(opts, n) {
+    json(n) {
+      const opts = typeof n === 'object' ? n : {}
       const m = this.getNth(n)
       const arr = m.map(vb => {
         const json = vb.toView().json(opts)[0] || {}

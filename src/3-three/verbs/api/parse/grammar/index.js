@@ -1,9 +1,9 @@
 import forms, { InfForm } from './forms.js'
 import { Pres } from '../../../../../2-two/preTagger/tagSet/_lib.js'
-import { causative } from '../../../../_lib.js'
+import { causative, cloneSelection } from '../../../../_lib.js'
 
 const cleanUp = function (vb, res) {
-  vb = vb.clone()
+  vb = cloneSelection(vb)
   // remove adverbs
   if (res.adverbs.post && res.adverbs.post.found) {
     vb.remove(res.adverbs.post)

@@ -1,5 +1,6 @@
 import fuzzy from './_fuzzy.js'
 import methods from '../../termMethods.js' //this should load off of 'methods.one.termMethods'
+import { hasFastOr } from '../../_fastOr.js'
 
 //declare it up here
 let wrapMatch = function () { }
@@ -103,10 +104,10 @@ const doesMatch = function (term, reg, index, length) {
   if (reg.fastOr !== undefined) {
     // {work/verb} must be a verb
     if (reg.pos && !term.tags.has(reg.pos)) {
-      return null
+      return false
     }
     const str = term.root || term.implicit || term.machine || term.normal
-    return reg.fastOr.has(str) || reg.fastOr.has(term.text)
+    return hasFastOr(reg.fastOr, str) || hasFastOr(reg.fastOr, term.text)
   }
   //support slower (one|two)
   // each choice is a list of tokens - this term can only test the first one

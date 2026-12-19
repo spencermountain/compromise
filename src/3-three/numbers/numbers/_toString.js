@@ -4,8 +4,8 @@ import { decimalText } from './_conversion.js'
  * turn big numbers, like 2.3e+22, into a string with a ton of trailing 0's
  * */
 const numToString = function (n) {
-  if (n < 1000000) {
-    // tiny values like 1e-8 print in exponent form
+  if (n < 1000000 || !Number.isInteger(n)) {
+    // Preserve fractional digits before expanding values like 1e-8.
     return decimalText(n)
   }
   let str

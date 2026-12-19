@@ -54,6 +54,7 @@ test('sentence tokenizer', function (t) {
     const [str, len] = a
     t.equal(nlp(str).length, len, here + `"${str}"`)
   })
+  t.equal(nlp('Preheat the oven (180 C). Mix the flour. 1) Bake for 20 minutes.').length, 3, here + 'closed parens do not look ahead')
   t.end()
 })
 

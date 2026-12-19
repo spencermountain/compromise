@@ -1,6 +1,6 @@
 {
   "name": "compromise",
-  "version": "14.21.0",
+  "version": "14.22.0",
   "description": "modest natural language processing",
   "license": "MIT",
   "repository": "github:spencermountain/compromise",
@@ -138,19 +138,19 @@
     "suffix-thumb": "6.1.0"
   },
   "devDependencies": {
-    "eslint-plugin-redos": "catalog:",
     "@rollup/plugin-node-resolve": "catalog:",
     "@rollup/plugin-terser": "catalog:",
     "@types/node": "catalog:",
     "cross-env": "catalog:",
     "eslint": "catalog:",
+    "eslint-plugin-redos": "catalog:",
     "eslint-plugin-regexp": "catalog:",
     "nlp-corpus": "catalog:",
     "rollup": "catalog:",
     "rollup-plugin-filesize-check": "catalog:",
     "tap-dancer": "catalog:",
     "tape": "catalog:",
-    "typescript": "7.0.2"
+    "typescript": "catalog:"
   },
   "unpkg": "./builds/compromise.js",
   "typesVersions": {

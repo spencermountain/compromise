@@ -34,7 +34,7 @@ const hasDet = '(#Det|#Poss|#Val|#Pron|no|all|any|some|many|few|several|both|mos
 const withAdjectives = m => m.growLeft('(#Adj|#Adv)+')
 
 // 'another dog' is 'an' and 'other', in one word
-const hasOther = phrase => phrase.match('^other')
+const hasOther = phrase => phrase.match('^(and|or|nor)? [other]', 0)
 
 // is this a bare plural, in running text - 'she sells [seashells]'
 const needsArticle = function (m, parsed) {
@@ -64,19 +64,28 @@ const addArticle = function (m) {
   }
   // in a shouted sentence, the article shouts too - 'I LOVE DOGS' -> 'I LOVE A DOG'
   const last = phrase.before().terms().last().text('trim')
-  return setChunk(phrase.prepend(matchCase(last.length > 1 ? last : '', getArticle(phrase))))
+  const joiner = phrase.match('^(and|or|nor)')
+  const target = joiner.found ? phrase.not(joiner) : phrase
+  const article = matchCase(last.length > 1 ? last : '', getArticle(target))
+  if (joiner.found) {
+    // keep the original end term after the insertion shifts it
+    const result = m.update(m.fullPointer)
+    joiner.insertAfter(article)
+    return setChunk(result)
+  }
+  return setChunk(phrase.prepend(article))
 }
 
 // 'an honest man' -> 'honest men'
 const removeArticle = function (m) {
   // the article may sit outside of our match
   const phrase = withAdjectives(m).growLeft('(a|an|another)')
-  const article = phrase.match('^(a|an)')
+  const article = phrase.match('^(and|or|nor)? [(a|an)]', 0)
   if (article.found) {
     return phrase.remove(article)
   }
   // 'another dog' -> 'other dogs'
-  phrase.match('^another').replaceWith('other')
+  phrase.match('^(and|or|nor)? [another]', 0).replaceWith('other')
   return m
 }
 

@@ -25,6 +25,8 @@ test('to_text:', function (t) {
     [900200, 'nine hundred thousand two hundred'],
     [900205, 'nine hundred thousand two hundred and five'],
     [7900205, 'seven million nine hundred thousand two hundred and five'],
+    [1000000.5, 'one million point five'],
+    [2000000.01, 'two million point zero one'],
     [90000000, 'ninety million'],
     [900000000, 'nine hundred million'],
     [900000080, 'nine hundred million and eighty'],

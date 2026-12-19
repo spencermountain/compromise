@@ -155,7 +155,7 @@ test('.toComparative():', function (t) {
     ['furry', 'furrier'],
     ['gauche', 'gaucher'],
     ['gaudy', 'gaudier'],
-    ['gay', 'gaier'],
+    ['gay', 'gayer'],
     ['gentle', 'gentler'],
     ['ghastly', 'ghastlier'],
     ['ghostly', 'ghostlier'],

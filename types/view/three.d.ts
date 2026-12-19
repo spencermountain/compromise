@@ -1,15 +1,21 @@
 import type View from './two.d.ts'
-import type { JsonProps } from '../misc.d.ts'
+import type { NormalizeOptions, NormalizePreset } from './one.d.ts'
+import type { JsonProps, JsonTerm } from '../misc.d.ts'
 
 interface Three extends View {
   // Selections
+  /** return any multi-word terms, like "didn't"  */
+  contractions: (n?: number) => Contractions
   /** split-up results into multi-term phrases */
   clauses: (n?: number) => View
   /** split-up noun-phrase and verb-phrases */
   chunks: () => View
 
   /** clean-up the document, in various ways */
-  normalize: (options?: string | object) => View
+  normalize: (options?: NormalizePreset | NormalizeOptions) => View
+
+  /** smart-replace root forms */
+  swap: (fromLemma: string, toLemma: string, guardTag?: string) => Three
 
   /** remove any people, places, and organizations */
   redact: (opts?: object, blockStr?: string, keepTags?: boolean) => View
@@ -34,6 +40,8 @@ interface Three extends View {
   conjunctions: (n?: number) => View
   /** return terms like `'of'`*/
   prepositions: (n?: number) => View
+  /** return terms like `'the'`*/
+  determiners: (n?: number) => View
   /** return terms like `'Dr.'`*/
   honorifics: (n?: number) => View
   /** return terms like `'st.'`*/
@@ -87,10 +95,32 @@ interface Three extends View {
   topics: (n?: number) => View
 }
 
+interface Contractions extends Three {
+  /** turn "i've" into "i have" */
+  expand: () => this
+}
+
+/** conjugated forms of a noun */
+export interface NounConjugation {
+  Singular: string
+  Plural?: string
+}
+
+export interface NounParse {
+  determiner: Three
+  adjectives: Three
+  number: Numbers & Three
+  isPlural: boolean
+  isSubordinate: boolean
+  root: Three
+}
+
 // Nouns class
 export interface Nouns extends View {
   /** grab the parsed noun-phrase */
-  parse: (n?: number) => object[]
+  parse: (n?: number) => NounParse[]
+  /** return all forms of these nouns */
+  conjugate: (n?: number) => NounConjugation[]
   /** return only plural nouns */
   isPlural: () => View
   /** get any adjectives describing this noun*/
@@ -101,13 +131,28 @@ export interface Nouns extends View {
   toSingular: (n?: number | { agree?: boolean }, opts?: { agree?: boolean }) => View
 }
 
+export interface NumberParse {
+  prefix: string
+  num: number | null
+  suffix: string
+  hasComma: boolean
+  unit: string
+  isOrdinal?: boolean
+  isText?: boolean
+  isFraction?: boolean
+  isMoney?: boolean
+}
+
+/** accepted unit names for Numbers.isUnit() */
+export type NumberUnitInput = string | number | readonly (string | number)[] | Readonly<Record<string, boolean>>
+
 export interface Numbers extends View {
   /** grab the parsed number */
-  parse: (n?: number) => object[]
+  parse: (n?: number) => NumberParse[]
   /** grab the parsed number */
   get: (n?: number) => number | number[]
   /** grab 'kilos' from `25 kilos' */
-  // units: () => View
+  units: () => View
   /** return only ordinal numbers */
   /** drop matches that do not parse to a usable number */
   isValid: () => View
@@ -115,7 +160,7 @@ export interface Numbers extends View {
   /** return only cardinal numbers */
   isCardinal: () => View
   /** return only numbers with the given unit(s), like 'km' */
-  isUnit: (units: string | string[] | object) => View
+  isUnit: (units?: NumberUnitInput) => this
   /** convert number to `5` or `5th` */
   toNumber: () => View
   /** add commas, or nicer formatting for numbers */
@@ -158,23 +203,29 @@ export interface MoneyValue {
 }
 
 export interface MoneyJson {
+  text: string
+  terms: JsonTerm[]
   money: MoneyValue
   [key: string]: unknown
 }
 
-export interface Money extends Omit<Numbers, 'toOrdinal' | 'toCardinal' | 'toFraction' | 'toPercentage' | 'toDecimal'> {
+export interface Money extends Omit<Numbers, 'parse' | 'isUnit' | 'toOrdinal' | 'toCardinal' | 'toFraction' | 'toPercentage' | 'toDecimal'> {
   parse: (n?: number) => MoneyValue[]
   get: (n?: number) => number[]
-  json: (n?: number | JsonProps | string) => MoneyJson[]
+  json: {
+    <T extends object = MoneyJson>(n?: number | JsonProps | string): T[]
+    // keeps ReturnType<Money['json']> as MoneyJson[]
+    (n?: number | JsonProps | string): MoneyJson[]
+  }
   values: (n?: number, opts?: object) => Numbers
   units: () => View
   /** drop matches that do not parse to a usable number */
   isValid: () => this
   isOrdinal: () => this
   isCardinal: () => this
-  isUnit: (units: string | string[] | object) => this
+  isUnit: (units?: NumberUnitInput) => this
   clone: (shallow?: boolean) => this
-  filter: (fn: (m: this) => boolean) => this
+  filter: (fn: (m: this, i: number) => boolean) => this
   numbers: (n?: number, opts?: object) => Numbers
   currency: (n?: number) => string[]
   set: (n: number | string) => this
@@ -200,9 +251,15 @@ export interface Money extends Omit<Numbers, 'toOrdinal' | 'toCardinal' | 'toFra
   slice: (start: number, end?: number) => this
 }
 
+export interface FractionParse {
+  numerator: number
+  denominator: number
+  decimal?: number
+}
+
 export interface Fractions extends View {
   /** grab the parsed number */
-  parse: (n?: number) => object[]
+  parse: (n?: number) => Array<FractionParse | null>
   /** grab the parsed number */
   get: (n?: number) => number | number[]
   /** convert '1/4' to `0.25` */
@@ -223,10 +280,19 @@ export interface Fractions extends View {
   slice: (start: number, end?: number) => this
 }
 
+export interface SentenceParse {
+  subj: Three
+  verb: Three
+  pred: Three
+  grammar: {
+    tense: 'PastTense' | 'PresentTense' | 'FutureTense' | null
+  }
+}
+
 // Sentences class
 export interface Sentences extends View {
   /** grab the parsed sentence */
-  parse: (n?: number) => object[]
+  parse: (n?: number) => SentenceParse[]
   /** 'will go' → 'went' */
   toPastTense: () => View
   /** 'walked' → 'walks' */
@@ -249,15 +315,46 @@ export interface Sentences extends View {
   isStatement: () => View
 }
 
+export interface PeopleParse {
+  firstName: Three
+  lastName: Three
+  honorific: Three
+}
+
 export interface People extends View {
   /** get first/last/middle names */
-  parse: () => object[]
+  parse: (n?: number) => PeopleParse[]
+}
+
+/** conjugated forms of a verb */
+export interface VerbConjugation {
+  Infinitive: string
+  PastTense: string
+  PresentTense: string
+  Gerund: string
+  FutureTense?: string
+  Participle?: string
+}
+
+export interface VerbParse {
+  root: Three
+  prefix: Three
+  adverbs: {
+    pre: Three
+    post: Three
+  }
+  auxiliary: Three
+  negative: Three
+  phrasal: {
+    verb: Three
+    particle: Three
+  }
 }
 
 // Verbs class
 export interface Verbs extends View {
   /** grab the parsed verb-phrase */
-  parse: (n?: number) => object[]
+  parse: (n?: number) => VerbParse[]
   /** grab what [doing] the verb */
   subjects: () => View
   /** return the adverbs describing this verb */
@@ -283,7 +380,7 @@ export interface Verbs extends View {
   toPastParticiple: () => View
 
   /** return all forms of these verbs */
-  conjugate: () => object[]
+  conjugate: (n?: number) => VerbConjugation[]
   /** return verbs with 'not' */
   isNegative: () => View
   /** only verbs without 'not'*/
@@ -317,11 +414,20 @@ export interface Slashes extends View {
   split: () => View
 }
 
+/** conjugated forms of an adjective */
+export interface AdjectiveConjugation {
+  Adjective: string
+  Comparative: string
+  Superlative: string
+  Noun: string
+  Adverb: string
+}
+
 export interface Adjectives extends View {
   /** get the words describing this adjective */
   adverbs: () => View
   /**  return all forms of these */
-  conjugate: () => object[]
+  conjugate: (n?: number) => AdjectiveConjugation[]
   toRoot: (n?: number) => View
   /** 'quick' -> 'quicker' */
   toComparative: (n?: number) => View
@@ -333,7 +439,16 @@ export interface Adjectives extends View {
   toNoun: (n?: number) => View
 }
 
-// only overloads .json()
-export interface Adverbs extends View { }
+/** conjugated forms of an adverb */
+export interface AdverbConjugation {
+  Adverb: string
+  Adjective: string
+}
+
+// also overrides .json() at runtime
+export interface Adverbs extends View {
+  /** return all forms of these */
+  conjugate: (n?: number) => AdverbConjugation[]
+}
 
 export default Three

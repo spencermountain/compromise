@@ -1,6 +1,14 @@
 <!-- #### [Unreleased]
-- **[fix]** - #1268 -"8:30 this evening"
 -->
+
+### 3.13.0 [Dec 2026]
+
+- **[new]** - inclusive ranges
+- **[new]** - relative years after quarters and holidays
+- **[new]** - comma clock times
+- **[new]** - epoch pivots and the epoch-zero today option
+- **[fix]** - #1268 -"8:30 this evening"
+- **[update]** - dependencies
 
 ### 3.12.0 [Nov 2026]
 

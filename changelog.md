@@ -6,8 +6,27 @@ compromise uses semver, and pushes to npm and github frequently
 
 While all _Major_ releases should be reviewed, our only _large_ releases are **v6** in 2016 **v12** in 2019 and **v14** in 2022. Others have been mostly incremental.
 
-<!--
--->
+#### 14.22.0 [Dec 2026]
+
+- **[fix]** - .wrap() runtime-error #1367
+- **[fix]** - .html() issue #1294
+- **[fix]** - .json() options #1299 #1337
+- **[fix]** - number-parsing issues #1333 #1373
+- **[fix]** - date-parsing issues #1314 #1309 #1342 #1344 #1355
+- **[fix]** - sweep issues #1291 #1361 #1363
+- **[fix]** - contractions issues #1321 #1316
+- **[fix]** - inflection-agreement issue #1370 #1376 #1386
+- **[fix]** - tagger issue #1296
+- **[fix]** - .swap() fixes #1318 #1313 #1379
+- **[fix]** - .union/difference issues #1289 #1329 #1359
+- **[fix]** - types improvements by @leninworld
+- **[fix]** - adjective conjugation fixes #1382
+- **[fix]** - improved punctuation-agreement in .concat() #1391
+- **[perf]** - .clone() optimisations #1356 #1366
+- **[change]** - pairing for quotations/parentheses #1327 #1349 #1372
+- **[change]** - return-format edge-cases #1325 #1323 #1351 #1365
+- **[new]** - `.determiners()` method
+- **[update]** - dependencies
 
 #### 14.21.0 [Nov 2026]
 

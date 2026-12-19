@@ -4,17 +4,19 @@ interface Two extends View {
   /** return any multi-word terms, like "didn't"  */
   contractions: (n?: number) => Contractions
   /** contract words that can combine, like "did not" */
-  contract: () => View
+  contract: () => this
   /** Average measure of tag confidence */
   confidence: () => number
+  /** rerun the part-of-speech tagger (uncaches and unfreezes the view) */
+  tagger: () => this
   /** smart-replace root forms */
-  swap: (fromLemma: string, toLemma: string, guardTag?: string) => View
+  swap: (fromLemma: string, toLemma: string, guardTag?: string) => Two
 }
 
 
-interface Contractions extends View {
+interface Contractions extends Two {
   /** turn "i've" into "i have" */
-  expand: () => View
+  expand: () => this
 }
 
 export default Two

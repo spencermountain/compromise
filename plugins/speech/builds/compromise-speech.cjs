@@ -4,7 +4,7 @@
   (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.compromiseSpeech = factory());
 })(this, (function () { 'use strict';
 
-  var version = '0.2.0';
+  var version = '0.2.1';
 
   const api = function (View) {
     /** */

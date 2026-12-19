@@ -64,7 +64,6 @@ export default [
   'incumbent',
   'individual',
   'innocent',
-  'instant',
   'interim',
   'justice',
   'juvenile',

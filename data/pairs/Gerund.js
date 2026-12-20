@@ -2951,6 +2951,10 @@ export default [
   ["trespassing", "trespass"],
   ["condoning", "condone"],
   ["panicking", "panic"],
+  ['abhorring', 'abhor'],
+  ['outwitting', 'outwit'],
+  ['frolicking', 'frolic'],
+  ['retrofitting', 'retrofit'],
 
 
   // ['', ''],

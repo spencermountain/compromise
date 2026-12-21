@@ -84,6 +84,10 @@ export default [
     match: '^(after|following) [.+]',
     desc: 'after june',
     parse: (m, context) => {
+      // 'the following week' is next week, not a span after this week
+      if (m.has('^following (day|week|weekend|month|quarter|season|year)$')) {
+        return null
+      }
       m = m.group(0)
       let unit = parseDate(m, context)
       if (unit) {

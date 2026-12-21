@@ -569,3 +569,16 @@ test(here + 'last season is the most recent one to end', t => {
   checkStarts(t, { today: '2026-07-20', timezone: 'UTC' }, [['last summer', '2025-06-01']])
   t.end()
 })
+
+test(here + "'the following' unit is the next one", t => {
+  const context = { today: '2026-09-10T10:00:00', timezone: 'Etc/UTC' }
+  const rows = [
+    ['the following day', '2026-09-11', '2026-09-11'],
+    ['the following week', '2026-09-14', '2026-09-20'],
+    ['the following weekend', '2026-09-19', '2026-09-20'],
+    ['the following month', '2026-10-01', '2026-10-31'],
+    ['the following year', '2027-01-01', '2027-12-31'],
+  ]
+  rows.forEach(row => checkDate(t, nlp, context, row))
+  t.end()
+})

@@ -6,6 +6,10 @@ const parseRelative = function (doc) {
   }
   // next monday
   let m = doc.match('^this? (next|upcoming|coming)')
+  // 'the following week'
+  if (!m.found) {
+    m = doc.match('^following')
+  }
   if (m.found) {
     return { result: 'next', m }
   }

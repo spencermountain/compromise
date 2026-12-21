@@ -37,6 +37,28 @@ test(here + 'moves time-only repeats to a matching weekday', (t) => {
   t.end()
 })
 
+test(here + 'moves duration repeats to a matching weekday', (t) => {
+  const hours = get('every monday at 5pm for 2 hours')
+  t.equal(hours.start, '2026-12-21T17:00:00.000Z', 'numeric hours start moves')
+  t.equal(hours.end, '2026-12-21T19:00:00.000Z', 'numeric hours end moves')
+
+  const words = get('every monday from 7am for two hours')
+  t.equal(words.start, '2026-12-21T07:00:00.000Z', 'word hours start moves')
+  t.equal(words.end, '2026-12-21T09:00:00.000Z', 'word hours end moves')
+
+  const minutes = get('Gym every monday at 7am for 90 minutes')
+  t.equal(minutes.start, '2026-12-21T07:00:00.000Z', 'minutes start moves')
+  t.equal(minutes.end, '2026-12-21T08:30:00.000Z', 'minutes end moves')
+
+  const short = get('every monday at 7am for 45 min')
+  t.equal(short.start, '2026-12-21T07:00:00.000Z', 'short minutes start moves')
+  t.equal(short.end, '2026-12-21T07:45:00.000Z', 'short minutes end moves')
+
+  const hrs = get('every monday at 7am for 2 hrs')
+  t.equal(hrs.start, '2026-12-21T07:00:00.000Z', 'short hours start moves')
+  t.end()
+})
+
 test(here + 'keeps same-day and overnight time behavior', (t) => {
   const passed = get('every wednesday at 7am')
   t.equal(passed.start, '2026-12-16T07:00:00.000Z', 'past time stays on matching today')

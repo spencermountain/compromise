@@ -65,6 +65,7 @@ const isClockTime = function (doc) {
 const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
 // 'at 7am', '5pm to 6pm', but not '5pm until february', or 'now until 5pm'
 const isJustTime = function (doc) {
+  doc = doc.not('for #Value+ (hour|hours|hr|hrs|minute|minutes|min|mins)')
   return doc.has('#Time') && !doc.has('now') && !doc.has('!(#Time|#Timezone|#Preposition|#Conjunction)')
 }
 

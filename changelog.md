@@ -9,6 +9,8 @@ While all _Major_ releases should be reviewed, our only _large_ releases are **v
 <!--
 #### 14.22.1 [Unreleased]
 - **[perf]** - faster parseQuestion clone #1394
+- **[fix]** - conjugation issues #1395
+- **[new]** - doc.compute('universal') tags #1396
 -->
 
 #### 14.22.0 [Dec 2026]

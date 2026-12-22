@@ -54,7 +54,7 @@ list is in [tag-definitions.md](tag-definitions.md). Tags are hierarchical: `#Fi
 
 ```js
 nlp('the cat sat').match('#Noun').text()                  // 'cat'
-nlp('John Smith left').match('[<who>#Person+]').groups('who').text()  // 'john smith'
+nlp('John Smith left').match('[<who>#Person+]').groups('who').text()  // 'John Smith'
 ```
 
 > ⚠️ Invalid tag names match **nothing silently**. `#Name`, `#Subject`, `#Adj`, `#Place` are easy
@@ -116,7 +116,7 @@ groups are positional; with `<name>`, retrieve by name. Groups can span multiple
 
 ```js
 let doc = nlp('john smith and mary jones')
-doc.match('[<first>#FirstName] [<last>#LastName]').groups('last').text()  // 'jones' (per match)
+doc.match('[<first>#FirstName] [<last>#LastName]').groups('last').out('array')  // ['smith', 'jones']
 
 // also works as the 2nd argument to .match():
 nlp('the price of milk').match('price of [.]', 0).text()  // 'milk'

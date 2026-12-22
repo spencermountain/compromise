@@ -121,7 +121,7 @@ const forms = {
 
   // started looking
   [GerPhrase]: (vb, parsed) => {
-    parsed.root = parsed.root.not('#Ger$')
+    parsed.root = parsed.root.not('#Ger #Particle?$')
     fns.simple(vb, parsed)
     noWill(vb)
     return vb

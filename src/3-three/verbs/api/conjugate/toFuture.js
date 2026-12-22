@@ -67,7 +67,7 @@ const forms = {
   [ModalPast]: noop,
   // started looking
   [GerPhrase]: (vb, parsed) => {
-    parsed.root = parsed.root.not('#Ger$')
+    parsed.root = parsed.root.not('#Ger #Particle?$')
     simple(vb, parsed)
     return vb.remove('(had|have)')
   },

@@ -1,6 +1,7 @@
 import { firstGroup } from './groups.js'
 import { doDoes } from '../lib.js'
 import { Vb, Aux } from '../../../../2-two/preTagger/tagSet/_lib.js'
+import { cloneSelection } from '../../../_lib.js'
 
 const methods = {
   past: 'toPastTense', present: 'toPresentTense', future: 'toFutureTense',
@@ -75,7 +76,7 @@ const parseQuestion = function (sentence, target) {
     }
   }
   const wh = whStart.test(text)
-  const expanded = sentence.clone()
+  const expanded = cloneSelection(sentence)
   expanded.contractions().expand()
   const terms = expanded.terms()
   const words = terms.map(t => trimLead(t.text('normal')), [])

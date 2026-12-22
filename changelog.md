@@ -14,6 +14,7 @@ While all _Major_ releases should be reviewed, our only _large_ releases are **v
 - **[fix]** - case-sensitivity in verb conjugation #1397
 - **[fix]** - toNegative() fixes #1399
 - **[fix]** - sentence conjugation fixes #1401
+- **[fix]** - run plugin hook only-once #1403
 -->
 
 #### 14.22.0 [Dec 2026]

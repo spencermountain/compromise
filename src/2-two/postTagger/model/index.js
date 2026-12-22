@@ -902,6 +902,12 @@ const rules = [
   [`#Mod (#Adv|not)+? [have] (#Adv|not)+? [had] (#Adv|not)+? #V`, Aux, 1],
   // [will] walk → Auxiliary
   ['[(do|does|did|will|have|had|has|got)] (not|#Adv)+? #V', Aux, { n: '#Prop' }],
+  // he [got] up early → PastTense
+  ['[(got|had|did)] #Adv+? (#Particle && !to)', Past],
+  // i [have] it → Infinitive
+  ['[(have|do)] #Adv+? (#Particle && !to)', Inf],
+  // she [has] it → PresentTense
+  ['[(has|does)] #Adv+? (#Particle && !to)', Pres],
   // [about to] go → [Aux, Vb]
   ['[about to] #Adv? #V', [Aux, Vb]],
   // would [be] walking → Auxiliary

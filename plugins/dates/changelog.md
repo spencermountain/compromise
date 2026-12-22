@@ -1,4 +1,5 @@
 <!-- #### [Unreleased]
+- **[fix]** - repeating dates with times #1398
 -->
 
 ### 3.13.0 [Dec 2026]

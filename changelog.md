@@ -12,7 +12,8 @@ While all _Major_ releases should be reviewed, our only _large_ releases are **v
 - **[fix]** - conjugation issues #1395
 - **[new]** - doc.compute('universal') tags #1396
 - **[fix]** - case-sensitivity in verb conjugation #1397
-- **[fix]** - toNegative() fixues #1399
+- **[fix]** - toNegative() fixes #1399
+- **[fix]** - sentence conjugation fixes #1401
 -->
 
 #### 14.22.0 [Dec 2026]

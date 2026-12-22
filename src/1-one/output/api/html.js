@@ -4,7 +4,7 @@ const isId = /^#./
 
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }
 const escapeXml = str => str.replace(/[&<>"']/g, c => escapes[c])
-const pairs = { '(': ')', '[': ']', '"': '"', '“': '”', '‘': '’', '«': '»' }
+const pairs = { '(': ')', '[': ']', '"': '"', "'": "'", '“': '”', '‘': '’', '«': '»' }
 
 const getPostEnd = function (terms) {
   const pre = terms[0].pre || ''

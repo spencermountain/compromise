@@ -21,6 +21,7 @@ const tagged = ['id', 'tagger', 'chunks']
 const trimLead = str => str.replace(/^[^\p{L}\p{N}]+/u, '')
 // These start a longer subject: 'your dog'
 const possessive = /^(my|your|his|her|its|our|their)$/
+const demonstrative = /^(this|that|these|those)$/
 // These only add or drop a 'not', and don't rebuild the question.
 export const isPolar = target => target === 'negative' || target === 'positive'
 // These open a new clause, instead of extending a subject: 'do the dishes [before] you leave'
@@ -45,6 +46,20 @@ const copulaEnd = function (terms, words, { start, end, finite, wh, asked }) {
     return null
   }
   return found ? at : end
+}
+
+// Is 'this' the whole subject: 'is this [your car]', 'is this [real life]', but not 'is this car red'
+const standsAlone = function (rest) {
+  const next = rest.eq(0).text('normal')
+  if (!next || next === 'not') {
+    return true
+  }
+  // 'is this [the end]', but not 'is that a man walking'
+  if (/^(a|an|the)$/.test(next) || possessive.test(next)) {
+    return !rest.has('#Verb')
+  }
+  const end = rest.length - 1
+  return rest.eq(end).has('(#NN|#Adj)') && !rest.slice(0, end).some(term => !term.has('(#Adj|#Poss)'))
 }
 
 const whStart = /^(?:(?:in|on|at|to|for|from|with|about|by)\s+)?(?:why|when|where|how|what|who|whom|which|whose)\b/i
@@ -105,7 +120,8 @@ const parseQuestion = function (sentence, target) {
   let end = start
   // Pronouns and ordinary noun subjects, including coordinated names and
   // prepositional modifiers. Stop at the lexical verb/remaining auxiliaries.
-  if (pronoun) {
+  const alone = polar && copula && !wh && demonstrative.test(first) && standsAlone(terms.slice(start + 1))
+  if (pronoun || alone) {
     end += 1
   } else {
     if (at(end).has('#Prep')) return null
@@ -159,7 +175,7 @@ const parseQuestion = function (sentence, target) {
     // Otherwise a phrase can be the predicate: 'Is Tom a doctor?', 'Is the book on the table?'
     const predicate = words.findIndex((word, i) => i > start && (possessive.test(word) || (word !== 'of' && at(i).has('(#Det|#Prep)'))))
     if (!wh && predicate > -1) {
-      // Leave an unclear subject to the ordinary path: 'Is this your dog?'
+      // Leave an unclear subject to the ordinary path
       if (!terms.slice(start, predicate).has('#NN')) {
         return null
       }

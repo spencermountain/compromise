@@ -80,7 +80,7 @@ character-level patterns, use a `/regex/` token. Cheat sheet (see references for
 | `/regex/` | character-level regex | `/colou?r/` |
 
 ```js
-nlp('John Smith left').match('[<who>#Person+]').groups('who').text()   // 'john smith'
+nlp('John Smith left').match('[<who>#Person+]').groups('who').text()   // 'John Smith'
 ```
 
 ### 4. Sentences are the ceiling — matches don't cross sentence boundaries

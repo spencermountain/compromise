@@ -125,11 +125,12 @@ A double contraction ending in `'ve` is three words: `wouldn't've` → `would no
 `I'd've` → `i would have`, `can't've` → `can not have`.
 
 Curly apostrophes (`’ ‘`) work the same as straight ones. Capitals are kept on the original text,
-but expanded words come out lowercase, except for a title-cased first word:
+but expanded words come out lowercase. Only `.expand()` keeps the capital of a title-cased first word:
 
 ```js
 nlp(`DON'T GO`).text('implicit')   // 'do not GO'
-nlp(`Don't go`).text('implicit')   // 'Do not go'
+nlp(`Don't go`).text('implicit')   // 'do not go'
+nlp(`Don't go`).contractions().expand().all().text()   // 'Do not go'
 ```
 
 ### `ain't`

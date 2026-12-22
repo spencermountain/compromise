@@ -40,7 +40,7 @@ alternatively, you can build your own model, from a compromise document:
 let model = nlp(shakespeareWords)
 let doc = nlp('thou art so sus.')
 doc.tfidf()
-// [ [ 'sus', 5.78 ], [ 'thou', 2.3 ], [ 'art', 1.75 ], [ 'so', 0.44 ] ]
+// [ [ 'sus', 5.78 ], [ 'thou', 4.3 ], [ 'art', 3.75 ], [ 'so', 2.44 ] ]
 ```
 
 if you want to combine tfidf with other analysis, you can add numbers to individual terms, like this:

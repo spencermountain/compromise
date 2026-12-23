@@ -7,8 +7,8 @@ const spec = `
 He finished one third of the race. {Noun,Past,Fraction,Fraction,Prep,Det,Noun}
 a twenty fifth of it {Fraction,Fraction,Fraction,Prep,Noun}
 
-# Government names include the head, but not the leading article.
-the government of India {Det,Organization,Organization,Organization}
+# Countries retain their place tags after "government of".
+the government of India {Det,Noun,Prep,Country}
 
 # Title-case bank names include countries; river banks, lakes, lowercase banks, country lists, places named after a country
 # direction-led countries (which would leave a partial "Bank of") and names such as "West Bank" keep their country reading.

@@ -1077,8 +1077,6 @@ const multi = [
   ['#Prop #Org', Org, { n: '#First' }],
   // FitBit Inc → Organization
   ['#Prop (ltd|co|inc|dept|assn|bros)', Org],
-  // [government of india] → Organization
-  ['[government of the? #Place+]', Org],
   // global Microsoft → Organization
   ['(world|global|international|national|#Dem) #Org', Org],
   // Toronto public school → School

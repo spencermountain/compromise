@@ -287,6 +287,10 @@ const question = function (sentence, target) {
     return affirm(sentence, q)
   }
   const { terms, words, finite, start, end, frontNegative, elided } = q
+  // 'Don't you stop walking.' is a command
+  if (sentence.has('^do not you #Adv+? #Inf #Particle? #Ger') && !sentence.has('@hasQuestionMark$')) {
+    return sentence
+  }
   // replaceWith restores the sentence's end-punctuation. All other punctuation stays.
   terms.termList().at(-1).post = ''
   const subject = terms.slice(start, end)

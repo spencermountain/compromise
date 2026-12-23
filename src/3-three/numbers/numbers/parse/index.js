@@ -1,6 +1,7 @@
 import parseText from './toNumber/index.js'
 import parseFraction from '../../fractions/parse.js'
 import spokenYear from '../../../../2-two/preTagger/methods/spokenYear.js'
+import { dropUnits } from '../_conversion.js'
 
 // 'twenty twenty-six'
 const parseYear = str => spokenYear(str.split(/[ -]/))
@@ -77,6 +78,7 @@ const parseNumber = function (m) {
   if (typeof m === 'string') {
     return { num: parseYear(m) ?? parseText(m) }
   }
+  m = dropUnits(m)
   let str = m.text('reduced')
   if (m.text().includes('¢')) {
     str = str.replace(/^c|c$/g, '¢')

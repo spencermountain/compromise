@@ -33,6 +33,20 @@ const rangeUnit = function (m) {
 // '-$4.00kg' -> ['-$', '4.00', 'kg']
 const numericForm = /^([^0-9.]*)(\.?[0-9][0-9,.]*)([^0-9,.].*)?$/
 
+// '$1.5 million' -> '$'
+const leadSymbol = /^(?:minus |negative |[-−])?([$€¥£])[0-9.]/
+// 'pounds' can be tagged as a unit, and 'US dollars' has no currency tag
+const currencyWord = '(#Currency|dollar|dollars|euro|pound|pounds|quid)'
+
+// the currency symbol of a many-word number, unless its currency is written out, too - '$2 million US dollars'
+const findSymbol = function (str, m) {
+  const found = str.match(leadSymbol)
+  if (found === null || m.after('^!#Value{1,5}').not('usd').has(currencyWord)) {
+    return ''
+  }
+  return found[1]
+}
+
 const parseNumeric = function (str, m) {
   str = str.replace(/,/g, '')
   const found = str.match(numericForm)
@@ -104,13 +118,14 @@ const parseNumber = function (m) {
       return res
     }
   }
+  const prefix = findSymbol(str, m)
   // 'two and a half thousand' is (2 + 0.5) * 1000
   if (m.has('(#Frac && !(a|of|and)) (#Mult && !#Frac && !#Ord)+$')) {
     const mult = m.match('(#Mult && !#Frac && !#Ord)+$')
     const lead = parseNumber(m.not(mult))
     const scale = parseText(mult.text('reduced'))
     if (lead.num !== null && scale) {
-      return { ...lead, num: lead.num * scale, unit }
+      return { ...lead, prefix, num: lead.num * scale, unit }
     }
   }
   // -- parse text-formats --
@@ -151,7 +166,7 @@ const parseNumber = function (m) {
 
   return {
     hasComma,
-    prefix: '',
+    prefix,
     num,
     suffix: '',
     isOrdinal: m.has('#Ord'),

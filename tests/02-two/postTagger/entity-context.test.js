@@ -29,7 +29,7 @@ Walmart USA. {Organization,Organization}
 Toronto Microsoft. {Organization,Organization}
 FitBit Inc. {Organization,Organization}
 The XYZ corporation. {Det,Organization,Organization}
-Government of India. {Organization,Organization,Organization}
+Government of India. {Noun,Prep,Country}
 School board. {Organization,Organization}
 Special committee. {Organization,Organization}
 Global Microsoft. {Organization,Organization}

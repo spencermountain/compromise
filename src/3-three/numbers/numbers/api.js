@@ -3,7 +3,7 @@ import keepClass, { jsonWith } from '../../_lib.js'
 import { Numeric, Ord, Card, TxtNum } from '../../../2-two/preTagger/tagSet/_lib.js'
 import find from './find.js'
 import parse from './parse/index.js'
-import format from './format/index.js'
+import format, { withPrefix } from './format/index.js'
 import isUnit from './isUnit.js'
 import isValid from './isValid.js'
 import convert from './_lib.js'
@@ -109,7 +109,7 @@ const addMethod = function (View) {
         if (val.has(ordinalMatch)) {
           num += format(obj, Ord).slice(obj.prefix.length).match(/[a-z]+/)[0]
         }
-        const str = obj.prefix + num + obj.suffix
+        const str = withPrefix(obj, num) + obj.suffix
         dropPreSign(val, str)
         val.replaceWith(str, keep)
         return val

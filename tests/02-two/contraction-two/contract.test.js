@@ -125,3 +125,38 @@ test('contract multiple matches', function (t) {
   })
   t.end()
 })
+
+test('keep the full verb at the end of a clause', function (t) {
+  const same = [
+    'Yes, I am.',
+    'Are you ready? We are!',
+    'Do you know who they are?',
+    'That is what we have.',
+    'Wherever you are, call me.',
+    'He is, of course, right.',
+    'She said "I am" loudly.',
+    'She said “I am” loudly.',
+  ]
+  same.forEach(str => {
+    const doc = nlp(str)
+    doc.contract()
+    t.equal(doc.text(), str, here + str)
+  })
+
+  const arr = [
+    ['It is what it is.', `It's what it is.`],
+    ['If he will go, I will.', `If he'll go, I will.`],
+    ['I am (mostly) fine.', `I'm (mostly) fine.`],
+    // these can end a clause
+    ['No, I am not.', `No, I'm not.`],
+    ['I did not, sadly.', `I didn't, sadly.`],
+    ['I can not.', `I can't.`],
+    ['I would have.', `I would've.`],
+  ]
+  arr.forEach(([str, want]) => {
+    const doc = nlp(str)
+    doc.contract()
+    t.equal(doc.text(), want, here + str)
+  })
+  t.end()
+})

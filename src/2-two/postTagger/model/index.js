@@ -587,11 +587,17 @@ const rules = [
   // [100th] of it → Fraction
   ['[(#Numeric && #Ord)] of .', Frac],
   // [a twenty fifth] of it → Fraction
-  ['[(a|one) #Card?+ #Ord] of', Frac],
+  // (but not: the one hundred third of them)
+  ['the? [(a|one) #Card?+ #Ord] of', Frac, { n: 'the one #Mult+ (#Val && !#Mult)' }],
 
   // a sixteenth, one twenty fifth (without a following noun) → Fraction
   // (not the end of a bigger number: twenty one millionth)
-  ...['^', `!${numLead} `].map(before => [`${before}[(a|one) #Card+? (#Ord && !first && !second)]$`, Frac]),
+  // (or a bigger number of its own: one hundred third, one thousand two hundredth)
+  ...['^', `!${numLead} `].map(before => [
+    `${before}[(a|one) #Card+? (#Ord && !first && !second)]$`,
+    Frac,
+    { n: '(a|one) #Mult+ (#Val && !#Mult)' },
+  ]),
   ['(a|one) (half|quarter)$', Frac],
 
   // 3 out of 5 → Fraction

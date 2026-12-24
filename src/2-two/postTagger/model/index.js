@@ -54,6 +54,9 @@ const notIf = '(i|we|they)' //we do not go
 const companySuffix = '(inc|ltd|llc|co|corp|corporation|company|limited)'
 const fractionNoun = '(the|this|that|each|every|last|final|next|#Ord|#Poss)'
 // a 'one' after these is part of a bigger number - twenty one, thousand one
+// what a museum is about - 'Museum of Fine Arts'
+const museumWords = ['art', 'arts', 'history', 'science', 'design', 'industry', 'technology', 'culture']
+const museumWord = `(${museumWords.join('|')})`
 const numLead = '(#Multiple|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)'
 const singularDet = 'a|an|this|that|each|every|another'
 const afterModal = '#Inf|have|not' // may [be], may [have], may [not]
@@ -1075,6 +1078,16 @@ const multi = [
     Org,
     { n: '@hasComma #Country' },
   ]),
+  // Museum of Modern [Art] → Place
+  ...museumWords.map(word => [`(museum && #Place) of #Place{0,3} [(@isTitleCase && ${word})]`, Place]),
+  // Museum of Science [and Industry] → Place
+  [`(museum && #Place) of #Place{0,3} ${museumWord} [and ${museumWord}]`, Place, { n: 'and !@isTitleCase' }],
+  // [National] Gallery of Ireland → Place
+  ['[(@isTitleCase && national)] #Place{0,2} (gallery && #Place)', Place],
+  // Metropolitan [Museum of Art] → Organization
+  [`#Org [(museum && #Place) of #Place{0,3} ${museumWord}?]`, Org],
+  // National Museum of Science [and Technology] → Organization
+  [`#Org (museum && #Place) of #Place{0,3} ${museumWord} [and ${museumWord}]`, Org, { n: 'and !@isTitleCase' }],
   // Name pairs can be business names without a known organization suffix. → ProperNoun
   ['#Prop & #Prop', Prop],
   // John & Mary Ltd → Organization

@@ -45,21 +45,14 @@ const decimalFraction = num => {
 
 const isPercent = value => value.has('#Pct') || value.after('^per cent').found
 
-// a written sign replaces a numeric minus stored as pre-punctuation - '(-5)'
-const dropPreSign = (value, str) => {
+// the sign and point of '(-.5)' are stored as pre-punctuation - drop them, the new text has its own
+const dropPreSign = value => {
   const first = value.docs[0][0]
-  if (/[-−]$/.test(first.pre) && /^(-|minus\b)/.test(str)) {
-    first.pre = first.pre.slice(0, -1)
-  }
+  first.pre = first.pre.replace(/(?<!\.)\.$/, '').replace(/[-−]$/, '')
 }
 
 const replaceNumber = (value, str) => {
-  // A leading decimal point is stored as pre-punctuation.
-  const first = value.docs[0][0]
-  if (/\.$/.test(first.pre) && /^\d/.test(first.text)) {
-    first.pre = first.pre.slice(0, -1)
-  }
-  dropPreSign(value, str)
+  dropPreSign(value)
   return value.replaceWith(str).firstTerm()
 }
 

@@ -19,7 +19,7 @@ const convert = (view, tag, skip, getFormat) => {
       return val
     }
     const str = format(obj, getFormat(val))
-    dropPreSign(val, str)
+    dropPreSign(val)
     val.replaceWith(str, { tags: true, possessives: true })
     // Generated currency words keep their noun tags.
     val.not('#Currency').tag(tag)

@@ -67,6 +67,23 @@ const addIrregulars = function (model, conj) {
   })
 }
 
+const addCompute = function (compute, plugin, hooks) {
+  const pluginHooks = plugin.hooks || []
+  Object.keys(plugin.compute).forEach(name => {
+    const isSharedHook = pluginHooks.includes(name) && hooks.includes(name) && Object.hasOwn(compute, name)
+    if (!isSharedHook) {
+      compute[name] = plugin.compute[name]
+      return
+    }
+    const previous = compute[name]
+    const next = plugin.compute[name]
+    compute[name] = function (...args) {
+      previous.apply(this, args)
+      next.apply(this, args)
+    }
+  })
+}
+
 const extend = function (plugin, world, View, nlp) {
   // support array of plugins
   if (Array.isArray(plugin)) {
@@ -85,11 +102,17 @@ const extend = function (plugin, world, View, nlp) {
   }
   // shallow-merge compute
   if (plugin.compute) {
-    Object.assign(compute, plugin.compute)
+    addCompute(compute, plugin, hooks)
   }
   // append new hooks
   if (hooks) {
-    world.hooks = hooks.concat(plugin.hooks || [])
+    world.hooks = hooks.slice(0)
+    const pluginHooks = plugin.hooks || []
+    pluginHooks.forEach(name => {
+      if (!world.hooks.includes(name)) {
+        world.hooks.push(name)
+      }
+    })
   }
   // Notify plugins when replacement creates new terms.
   if (plugin.onReplace) {

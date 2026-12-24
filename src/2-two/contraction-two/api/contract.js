@@ -1,4 +1,4 @@
-const postPunct = /[,)"';:\-–—.…]/
+const postPunct = /[,)"'”’;:\-–—.…!?]/
 
 const contractTerms = function (terms, suffix) {
   //avoid any problematic punctuation
@@ -24,11 +24,16 @@ const contractTerms = function (terms, suffix) {
 }
 
 // contract each match on its own
-const setContraction = function (m, suffix) {
-  m.docs.forEach(terms => contractTerms(terms, suffix))
+const setContraction = function (m, suffix, canEnd) {
+  m.docs.forEach(terms => {
+    // "i didn't." is fine, but not "yes, i'm." or "wherever you're, call me"
+    if (canEnd || !postPunct.test(terms[terms.length - 1].post)) {
+      contractTerms(terms, suffix)
+    }
+  })
 }
 
-// [match, suffix] - in order, as earlier contractions hide words from later ones
+// [match, suffix, canEnd] - in order, as earlier contractions hide words from later ones
 const contractions = [
   // we are -> we're
   ['(we|they|you) are', `'re`],
@@ -40,14 +45,14 @@ const contractions = [
   ['#Pers is', `'s`],
   // spencer would -> spencer'd
   ['#Pers would', `'d`],
-  // would not -> wouldn't (skip words already contracted above, like he's)
+  // would not -> wouldn't
   ['(is|was|were|had|would|should|could|do|does|did|have|has) not', `n't`, true],
   // can not -> can't
-  ['can not', `'t`],
+  ['can not', `'t`, true],
   // i have -> i've
   ['(i|we|they) have', `'ve`],
   // would have -> would've
-  ['(would|should|could) have', `'ve`],
+  ['(would|should|could) have', `'ve`, true],
   // i am -> i'm
   ['i am', `'m`],
 ]
@@ -55,12 +60,13 @@ const contractions = [
 /** turn 'i am' into i'm */
 const contract = function () {
   const doc = this.not('@hasContraction')
-  contractions.forEach(([match, suffix, skipDone]) => {
+  contractions.forEach(([match, suffix, canEnd]) => {
     let m = doc.match(match)
-    if (skipDone) {
+    // don't turn he's into he'sn't
+    if (suffix === `n't`) {
       m = m.ifNo('@hasContraction')
     }
-    setContraction(m, suffix)
+    setContraction(m, suffix, canEnd)
   })
   return this
 }

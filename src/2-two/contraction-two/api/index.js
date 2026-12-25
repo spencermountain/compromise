@@ -14,7 +14,8 @@ const api = function (View) {
       this.docs.forEach(terms => {
         const isTitleCase = titleCase.test(terms[0].text)
         terms.forEach((t, i) => {
-          t.text = t.implicit || ''
+          // an overlapping match may have expanded it already
+          t.text = t.implicit || t.text
           delete t.implicit
           //add whitespace
           if (i < terms.length - 1 && t.post === '') {

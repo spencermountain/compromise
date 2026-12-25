@@ -12,6 +12,7 @@ import { isPercent, dropPreSign, dropUnits } from './_conversion.js'
 import toFraction from './toFraction.js'
 import toPercentage from './toPercentage.js'
 import toDecimal from './toDecimal.js'
+import { add as addDecimals } from '../money/_decimal.js'
 
 const ordinalMatch = '#Ord'
 const textValueMatch = '#TxtNum'
@@ -164,10 +165,10 @@ const addMethod = function (View) {
       // unparseable values stay as they are
       const add = (obj, by) => {
         if (obj.num !== null) {
-          obj.num = this._add(obj.num, by)
+          obj.num = addDecimals(obj.num, by)
         }
       }
-      return edit(this, n, opts, add, (num, by) => this._add(num, by), (val, obj) => obj.isText)
+      return edit(this, n, opts, add, addDecimals, (val, obj) => obj.isText)
     }
     /** decrease each number by n*/
     subtract(n, opts) {
@@ -180,10 +181,6 @@ const addMethod = function (View) {
     /** decrease each number by 1 */
     decrement() {
       return this.add(-1)
-    }
-    // Subclasses may supply decimal arithmetic.
-    _add(a, b) {
-      return a + b
     }
     // Let subclasses select the numeric portion of each phrase.
     _mapNumbers(fn) {

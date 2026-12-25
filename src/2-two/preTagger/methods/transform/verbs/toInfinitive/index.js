@@ -1,5 +1,6 @@
 import { convert } from 'suffix-thumb'
 import getTense from '../getTense/index.js'
+import conjugate from '../conjugate/index.js'
 import { toSet } from '../../../../../_lib.js'
 import { Participle, Past, Pres, Ger } from '../../../../tagSet/_lib.js'
 
@@ -31,6 +32,22 @@ const byTense = {
   [Ger]: 'fromGerund',
 }
 
+// 'broken' can be tagged as a past-tense, and 'put' as a participle
+// so look for a known verb that conjugates back
+const fromIrregular = (verb, inf, model) => {
+  const { fromPast, fromParticiple } = model.two.models
+  const lex = model.one.lexicon || {}
+  const isFrom = str => {
+    const { PastTense, Participle: pastPrt } = conjugate(str, model)
+    return PastTense === verb || pastPrt === verb
+  }
+  if (isFrom(inf)) {
+    return inf
+  }
+  const others = [convert(verb, fromPast), convert(verb, fromParticiple)]
+  return others.find(str => lex[str] && isFrom(str)) || inf
+}
+
 const toInfinitive = function (str, model, tense) {
   const { prefix, verb, particle } = toParts(str, model)
   let inf = ''
@@ -43,6 +60,9 @@ const toInfinitive = function (str, model, tense) {
     inf = 'be'
   } else if (Object.hasOwn(byTense, tense)) {
     inf = convert(verb, model.two.models[byTense[tense]])
+    if ((tense === Past || tense === Participle) && !verb.endsWith('ed')) {
+      inf = fromIrregular(verb, inf, model)
+    }
   } else {
     return str
   }

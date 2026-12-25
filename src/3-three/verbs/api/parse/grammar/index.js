@@ -1,4 +1,4 @@
-import forms, { InfForm } from './forms.js'
+import forms, { InfForm, AuxPres } from './forms.js'
 import { Pres } from '../../../../../2-two/preTagger/tagSet/_lib.js'
 import { causative, cloneSelection } from '../../../../_lib.js'
 
@@ -43,11 +43,14 @@ const isInfinitive = function (vb) {
 const getGrammar = function (vb, res) {
   const grammar = {}
   const infinitive = isInfinitive(vb)
+  // 'but don't stop walking' has no subject, so it could be a command
+  const command = vb.has('do') && vb.has('#Ger') &&
+    !vb.before('(i|you|we|they|who) #Adv+?$').concat(vb.before('^(#Det|#Adj|#Poss)+? #Plural #Adv+?$')).notIf('@hasComma').found
   // make it easy to classify, first
   vb = cleanUp(vb, res)
   for (let i = 0; i < forms.length; i += 1) {
     const todo = forms[i]
-    if (vb.has(todo.match)) {
+    if (vb.has(todo.match) && !(command && todo.name === AuxPres)) {
       grammar.form = todo.name
       Object.assign(grammar, todo.data)
       break //only match one

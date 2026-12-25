@@ -14,7 +14,8 @@ const withPrefix = (obj, str) => {
 
 const format = function (obj, fmt) {
   if (fmt === 'TextOrdinal') {
-    const { prefix, suffix } = makeSuffix(obj)
+    // 'millionth dollar', not 'millionth dollars'
+    const { prefix, suffix } = makeSuffix({ ...obj, num: 1 })
     return prefix + textOrdinal(obj) + suffix
   }
   if (fmt === Ord) {
@@ -31,4 +32,5 @@ const format = function (obj, fmt) {
   }
   return withPrefix(obj, String(num)) + obj.suffix
 }
+export { withPrefix }
 export default format

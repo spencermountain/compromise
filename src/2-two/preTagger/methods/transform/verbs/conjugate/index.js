@@ -1,6 +1,14 @@
 import { convert } from 'suffix-thumb'
 import { Adj } from '../../../../tagSet/_lib.js'
 
+// mistake, overdraw, undertake
+const prefix = /^(back|be|brow|fore?|ghost|inter|mis|out|over|par|re|under)/
+
+const isParticiple = (str, model) => {
+  const lex = model.one.lexicon || {}
+  return lex[str] === 'Participle' || lex[str] === Adj
+}
+
 //we run this on every verb in the lexicon, so please keep it fast
 //we assume the input word is a proper infinitive
 const conjugate = function (inf, model) {
@@ -27,10 +35,13 @@ const conjugate = function (inf, model) {
   // add past-participle if it's interesting
   // drive -> driven (not drove)
   let pastPrt = convert(str, toParticiple)
-  if (pastPrt !== inf && pastPrt !== found.PastTense) {
-    // ensure it's a known participle
-    const lex = model.one.lexicon || {}
-    if (lex[pastPrt] === 'Participle' || lex[pastPrt] === Adj) {
+  if (/(came|ran)$/.test(found.PastTense)) {
+    // became -> become, ran -> run
+    found.Participle = str
+  } else if (pastPrt !== inf && pastPrt !== found.PastTense) {
+    // ensure it's a known participle, or built on one (mistaken, overdrawn)
+    const isIrregular = !found.PastTense.endsWith('ed')
+    if (isParticiple(pastPrt, model) || (isIrregular && isParticiple(pastPrt.replace(prefix, ''), model))) {
       // one exception
       if (inf === 'play') {
         pastPrt = 'played'

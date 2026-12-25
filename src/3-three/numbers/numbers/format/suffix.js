@@ -22,6 +22,9 @@ const suffixes = {
   '°': 'degrees'
 }
 
+// every word written for a symbol - 'dollars', 'dollar'
+const symbolWords = Object.values({ ...prefixes, ...suffixes }).flatMap(str => [str, str.replace(/s$/, '')])
+
 const addSuffix = function (obj) {
   const res = {
     suffix: '',
@@ -49,4 +52,5 @@ const addSuffix = function (obj) {
   return res
 }
 
+export { symbolWords }
 export default addSuffix

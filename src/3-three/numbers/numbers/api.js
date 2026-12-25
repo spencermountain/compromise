@@ -40,7 +40,7 @@ const edit = (view, n, opts, apply, operation, isText, strip) => {
     if (strip) {
       val = val.not(strip)
     }
-    dropPreSign(val, str)
+    dropPreSign(val)
     val.replaceWith(str, keep)
     // 'two dogs bark' -> 'one dog barks', unless {agree: false}. A year counts nothing - "2020's election"
     const counts = fmt !== Ord && fmt !== textOrdinal && !val.has('(#Year|#Poss)')
@@ -112,7 +112,7 @@ const addMethod = function (View) {
           num += format(obj, Ord).slice(obj.prefix.length).match(/[a-z]+/)[0]
         }
         const str = withPrefix(obj, num) + obj.suffix
-        dropPreSign(val, str)
+        dropPreSign(val)
         val.replaceWith(str, keep)
         return val
       })

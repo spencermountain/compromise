@@ -154,7 +154,8 @@ const parseNumber = function (m) {
     const text = str.slice(0, end)
     // the tagger already decided if this is a year
     const year = m.has('#Year') ? parseYear(text) : null
-    num = year ?? parseText(text)
+    // '-$2 million' has its sign before the symbol
+    num = year ?? parseText(text.replace(/^[-−](?=[^0-9.])/, 'minus '))
     // 'negative zero'
     if (num === 0) {
       num = 0

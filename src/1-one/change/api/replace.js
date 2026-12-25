@@ -55,7 +55,9 @@ const restoreOriginal = function (terms, original, keep) {
   }
   // try to keep some pre-punctuation
   if (original.pre) {
-    terms[0].pre = original.pre
+    // the minus of '-0.5' is pre-punctuation, too
+    const isNegative = terms[0].pre.endsWith('-') && !original.pre.endsWith('-')
+    terms[0].pre = original.pre + (isNegative ? '-' : '')
   }
   // try to keep any post-punctuation
   if (original.post) {

@@ -3,7 +3,6 @@ import find from './find.js'
 import parse from './parse.js'
 import mapNumbers from './_lib.js'
 import { jsonWith } from '../../_lib.js'
-import { add } from './_decimal.js'
 
 const plugin = function (View, Numbers) {
   /**
@@ -29,7 +28,6 @@ const plugin = function (View, Numbers) {
 
   // These conversions do not describe monetary amounts.
   Object.assign(Money.prototype, {
-    _add: add,
     toOrdinal: undefined,
     toCardinal: undefined,
     toFraction: undefined,

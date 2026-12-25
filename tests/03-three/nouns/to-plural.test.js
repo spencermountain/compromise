@@ -374,3 +374,26 @@ test('toPlural - agreement:', function (t) {
   t.equal(doc.text(), 'a captains is here', here + 'agreement off')
   t.end()
 })
+
+test('toPlural -man:', function (t) {
+  const arr = [
+    ['policeman', 'policemen'],
+    ['businessman', 'businessmen'],
+    ['chairwoman', 'chairwomen'],
+    ['fisherman', 'fishermen'],
+    ['spokesman', 'spokesmen'],
+    ['human', 'humans'],
+    ['shaman', 'shamans'],
+    ['talisman', 'talismans'],
+    ['ottoman', 'ottomans'],
+    ['caiman', 'caimans'],
+  ]
+  arr.forEach(function (a) {
+    const doc = nlp(`the ${a[0]} was here`)
+    doc.nouns().toPlural()
+    t.equal(doc.text(), `the ${a[1]} were here`, here + a[0])
+    doc.nouns().toSingular()
+    t.equal(doc.text(), `the ${a[0]} was here`, here + a[1] + ' back')
+  })
+  t.end()
+})

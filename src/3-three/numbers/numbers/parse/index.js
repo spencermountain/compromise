@@ -1,7 +1,7 @@
 import parseText from './toNumber/index.js'
 import parseFraction from '../../fractions/parse.js'
 import spokenYear from '../../../../2-two/preTagger/methods/spokenYear.js'
-import { dropUnits } from '../_conversion.js'
+import { dropUnits, shiftDecimal } from '../_conversion.js'
 
 // 'twenty twenty-six'
 const parseYear = str => spokenYear(str.split(/[ -]/))
@@ -48,6 +48,9 @@ const findSymbol = function (str, m) {
   return found[1]
 }
 
+// zeros to add for a short magnitude - '$5k'
+const magnitudes = { k: 3, m: 6, b: 9, bn: 9 }
+
 const parseNumeric = function (str, m) {
   str = str.replace(/,/g, '')
   const found = str.match(numericForm)
@@ -71,15 +74,11 @@ const parseNumeric = function (str, m) {
   if (suffix === "'s" && m.has('#Poss')) {
     suffix = ''
   }
-  // support M for million, k for thousand
-  // if (suffix === 'm' || suffix === 'M') {
-  //   num *= 1000000
-  //   suffix = ''
-  // }
-  // if (suffix === 'k' || suffix === 'k') {
-  //   num *= 1000
-  //   suffix = ''
-  // }
+  // '$2.5m' is 2,500,000 - but '2.5m' may be metres
+  if (num !== null && /\p{Currency_Symbol}$/u.test(prefix) && Object.hasOwn(magnitudes, suffix)) {
+    num = shiftDecimal(num, magnitudes[suffix])
+    suffix = ''
+  }
   return {
     prefix,
     num,

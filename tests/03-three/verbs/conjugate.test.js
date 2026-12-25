@@ -4,6 +4,36 @@ const here = '[three/verbs/conjugate] '
 
 const arr = [
   {
+    Infinitive: 'kidnap',
+    PresentTense: 'kidnaps',
+    Gerund: 'kidnapping',
+    PastTense: 'kidnapped',
+  },
+  {
+    Infinitive: 'rivet',
+    PresentTense: 'rivets',
+    Gerund: 'riveting',
+    PastTense: 'riveted',
+  },
+  {
+    Infinitive: 'pivot',
+    PresentTense: 'pivots',
+    Gerund: 'pivoting',
+    PastTense: 'pivoted',
+  },
+  {
+    Infinitive: 'outfit',
+    PresentTense: 'outfits',
+    Gerund: 'outfitting',
+    PastTense: 'outfitted',
+  },
+  {
+    Infinitive: 'catalog',
+    PresentTense: 'catalogs',
+    Gerund: 'cataloging',
+    PastTense: 'cataloged',
+  },
+  {
     Infinitive: 'allow',
     PresentTense: 'allows',
     Gerund: 'allowing',
@@ -986,5 +1016,13 @@ test('conjugation:', function (t) {
       test_conjugation(inf, o, 'Gerund', from)
     }
   })
+  t.end()
+})
+
+// 'programmed' can be from 'programme', too
+test('program:', function (t) {
+  const doc = nlp('he programs robots')
+  doc.verbs().toGerund()
+  t.equal(doc.text(), 'he is programming robots', here + 'gerund')
   t.end()
 })

@@ -113,7 +113,7 @@ doc.contractions(0).text()     // "i'm"
 
 | Ending | Reads as | Example |
 |---|---|---|
-| `n't` | `not` | `didn't` → `did not`, `can't` → `can not`, `won't` → `will not`, `shan't` → `should not` |
+| `n't` | `not` | `didn't` → `did not`, `can't` → `can not`, `won't` → `will not`, `shan't` → `shall not` |
 | `'ll` | `will` | `spencer'll` → `spencer will` |
 | `'ve` | `have` | `we've`, `should've`, `might've` → `might have` |
 | `'re` | `are` | `they're` |

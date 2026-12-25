@@ -120,6 +120,13 @@ const parseNumber = function (m) {
       return res
     }
   }
+  // 'minus 5%' keeps its symbol, like '-5%'
+  if (m.terms().length === 2 && /^(minus|negative) /.test(str) && !m.has('#Frac')) {
+    const res = parseNumeric(str.replace(/^[a-z]+ /, ''), m.terms().last())
+    if (res !== null && res.num !== null && res.suffix) {
+      return { ...res, num: -res.num || 0, hasComma, unit }
+    }
+  }
   const prefix = findSymbol(str, m)
   // 'two and a half thousand' is (2 + 0.5) * 1000
   if (m.has('(#Frac && !(a|of|and)) (#Mult && !#Frac && !#Ord)+$')) {

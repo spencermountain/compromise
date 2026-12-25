@@ -63,3 +63,22 @@ test('percent-tag:', function (t) {
   })
   t.end()
 })
+
+test('minus percent:', function (t) {
+  const arr = [
+    ['minus 5%', 'toText', 'minus five percent'],
+    ['negative 5.5%', 'toText', 'minus five point five percent'],
+    ['minus 5%', 'toOrdinal', '-5th%'],
+    ['minus 1,000%', 'toLocaleString', '-1,000%'],
+    ['minus 5%', 'increment', '-4%'],
+    ['minus 5°', 'toText', 'minus five degrees'],
+    ['minus 1/2', 'toText', 'minus one half'],
+  ]
+  arr.forEach(([str, method, want]) => {
+    const doc = nlp(`it was ${str} today`)
+    doc.numbers()[method]()
+    t.equal(doc.text(), `it was ${want} today`, here + str + ' ' + method)
+  })
+  t.deepEqual(nlp('it was minus 5° today').numbers().get(), [-5], here + 'minus 5°')
+  t.end()
+})

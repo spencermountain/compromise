@@ -3,12 +3,12 @@ import keepClass, { jsonWith } from '../../_lib.js'
 import { Numeric, Ord, Card, TxtNum } from '../../../2-two/preTagger/tagSet/_lib.js'
 import find from './find.js'
 import parse from './parse/index.js'
-import format from './format/index.js'
+import format, { withPrefix } from './format/index.js'
 import isUnit from './isUnit.js'
 import isValid from './isValid.js'
 import convert from './_lib.js'
 import agree from './agree.js'
-import { isPercent, dropPreSign } from './_conversion.js'
+import { isPercent, dropPreSign, dropUnits } from './_conversion.js'
 import toFraction from './toFraction.js'
 import toPercentage from './toPercentage.js'
 import toDecimal from './toDecimal.js'
@@ -26,6 +26,7 @@ const edit = (view, n, opts, apply, operation, isText, strip) => {
     n = parse(n).num
   }
   const res = view._mapNumbers(val => {
+    val = dropUnits(val)
     const obj = parse(val)
     apply(obj, n)
     if (obj.num === null) {
@@ -99,6 +100,7 @@ const addMethod = function (View) {
     toLocaleString() {
       const m = this
       const res = m._mapNumbers(val => {
+        val = dropUnits(val)
         const obj = parse(val)
         // leave '1/2' alone
         if (obj.num === null || val.has('(#Frac && #Numeric)')) {
@@ -109,7 +111,7 @@ const addMethod = function (View) {
         if (val.has(ordinalMatch)) {
           num += format(obj, Ord).slice(obj.prefix.length).match(/[a-z]+/)[0]
         }
-        const str = obj.prefix + num + obj.suffix
+        const str = withPrefix(obj, num) + obj.suffix
         dropPreSign(val)
         val.replaceWith(str, keep)
         return val

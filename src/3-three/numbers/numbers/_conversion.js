@@ -1,3 +1,5 @@
+import { symbolWords } from './format/suffix.js'
+
 // Shift decimal places without introducing multiplication rounding artifacts.
 const shiftDecimal = (num, places) => {
   const [coefficient, exponent = '0'] = String(num).split('e')
@@ -45,6 +47,16 @@ const decimalFraction = num => {
 
 const isPercent = value => value.has('#Pct') || value.after('^per cent').found
 
+// the words toText() writes for a symbol are not part of the number - 'five [percent]'
+const unitWord = `(#Currency|#Unit|${symbolWords.join('|')})`
+const dropUnits = value => {
+  // cheap check of the last term, before any matching
+  if (value.docs[0]?.at(-1).tags.has('Value') || !value.has(`#Value ${unitWord}+$`)) {
+    return value
+  }
+  return value.not(`${unitWord}+$`)
+}
+
 // the sign and point of '(-.5)' are stored as pre-punctuation - drop them, the new text has its own
 const dropPreSign = value => {
   const first = value.docs[0][0]
@@ -56,4 +68,4 @@ const replaceNumber = (value, str) => {
   return value.replaceWith(str).firstTerm()
 }
 
-export { shiftDecimal, decimalText, decimalFraction, isPercent, replaceNumber, dropPreSign }
+export { shiftDecimal, decimalText, decimalFraction, isPercent, replaceNumber, dropPreSign, unitWord, dropUnits }

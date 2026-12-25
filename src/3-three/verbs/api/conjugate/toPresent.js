@@ -113,7 +113,7 @@ const forms = {
     // 'did provide' -> 'does provide'
     if (parsed.auxiliary.has('did')) {
       const str = doDoes(vb, parsed)
-      vb.replace(parsed.auxiliary, str)
+      vb.replace('did', str)
       return vb
     }
     toGerund(vb, parsed)

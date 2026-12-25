@@ -13,6 +13,8 @@ const cases = [
   ['(-.5)', 'toOrdinal', '(-0.5th)'],
   ['(-0.5)', 'toOrdinal', '(-0.5th)'],
   ['(-5)', 'toPercentage', '(-500%)'],
+  ['lost -$2 million today', 'toOrdinal', 'lost minus two millionth dollar today'],
+  ['lost -$2 million today', 'toText', 'lost -$2 million today'],
 ]
 
 test(here + 'the point and sign are written once', t => {
@@ -30,5 +32,6 @@ test(here + 'a negative number can become positive', t => {
   t.equal(doc.text(), '(5) and (9.5)', here + 'add')
   doc.numbers().set(-3)
   t.equal(doc.text(), '(-3) and (-3)', here + 'set')
+  t.deepEqual(nlp('lost -$2 million today').numbers().get(), [-2000000], here + 'minus before a symbol')
   t.end()
 })

@@ -3,6 +3,7 @@ import simpleMerge from './02-simple-merge.js'
 import smartMerge from './03-smart-merge.js'
 import quoteMerge from './04-quote-merge.js'
 import parensMerge from './05-parens-merge.js'
+import closedSplit from './06-closed-split.js'
 //(Rule-based sentence boundary segmentation) - chop given text into its proper sentences.
 // Ignore periods/questions/exclamations used in acronyms/abbreviations/numbers, etc.
 //regs-
@@ -26,6 +27,8 @@ const splitSentences = function (text, world) {
   sentences = quoteMerge(sentences)
   // allow 'i thought (no way!) and left.'
   sentences = parensMerge(sentences)
+  // split 'he said, "I am." I think so.'
+  sentences = closedSplit(sentences, world)
   //if we never got a sentence, return the given text
   if (sentences.length === 0) {
     return [text]

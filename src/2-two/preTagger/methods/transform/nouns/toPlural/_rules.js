@@ -12,8 +12,12 @@ const suffixes = {
   ],
   f: [
     [/^(dwar|handkerchie|hoo|scar|whar)f$/i, '$1ves'],
-    [/^((?:ca|e|ha|(?:our|them|your)?se|she|wo)l|lea|loa|shea|thie)f$/i, '$1ves'],
+    [/^((?:e|(?:our|them|your)?se)l)f$/i, '$1ves'],
+    // 'shelf', and 'bookshelf'
+    [/((?:ca|ha|she|wo)l|lea|loa|shea|thie)f$/i, '$1ves'],
   ],
+  // a hard 'ch', like 'monarch'
+  h: [[/((?:hier|mon|olig|[mp]atri)arch|eunuch|loch|tech)$/i, '$1s']],
   i: [[/(octop|vir)i$/i, '$1i']],
   m: [[/([ti])um$/i, '$1a']],
   n: [[/^(oxen)$/i, '$1']],

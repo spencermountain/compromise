@@ -3,7 +3,9 @@ export default [
   [/([^v])ies$/i, '$1y'],
   [/(ise)s$/i, '$1'],//promises
   [/(kn|^l|[^o]l|w)ives$/i, '$1ife'],//lives, knives, wives
-  [/^((?:ca|e|ha|(?:our|them|your)?se|she|wo)l|lea|loa|shea|thie)ves$/i, '$1f'],
+  [/^((?:e|(?:our|them|your)?se)l)ves$/i, '$1f'],
+  [/((?:ca|ha|she|wo)l|lea|loa|shea|thie)ves$/i, '$1f'],//wolves, bookshelves
+  [/((?:^|back|belly|ear|head|heart|stomach|tooth)ache|cache|(?:cl|n|qu)iche|avalanche|creche|douche|mo?ustache)s$/i, '$1'],//headaches, not beaches
   [/^(dwar|handkerchie|hoo|scar|whar)ves$/i, '$1f'],
   [/(antenn|formul|nebul|vertebr|vit)ae$/i, '$1a'],
   [/(octop|vir|radi|nucle|fung|cact|stimul)(i)$/i, '$1us'],

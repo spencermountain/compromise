@@ -53,7 +53,7 @@ const insert = function (input, view, prepend, opts = {}) {
       cleanPrepend(home, ptr, terms, document, agree)
     } else {
       expandContraction(view.update([ptr]).lastTerm())
-      cleanAppend(home, ptr, terms, document, agree)
+      cleanAppend(home, ptr, terms, view, agree)
     }
     // harden the pointer
     if (document[n]?.[ptr[1]]) {

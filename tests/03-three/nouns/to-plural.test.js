@@ -160,6 +160,7 @@ test('toPlural:', function (t) {
     ['lip', 'lips'],
     ['lipstick', 'lipsticks'],
     ['lock', 'locks'],
+    ['louse', 'lice'],
     ['magazine', 'magazines'],
     ['man', 'men'],
     ['mango', 'mangos'],

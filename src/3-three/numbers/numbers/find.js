@@ -82,6 +82,11 @@ const splitNumbers = function (m) {
   m = m.splitAfter('#NumberRange')
   // june 5th 1999
   m = m.splitBefore('#Year')
+  // Split after the fraction so a mixed number like '1 1/2' stays together.
+  if (m.has('#Frac #Numeric')) {
+    const fractions = m.match('(#Numeric && #Frac)').filter(f => f.after('^#Numeric').found)
+    m = m.splitAfter(fractions)
+  }
   return m
 }
 

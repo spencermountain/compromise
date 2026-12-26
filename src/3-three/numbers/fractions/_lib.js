@@ -12,7 +12,10 @@ const replaceFraction = (view, str) => {
   const replacement = view.fromText(str).tag(Frac)
   const end = start + replacement.wordCount()
   view.replaceWith(replacement)
-  return view.toView([[sentence, start, end]])
+  const result = view.toView([[sentence, start, end]])
+  // Replacement can retag 'half' in 'one half' as a noun.
+  result.match('half').tag(Frac)
+  return result
 }
 
 export { isValid, replaceFraction }

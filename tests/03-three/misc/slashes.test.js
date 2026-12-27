@@ -29,3 +29,55 @@ test('three-slashes.split', function (t) {
   t.equal(doc.has('#SlashedTerm'), false, here + 'has no slash-tag')
   t.end()
 })
+
+test('split selects only the new words', function (t) {
+  const arr = [
+    ['he/she he said', ['he she'], 'he she he said'],
+    ['yes/no no no', ['yes no'], 'yes no no no'],
+    ['a him/her her and black/white white cats', ['him her', 'black white'], 'a him her her and black white white cats'],
+    ['one/two/one two', ['one two one'], 'one two one two'],
+  ]
+  arr.forEach(([str, split, text]) => {
+    const doc = nlp(str)
+    const m = doc.slashes().split()
+    t.deepEqual(m.out('array'), split, here + 'split selection: ' + str)
+    t.equal(doc.text(), text, here + 'split doc: ' + str)
+  })
+  t.end()
+})
+
+test('split keeps punctuation once', function (t) {
+  const arr = [
+    ['(him/her) now', '(him her) now'],
+    ['his/her, or their dog', 'his her, or their dog'],
+    ['"him/her" now', '"him her" now'],
+    ['either/or: maybe', 'either or: maybe'],
+    ['ask him/her, please', 'ask him her, please'],
+  ]
+  arr.forEach(([str, text]) => {
+    const doc = nlp(str)
+    doc.slashes().split()
+    t.equal(doc.text(), text, here + 'split punctuation: ' + str)
+  })
+  t.end()
+})
+
+test('split after a slash-word was removed', function (t) {
+  const arr = [
+    ['ask him/her', 'ask '],
+    [`a/b can't go`, `can't go`],
+    ['a/b https://foo.com', 'https://foo.com'],
+    ['he/she said so', 'said so'],
+    [`a/b c/d can't go`, `c d can't go`],
+    ['a/b c/d https://foo.com', 'c d https://foo.com'],
+    ['a/b c/d e/f g', 'c d e f g'],
+  ]
+  arr.forEach(([str, text]) => {
+    const doc = nlp(str)
+    const m = doc.slashes()
+    doc.slashes().first().remove()
+    t.doesNotThrow(() => m.split(), here + 'does not throw: ' + str)
+    t.equal(doc.text(), text, here + 'text: ' + str)
+  })
+  t.end()
+})

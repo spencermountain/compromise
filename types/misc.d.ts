@@ -49,7 +49,7 @@ export interface Term {
   root?: string
   index?: [n?: number, start?: number]
   id?: string
-  chunk?: string
+  chunk?: string | null
   dirty?: boolean
 
   // other things you may find...

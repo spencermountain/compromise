@@ -62,10 +62,30 @@ const isClockTime = function (doc) {
   return doc.has('^(at|by|before|around)? (quarter|half|five|ten|fifteen|twenty|5|10|15|20|25) (to|past|after) #Cardinal$')
 }
 
+const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
+// 'at 7am', '5pm to 6pm', but not '5pm until february', or 'now until 5pm'
+const isJustTime = function (doc) {
+  doc = doc.not('for #Value+ (hour|hours|hr|hrs|minute|minutes|min|mins)')
+  return doc.has('#Time') && !doc.has('now') && !doc.has('!(#Time|#Timezone|#Preposition|#Conjunction)')
+}
+
+// a time without a date is read as today - in 'every monday at 7am', use the next monday
+const nextDay = function (today, weekDays) {
+  let d = today
+  for (let i = 0; i < 7 && !weekDays[dayNames[d.day()]]; i += 1) {
+    d = d.add(1, 'day')
+  }
+  return d
+}
+
 // loop thru each range template
 const parseRanges = function (m, context) {
   // parse-out 'every week ..'
   const repeats = repeating(m, context) || {}
+  const weekDays = repeats.repeat?.filter?.weekDays
+  if (weekDays && isJustTime(m)) {
+    context = { ...context, today: nextDay(context.today, weekDays) }
+  }
   // try picking-apart ranges
   let found = isClockTime(m) ? null : tryRanges(m, context)
   if (!found) {

@@ -3,15 +3,16 @@ import keepClass, { jsonWith } from '../../_lib.js'
 import { Numeric, Ord, Card, TxtNum } from '../../../2-two/preTagger/tagSet/_lib.js'
 import find from './find.js'
 import parse from './parse/index.js'
-import format from './format/index.js'
+import format, { withPrefix } from './format/index.js'
 import isUnit from './isUnit.js'
 import isValid from './isValid.js'
 import convert from './_lib.js'
 import agree from './agree.js'
-import { isPercent, dropPreSign } from './_conversion.js'
+import { isPercent, dropPreSign, dropUnits } from './_conversion.js'
 import toFraction from './toFraction.js'
 import toPercentage from './toPercentage.js'
 import toDecimal from './toDecimal.js'
+import { add as addDecimals } from '../money/_decimal.js'
 
 const ordinalMatch = '#Ord'
 const textValueMatch = '#TxtNum'
@@ -26,6 +27,7 @@ const edit = (view, n, opts, apply, operation, isText, strip) => {
     n = parse(n).num
   }
   const res = view._mapNumbers(val => {
+    val = dropUnits(val)
     const obj = parse(val)
     apply(obj, n)
     if (obj.num === null) {
@@ -39,7 +41,7 @@ const edit = (view, n, opts, apply, operation, isText, strip) => {
     if (strip) {
       val = val.not(strip)
     }
-    dropPreSign(val, str)
+    dropPreSign(val)
     val.replaceWith(str, keep)
     // 'two dogs bark' -> 'one dog barks', unless {agree: false}. A year counts nothing - "2020's election"
     const counts = fmt !== Ord && fmt !== textOrdinal && !val.has('(#Year|#Poss)')
@@ -99,6 +101,7 @@ const addMethod = function (View) {
     toLocaleString() {
       const m = this
       const res = m._mapNumbers(val => {
+        val = dropUnits(val)
         const obj = parse(val)
         // leave '1/2' alone
         if (obj.num === null || val.has('(#Frac && #Numeric)')) {
@@ -109,8 +112,8 @@ const addMethod = function (View) {
         if (val.has(ordinalMatch)) {
           num += format(obj, Ord).slice(obj.prefix.length).match(/[a-z]+/)[0]
         }
-        const str = obj.prefix + num + obj.suffix
-        dropPreSign(val, str)
+        const str = withPrefix(obj, num) + obj.suffix
+        dropPreSign(val)
         val.replaceWith(str, keep)
         return val
       })
@@ -162,10 +165,10 @@ const addMethod = function (View) {
       // unparseable values stay as they are
       const add = (obj, by) => {
         if (obj.num !== null) {
-          obj.num = this._add(obj.num, by)
+          obj.num = addDecimals(obj.num, by)
         }
       }
-      return edit(this, n, opts, add, (num, by) => this._add(num, by), (val, obj) => obj.isText)
+      return edit(this, n, opts, add, addDecimals, (val, obj) => obj.isText)
     }
     /** decrease each number by n*/
     subtract(n, opts) {
@@ -178,10 +181,6 @@ const addMethod = function (View) {
     /** decrease each number by 1 */
     decrement() {
       return this.add(-1)
-    }
-    // Subclasses may supply decimal arithmetic.
-    _add(a, b) {
-      return a + b
     }
     // Let subclasses select the numeric portion of each phrase.
     _mapNumbers(fn) {

@@ -1,3 +1,5 @@
+import { symbolWords } from './format/suffix.js'
+
 // Shift decimal places without introducing multiplication rounding artifacts.
 const shiftDecimal = (num, places) => {
   const [coefficient, exponent = '0'] = String(num).split('e')
@@ -45,22 +47,25 @@ const decimalFraction = num => {
 
 const isPercent = value => value.has('#Pct') || value.after('^per cent').found
 
-// a written sign replaces a numeric minus stored as pre-punctuation - '(-5)'
-const dropPreSign = (value, str) => {
-  const first = value.docs[0][0]
-  if (/[-−]$/.test(first.pre) && /^(-|minus\b)/.test(str)) {
-    first.pre = first.pre.slice(0, -1)
+// the words toText() writes for a symbol are not part of the number - 'five [percent]'
+const unitWord = `(#Currency|#Unit|${symbolWords.join('|')})`
+const dropUnits = value => {
+  // cheap check of the last term, before any matching
+  if (value.docs[0]?.at(-1).tags.has('Value') || !value.has(`#Value ${unitWord}+$`)) {
+    return value
   }
+  return value.not(`${unitWord}+$`)
+}
+
+// the sign and point of '(-.5)' are stored as pre-punctuation - drop them, the new text has its own
+const dropPreSign = value => {
+  const first = value.docs[0][0]
+  first.pre = first.pre.replace(/(?<!\.)\.$/, '').replace(/[-−]$/, '')
 }
 
 const replaceNumber = (value, str) => {
-  // A leading decimal point is stored as pre-punctuation.
-  const first = value.docs[0][0]
-  if (/\.$/.test(first.pre) && /^\d/.test(first.text)) {
-    first.pre = first.pre.slice(0, -1)
-  }
-  dropPreSign(value, str)
+  dropPreSign(value)
   return value.replaceWith(str).firstTerm()
 }
 
-export { shiftDecimal, decimalText, decimalFraction, isPercent, replaceNumber, dropPreSign }
+export { shiftDecimal, decimalText, decimalFraction, isPercent, replaceNumber, dropPreSign, unitWord, dropUnits }

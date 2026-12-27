@@ -1,7 +1,15 @@
 import { isTitleCase, toTitleCase, toLowerCase, matchCase } from './lib/_case.js'
 import { retag } from '../../../API/_helpers.js'
+import getUnion from '../../pointers/api/lib/union.js'
 const dollarStub = /\$[0-9a-z]+/g
 const fns = {}
+
+// words removed by another view can leave our pointers past the end of a sentence
+const keepInside = function (ptrs, document) {
+  return ptrs
+    .map(([n, start, end]) => [n, start, Math.min(end, (document[n] || []).length)])
+    .filter(([, start, end]) => start < end)
+}
 
 // doc.replace('foo', (m)=>{})
 const replaceByFn = function (main, fn, keep) {
@@ -55,7 +63,9 @@ const restoreOriginal = function (terms, original, keep) {
   }
   // try to keep some pre-punctuation
   if (original.pre) {
-    terms[0].pre = original.pre
+    // the minus of '-0.5' is pre-punctuation, too
+    const isNegative = terms[0].pre.endsWith('-') && !original.pre.endsWith('-')
+    terms[0].pre = original.pre + (isNegative ? '-' : '')
   }
   // try to keep any post-punctuation
   if (original.post) {
@@ -80,6 +90,12 @@ fns.replaceWith = function (input, keep = {}) {
   this.uncache()
   if (!main.found) {
     return main
+  }
+  // overlapping matches are replaced as one
+  const ptrs = main.fullPointer
+  const merged = getUnion(keepInside(ptrs, main.document), [])
+  if (merged.length < ptrs.length) {
+    main.ptrs = merged
   }
   if (typeof input === 'function') {
     return replaceByFn(main, input, keep)

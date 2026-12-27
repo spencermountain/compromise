@@ -1,5 +1,5 @@
 import { Participle, Ger, Conj, Aux } from '../../../../2-two/preTagger/tagSet/_lib.js'
-import { infinitive, inflect } from './inflect.js'
+import { infinitive, inflect, plain } from './inflect.js'
 import byForm from './_lib.js'
 import { noop, haveHas } from '../lib.js'
 import { SimplePres, SimpleFut, PresCond, PastCond, AuxFut, ModalPast, ModalInf, ModalPerfProg, InfForm } from '../parse/grammar/forms.js'
@@ -11,7 +11,7 @@ const simple = (vb, parsed) => {
   if (root.has('#Mod')) {
     return vb
   }
-  let str = infinitive(root, { keepPunct: false })
+  let str = infinitive(root, plain(root))
   if (str === 'be' && parsed.negative.has('not')) {
     const have = haveHas(vb, parsed)
     vb.replace(root, have)
@@ -20,7 +20,7 @@ const simple = (vb, parsed) => {
     return vb
   }
   // 'driven' || 'drove'
-  str = inflect(root, Participle, { keepPunct: false })
+  str = inflect(root, Participle, plain(root))
 
   // Replace emphatic do in place, retaining intervening adverbs and negation.
   if (auxiliary.has('(do|does|did)')) {

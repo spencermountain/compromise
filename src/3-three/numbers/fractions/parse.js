@@ -126,10 +126,13 @@ const round = n => {
 }
 
 const parseFraction = function (m) {
+  const negative = m.has('^minus')
   m = cloneSelection(m)
   const res = named(m) || slashForm(m) || nOutOfN(m) || compoundOrdinal(m) || nOrinalth(m) || oneNth(m) || null
   if (res !== null) {
-    // do the math
+    if (negative) {
+      res.numerator = -Math.abs(res.numerator)
+    }
     if (res.denominator !== 0) {
       res.decimal = res.numerator / res.denominator
       res.decimal = round(res.decimal)

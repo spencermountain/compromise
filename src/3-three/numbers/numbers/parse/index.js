@@ -1,6 +1,7 @@
 import parseText from './toNumber/index.js'
 import parseFraction from '../../fractions/parse.js'
 import spokenYear from '../../../../2-two/preTagger/methods/spokenYear.js'
+import { dropUnits, shiftDecimal } from '../_conversion.js'
 
 // 'twenty twenty-six'
 const parseYear = str => spokenYear(str.split(/[ -]/))
@@ -33,6 +34,23 @@ const rangeUnit = function (m) {
 // '-$4.00kg' -> ['-$', '4.00', 'kg']
 const numericForm = /^([^0-9.]*)(\.?[0-9][0-9,.]*)([^0-9,.].*)?$/
 
+// '$1.5 million' -> '$'
+const leadSymbol = /^(?:minus |negative |[-−])?([$€¥£])[0-9.]/
+// 'pounds' can be tagged as a unit, and 'US dollars' has no currency tag
+const currencyWord = '(#Currency|dollar|dollars|euro|pound|pounds|quid)'
+
+// the currency symbol of a many-word number, unless its currency is written out, too - '$2 million US dollars'
+const findSymbol = function (str, m) {
+  const found = str.match(leadSymbol)
+  if (found === null || m.after('^!#Value{1,5}').not('usd').has(currencyWord)) {
+    return ''
+  }
+  return found[1]
+}
+
+// zeros to add for a short magnitude - '$5k'
+const magnitudes = { k: 3, m: 6, b: 9, bn: 9 }
+
 const parseNumeric = function (str, m) {
   str = str.replace(/,/g, '')
   const found = str.match(numericForm)
@@ -56,15 +74,11 @@ const parseNumeric = function (str, m) {
   if (suffix === "'s" && m.has('#Poss')) {
     suffix = ''
   }
-  // support M for million, k for thousand
-  // if (suffix === 'm' || suffix === 'M') {
-  //   num *= 1000000
-  //   suffix = ''
-  // }
-  // if (suffix === 'k' || suffix === 'k') {
-  //   num *= 1000
-  //   suffix = ''
-  // }
+  // '$2.5m' is 2,500,000 - but '2.5m' may be metres
+  if (num !== null && /\p{Currency_Symbol}$/u.test(prefix) && Object.hasOwn(magnitudes, suffix)) {
+    num = shiftDecimal(num, magnitudes[suffix])
+    suffix = ''
+  }
   return {
     prefix,
     num,
@@ -77,6 +91,7 @@ const parseNumber = function (m) {
   if (typeof m === 'string') {
     return { num: parseYear(m) ?? parseText(m) }
   }
+  m = dropUnits(m)
   let str = m.text('reduced')
   if (m.text().includes('¢')) {
     str = str.replace(/^c|c$/g, '¢')
@@ -104,13 +119,21 @@ const parseNumber = function (m) {
       return res
     }
   }
+  // 'minus 5%' keeps its symbol, like '-5%'
+  if (m.terms().length === 2 && /^(minus|negative) /.test(str) && !m.has('#Frac')) {
+    const res = parseNumeric(str.replace(/^[a-z]+ /, ''), m.terms().last())
+    if (res !== null && res.num !== null && res.suffix) {
+      return { ...res, num: -res.num || 0, hasComma, unit }
+    }
+  }
+  const prefix = findSymbol(str, m)
   // 'two and a half thousand' is (2 + 0.5) * 1000
   if (m.has('(#Frac && !(a|of|and)) (#Mult && !#Frac && !#Ord)+$')) {
     const mult = m.match('(#Mult && !#Frac && !#Ord)+$')
     const lead = parseNumber(m.not(mult))
     const scale = parseText(mult.text('reduced'))
     if (lead.num !== null && scale) {
-      return { ...lead, num: lead.num * scale, unit }
+      return { ...lead, prefix, num: lead.num * scale, unit }
     }
   }
   // -- parse text-formats --
@@ -137,21 +160,22 @@ const parseNumber = function (m) {
     const text = str.slice(0, end)
     // the tagger already decided if this is a year
     const year = m.has('#Year') ? parseYear(text) : null
-    num = year ?? parseText(text)
+    // '-$2 million' has its sign before the symbol
+    num = year ?? parseText(text.replace(/^[-−](?=[^0-9.])/, 'minus '))
     // 'negative zero'
     if (num === 0) {
       num = 0
     }
   }
   // apply numeric fraction
-  if (fraction && fraction.decimal) {
+  if (fraction && fraction.decimal !== undefined) {
     num = (num || 0) + fraction.decimal
   }
 
 
   return {
     hasComma,
-    prefix: '',
+    prefix,
     num,
     suffix: '',
     isOrdinal: m.has('#Ord'),

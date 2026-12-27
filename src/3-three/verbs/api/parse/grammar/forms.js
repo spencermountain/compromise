@@ -167,14 +167,14 @@ const verbForms = {
     ['(is|are|am|was|were) going to (#Inf|#Pres)', 'f'],
   ],
   [AuxPast]: [
-    // he did walk
-    ['^did #Inf$', 'Ps'],
+    // he did walk, he did give up walking
+    ['^did #Inf #Particle? #Ger?$', 'Ps'],
     // used to walk
     ['^used to #Inf$', 'Pc'],
   ],
   [AuxPres]: [
-    // we do walk
-    ['^(does|do) #Inf$', 'pcl'],
+    // we do walk, we do give up walking
+    ['^(does|do) #Inf #Particle? #Ger?$', 'pcl'],
   ],
 
   // === modals ===

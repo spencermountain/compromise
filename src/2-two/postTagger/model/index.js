@@ -189,8 +189,10 @@ const rules = [
   ['[way] #Adv #Adj', Adv],
   // [way] too soon → Adverb (not: on his way up)
   ['[way] (too|more|less|so) #Adv', Adv],
-  // sing [like] an angel → Adverb
-  ['#V  [like]', Adv, { n: '(#Mod|#PhrV)' }],
+  // sing [like] an angel → Adverb (not: did like)
+  ['#V  [like]', Adv, { n: '(#Mod|#PhrV|do|does|did)' }],
+  // did, [like], ten → Adverb (a comma rules out emphatic do)
+  ['(#V && @hasComma) [like]', Adv, { n: '(#Mod|#PhrV)' }],
   // even left → Adverb Verb
   ['even left', '#Adv #V'],
   // cheering [hard] → Adverb
@@ -1140,8 +1142,8 @@ const multi = [
   ['(#Cop|be|been|being) (not|never) [like]', Prep],
   // a lot [like] ours → Preposition
   ['a lot [like] #NN', Prep],
-  // treat them [like] → Preposition
-  ['#Inf #Pron [like]', Prep],
+  // treat them [like] → Preposition (not: do you like)
+  ['#Inf #Pron [like]', Prep, { n: 'do (i|you|we|they)' }],
   // ==== Questions ====
   // where
   // why

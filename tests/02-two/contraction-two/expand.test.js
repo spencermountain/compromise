@@ -102,3 +102,18 @@ test('would-or-did', function (t) {
   t.equal(str, `i had contemplated`, here + 'i-had')
   t.end()
 })
+
+test('shant', function (t) {
+  const arr = [
+    [`i shan't go`, `i shall not go`],
+    [`We shan't be late.`, `We shall not be late.`],
+    [`you shan’t pass`, `you shall not pass`],
+    [`i shouldn't go`, `i should not go`],
+  ]
+  arr.forEach(([str, want]) => {
+    const doc = nlp(str)
+    doc.contractions().expand()
+    t.equal(doc.text(), want, here + str)
+  })
+  t.end()
+})

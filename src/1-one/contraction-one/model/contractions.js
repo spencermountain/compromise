@@ -21,7 +21,7 @@ brb:be right back
 cannot:can not
 dun:do not
 can't:can not
-shan't:should not
+shan't:shall not
 won't:will not
 that's:that is
 what's:what is

@@ -1,4 +1,9 @@
+// nouns that already end in 'ie'
+const ie = 'birdie|boogie|brownie|budgie|collie|cutie|foodie|genie|goalie|groupie|hippie|hoodie|laddie|lassie|magpie|menagerie|necktie|newbie|pixie|potpie|prairie|reverie|smoothie|veggie'
+
 export default [
+  [/((?:^|docu|mini|sub|web)series|species)$/i, '$1'],//miniseries, subspecies
+  [new RegExp(`(${ie})s$`, 'i'), '$1'],
   [/^([dlpt])ies$/i, '$1ie'],//lies, ties
   [/([^v])ies$/i, '$1y'],
   [/(ise)s$/i, '$1'],//promises
@@ -9,20 +14,21 @@ export default [
   [/(octop|vir|radi|nucle|fung|cact|stimul)(i)$/i, '$1us'],
   [/(buffal|tomat|tornad)(oes)$/i, '$1o'],
 
-  [/(thes)es$/i, '$1is'],//hypotheses, syntheses
+  [/(emphas|hypnos|thes)es$/i, '$1is'],//hypotheses, syntheses
+  [/(bias)es$/i, '$1'],
   [/(tz)es$/i, '$1'],//waltzes, blitzes
   [/(ious)es$/i, '$1'],//geniouses
   [/(ause|ease|eese|ouse|ose|..ase)s$/i, '$1'],//causes, diseases, cheeses, houses, roses
   [/(..[aeiu]s)es$/i, '$1'],
-  [/(vert|ind|cort)(ices)$/i, '$1ex'],
+  [/(ap|cod|cort|ind|vert|vort)(ices)$/i, '$1ex'],
   [/(matr|append)(ices)$/i, '$1ix'],
   [/^(can|ob|tipt|[fhtw])oes$/i, '$1oe'],//toes, canoes
+  [/(shoe)s$/i, '$1'],//horseshoes
   [/([xo]|ch|ss|sh)es$/i, '$1'],
   [/men$/i, 'man'],
   [/(n)ews$/i, '$1ews'],
   [/([ti])a$/i, '$1um'],
   [/([^aeiouy]|qu)ies$/i, '$1y'],
-  [/(s)eries$/i, '$1eries'],
   [/(m)ovies$/i, '$1ovie'],
   [/(cris|ax|test)es$/i, '$1is'],
   [/(alias|status)es$/i, '$1'],

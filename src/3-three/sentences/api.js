@@ -12,8 +12,12 @@ const api = function (View) {
     parse(n) {
       return this.getNth(n).map(parse, [])
     }
-    json(opts = {}) {
-      return this.map(m => {
+    json(n = {}) {
+      // a number picks one match, like the other selections
+      const isIndex = typeof n === 'number'
+      const opts = isIndex ? {} : n
+      const view = isIndex ? this.getNth(n) : this
+      return view.map(m => {
         const json = m.toView().json(opts)[0] || {}
         const { subj, verb, pred, grammar } = parse(m)
         json.sentence = {

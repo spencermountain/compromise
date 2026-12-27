@@ -293,6 +293,8 @@ export interface SentenceParse {
 export interface Sentences extends View {
   /** grab the parsed sentence */
   parse: (n?: number) => SentenceParse[]
+  /** a number returns only the row of that sentence */
+  json: View['json'] & ((n: number) => ReturnType<View['json']>)
   /** 'will go' → 'went' */
   toPastTense: () => View
   /** 'walked' → 'walks' */

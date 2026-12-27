@@ -16,14 +16,17 @@ const suffixes = {
   ],
   i: [[/(octop|vir)i$/i, '$1i']],
   m: [[/([ti])um$/i, '$1a']],
-  n: [[/^(oxen)$/i, '$1']],
+  n: [
+    [/^(oxen)$/i, '$1'],
+    // 'policeman' -> 'policemen', but 'human' -> 'humans'
+    [/^(?!.*(?:brah|ca[iy]|ger|hu|nor|otto|pull|ro|sha|talis)man$)(.*)man$/i, '$1men'],
+  ],
   o: [[/(al|ad|at|er|et|ed)o$/i, '$1oes']],
   s: [
     [/(ax|test)is$/i, '$1es'],
     [/(alias|status)$/i, '$1es'],
     [/sis$/i, 'ses'],
     [/(bu)s$/i, '$1ses'],
-    [/^(?!talis|.*hu)(.*)man$/i, '$1men'],
     [/(octop|vir|radi|nucle|fung|cact|stimul)us$/i, '$1i'],
   ],
   x: [

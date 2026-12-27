@@ -1,5 +1,6 @@
 import select from '../../_select.js'
 import keepClass, { jsonWith } from '../../_lib.js'
+import localeFormatter from './format/locale.js'
 import { Numeric, Ord, Card, TxtNum } from '../../../2-two/preTagger/tagSet/_lib.js'
 import find from './find.js'
 import parse from './parse/index.js'
@@ -22,6 +23,7 @@ const keep = { tags: true, possessives: true }
 // shared by set() and add(): give each number a new value, in its current format
 // eslint-disable-next-line max-params
 const edit = (view, n, opts, apply, operation, isText, strip) => {
+  const formatLocale = localeFormatter()
   if (typeof n === 'string') {
     n = parse(n).num
   }
@@ -35,7 +37,7 @@ const edit = (view, n, opts, apply, operation, isText, strip) => {
     if (isText(val, obj)) {
       fmt = val.has(ordinalMatch) ? textOrdinal : textCardinal
     }
-    const str = format(obj, fmt)
+    const str = format(obj, fmt, formatLocale)
     if (strip) {
       val = val.not(strip)
     }
@@ -97,6 +99,7 @@ const addMethod = function (View) {
     }
     /** add commas, or nicer formatting for numbers */
     toLocaleString() {
+      const formatLocale = localeFormatter()
       const m = this
       const res = m._mapNumbers(val => {
         const obj = parse(val)
@@ -104,7 +107,7 @@ const addMethod = function (View) {
         if (obj.num === null || val.has('(#Frac && #Numeric)')) {
           return val
         }
-        let num = obj.num.toLocaleString()
+        let num = formatLocale(obj.num)
         // support ordinal ending, too
         if (val.has(ordinalMatch)) {
           num += format(obj, Ord).slice(obj.prefix.length).match(/[a-z]+/)[0]

@@ -1941,4 +1941,10 @@ export default [
   ["vetoes", "veto"],
   ["witnesses", "witness"],
   ["quizzes", "quiz"],
+  ['skis', 'ski'],
+  ['taxis', 'taxi'],
+  ['tangos', 'tango'],
+  ['canoes', 'canoe'],
+  ['hoes', 'hoe'],
+  ['tiptoes', 'tiptoe'],
 ]

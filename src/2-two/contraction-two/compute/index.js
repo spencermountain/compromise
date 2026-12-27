@@ -14,6 +14,14 @@ import { Year, Poss } from '../../preTagger/tagSet/_lib.js'
 // the debug reason for every tag this pass sets
 const reason = '2-contraction'
 
+// Expanding a contraction splices the sentence array and re-indexes the whole
+// sentence, so a single sentence built from many contractions with no
+// terminator makes this pass O(n^2) in its length. Cap how long a sentence
+// this pass will expand: a crafted multi-kilobyte "sentence" then keeps its
+// contractions unexpanded instead of blocking the event loop. Real sentences
+// are far shorter than this, so normal text is unaffected.
+const maxContractionTerms = 1000
+
 // poor-mans reindexing of this sentence only
 const reIndex = function (terms) {
   terms.forEach((t, i) => {
@@ -87,6 +95,10 @@ const contractionTwo = view => {
   const { world, document } = view
   // each sentence
   document.forEach((terms, n) => {
+    // a sentence this long is not natural text; skip the quadratic expansion
+    if (terms.length > maxContractionTerms) {
+      return
+    }
     // loop through terms backwards
     for (let i = terms.length - 1; i >= 0; i -= 1) {
       if (wannaNoun(terms, i)) {

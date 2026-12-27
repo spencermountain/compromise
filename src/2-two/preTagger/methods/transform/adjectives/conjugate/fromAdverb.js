@@ -39,6 +39,9 @@ const noAdj = toSet('early only hourly daily weekly monthly yearly mostly duly u
 const exceptions = {
   wholly: 'whole',
   fully: 'full',
+  dully: 'dull',
+  shrilly: 'shrill',
+  eerily: 'eerie',
   truly: 'true',
   gently: 'gentle',
   singly: 'single',

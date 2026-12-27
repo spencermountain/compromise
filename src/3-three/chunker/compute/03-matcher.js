@@ -53,8 +53,8 @@ const rules = [
   // brown fox
   // { match: '#Adjective+ <Noun>', chunk: 'Noun' },
   // --- of ---
-  // son of a gun
-  { match: '#NN of #Det? #NN', chunk: NN },
+  // son of a gun - leave date complements as prepositional phrases
+  { match: '#NN of #Det? (#NN && !#Date)', chunk: NN },
   // 3 beautiful women
   { match: '#Val+ #Adv? #Adj', chunk: NN },
   // the last russian tsar

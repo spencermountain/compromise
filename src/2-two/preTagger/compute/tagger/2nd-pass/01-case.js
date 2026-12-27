@@ -3,7 +3,7 @@ import fastTag from '../_fastTag.js'
 import fillTags from '../3rd-pass/_fillTags.js'
 import { titleCase } from '../_lib.js'
 import { hasAny, toSet } from '../../../../_lib.js'
-import { Date, WeekDay, Unit, Expr, Comp, Ger, Det, NN, Prop, RomanNumeral, Month, Vb } from '../../../tagSet/_lib.js'
+import { Date, WeekDay, Unit, Expr, Comp, Ger, Det, NN, Prop, RomanNumeral, Month, Vb, TxtNum } from '../../../tagSet/_lib.js'
 // the debug reason for every tag this pass sets
 const reason = '2-case'
 
@@ -52,7 +52,8 @@ const checkCase = function (terms, i, model) {
       return null
     }
     fillTags(terms, i, model)
-    if (!term.tags.has(NN) && !term.frozen) {
+    // 'the Twelve Days of Christmas' - still a number, too
+    if (!term.tags.has(NN) && !term.tags.has(TxtNum) && !term.frozen) {
       unTag([term], '*', model.one.tagSet, reason)
     }
     fastTag(term, Prop, reason)

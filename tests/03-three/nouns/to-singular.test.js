@@ -5,6 +5,15 @@ const here = '[three/nouns/to-singular] '
 test('toSingular:', function (t) {
   const arr = [
     // ["Joneses", "Jones"],
+    ['miniseries', 'miniseries'],
+    ['subspecies', 'subspecies'],
+    ['miseries', 'misery'],
+    ['brownies', 'brownie'],
+    ['smoothies', 'smoothie'],
+    ['prairies', 'prairie'],
+    ['neckties', 'necktie'],
+    ['horseshoes', 'horseshoe'],
+    ['emphases', 'emphasis'],
 
     ['agents', 'agent'],
     ['aircraft', 'aircraft'],
@@ -331,5 +340,20 @@ test('toSingular - adds an article:', function (t) {
   const doc = nlp('She sells seashells by the seashore.')
   doc.nouns().toSingular({ agree: false })
   t.equal(doc.text(), 'She sells seashell by the seashore.', here + 'agree:false')
+  t.end()
+})
+
+// these have another plural, too - 'vortexes'
+test('toSingular one-way:', function (t) {
+  const arr = [
+    ['many biases', 'many bias'],
+    ['many vortices', 'many vortex'],
+    ['many codices', 'many codex'],
+  ]
+  arr.forEach(([str, want]) => {
+    const doc = nlp(str)
+    doc.nouns().toSingular()
+    t.equal(doc.text(), want, here + str)
+  })
   t.end()
 })

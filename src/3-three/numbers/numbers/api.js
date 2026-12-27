@@ -12,6 +12,7 @@ import { isPercent, dropPreSign, dropUnits } from './_conversion.js'
 import toFraction from './toFraction.js'
 import toPercentage from './toPercentage.js'
 import toDecimal from './toDecimal.js'
+import { add as addDecimals } from '../money/_decimal.js'
 
 const ordinalMatch = '#Ord'
 const textValueMatch = '#TxtNum'
@@ -40,7 +41,7 @@ const edit = (view, n, opts, apply, operation, isText, strip) => {
     if (strip) {
       val = val.not(strip)
     }
-    dropPreSign(val, str)
+    dropPreSign(val)
     val.replaceWith(str, keep)
     // 'two dogs bark' -> 'one dog barks', unless {agree: false}. A year counts nothing - "2020's election"
     const counts = fmt !== Ord && fmt !== textOrdinal && !val.has('(#Year|#Poss)')
@@ -112,7 +113,7 @@ const addMethod = function (View) {
           num += format(obj, Ord).slice(obj.prefix.length).match(/[a-z]+/)[0]
         }
         const str = withPrefix(obj, num) + obj.suffix
-        dropPreSign(val, str)
+        dropPreSign(val)
         val.replaceWith(str, keep)
         return val
       })
@@ -164,10 +165,10 @@ const addMethod = function (View) {
       // unparseable values stay as they are
       const add = (obj, by) => {
         if (obj.num !== null) {
-          obj.num = this._add(obj.num, by)
+          obj.num = addDecimals(obj.num, by)
         }
       }
-      return edit(this, n, opts, add, (num, by) => this._add(num, by), (val, obj) => obj.isText)
+      return edit(this, n, opts, add, addDecimals, (val, obj) => obj.isText)
     }
     /** decrease each number by n*/
     subtract(n, opts) {
@@ -180,10 +181,6 @@ const addMethod = function (View) {
     /** decrease each number by 1 */
     decrement() {
       return this.add(-1)
-    }
-    // Subclasses may supply decimal arithmetic.
-    _add(a, b) {
-      return a + b
     }
     // Let subclasses select the numeric portion of each phrase.
     _mapNumbers(fn) {

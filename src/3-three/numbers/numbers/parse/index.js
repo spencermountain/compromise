@@ -168,7 +168,7 @@ const parseNumber = function (m) {
     }
   }
   // apply numeric fraction
-  if (fraction && fraction.decimal) {
+  if (fraction && fraction.decimal !== undefined) {
     num = (num || 0) + fraction.decimal
   }
 

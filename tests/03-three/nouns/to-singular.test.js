@@ -120,6 +120,7 @@ test('toSingular:', function (t) {
     ['kittens', 'kitten'],
     ['knives', 'knife'],
     ['laptops', 'laptop'],
+    ['lice', 'louse'],
     ['lizards', 'lizard'],
     ['loaves', 'loaf'],
     ['locks', 'lock'],

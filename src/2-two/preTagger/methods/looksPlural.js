@@ -1,7 +1,7 @@
 import { toSet } from '../../_lib.js'
 //similar to plural/singularize rules, but not the same
 const isPlural = {
-  e: 'mice louse antennae formulae nebulae vertebrae vitae'.split(' '),
+  e: 'mice lice antennae formulae nebulae vertebrae vitae'.split(' '),
   i: 'tia octopi viri radii nuclei fungi cacti stimuli'.split(' '),
   n: ['men'],
   t: ['feet'],

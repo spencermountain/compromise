@@ -124,7 +124,6 @@ export default [
   'leather',
   'leisure',
   'less',
-  'lice',
   'lightning',
   'linguistics',
   'literature',

@@ -87,6 +87,7 @@ man men
 woman women
 mosquito mosquitoes
 mouse mice
+louse lice
 person people
 quiz quizzes
 buzz buzzes

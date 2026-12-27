@@ -1,5 +1,6 @@
 import pluckOutTerm from './lib/remove.js'
 import expandContraction from './lib/_expand.js'
+import getUnion from '../../pointers/api/lib/union.js'
 
 // which sentences will have no terms left?
 const getEmptied = function (gonePtrs, document) {
@@ -9,22 +10,17 @@ const getEmptied = function (gonePtrs, document) {
   })
 }
 
-// gonePtrs must run from last-to-first, in each sentence
+// how many of the gone terms were before this index?
+const countGone = function (gone, index) {
+  return gone.reduce((sum, no) => sum + Math.max(0, Math.min(index, no[2]) - no[1]), 0)
+}
+
 const fixPointers = function (ptrs, gonePtrs, emptied) {
   ptrs = ptrs.map(ptr => {
-    const [n] = ptr
+    const [n, start, end] = ptr
     const gone = gonePtrs[n] || []
-    gone.forEach(no => {
-      const len = no[2] - no[1]
-      // does it effect our pointer?
-      if (ptr[1] <= no[1] && ptr[2] >= no[2]) {
-        ptr[2] -= len
-      } else if (ptr[1] >= no[2]) {
-        // terms before our pointer are gone
-        ptr[1] -= len
-        ptr[2] -= len
-      }
-    })
+    ptr[1] -= countGone(gone, start)
+    ptr[2] -= countGone(gone, end)
     // sentences before our pointer are gone
     ptr[0] -= emptied.filter(k => k < n).length
     // remove old hard-pointers
@@ -60,7 +56,8 @@ const methods = {
     expandContraction(not)
 
     let ptrs = self.fullPointer
-    const nots = not.fullPointer.reverse()
+    // remove each term once, and go last-to-first so the others stay where they are
+    const nots = getUnion(not.fullPointer, []).sort((a, b) => b[1] - a[1])
     const gonePtrs = indexN(nots)
     const emptied = getEmptied(gonePtrs, this.document)
     // remove them from the actual document)

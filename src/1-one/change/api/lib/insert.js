@@ -46,11 +46,11 @@ const cleanPrepend = function (home, ptr, needle, document, agree) {
   spliceArr(home, start, needle)
 }
 
-const cleanAppend = function (home, ptr, needle, document, agree) {
+const cleanAppend = function (home, ptr, needle, { document, world }, agree) {
   const [n, , end] = ptr
   const total = (document[n] || []).length
   // 'bark.' -> 'bark loudly.'
-  const moved = agree && home[end - 1] && passClosing(home, end - 1, needle.at(-1))
+  const moved = agree && home[end - 1] && passClosing(home, end - 1, needle.at(-1), world)
   if (!moved && end < total) {
     // in the middle - add trailing space on self
     endSpace(needle)

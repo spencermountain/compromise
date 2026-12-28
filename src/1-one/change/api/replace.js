@@ -1,4 +1,5 @@
 import { isTitleCase, toTitleCase, toLowerCase, matchCase } from './lib/_case.js'
+import { abbreviationDot } from './lib/_agree.js'
 import { retag } from '../../../API/_helpers.js'
 import getUnion from '../../pointers/api/lib/union.js'
 const dollarStub = /\$[0-9a-z]+/g
@@ -41,11 +42,14 @@ const subDollarSign = function (input, main, [n, start, end]) {
 }
 
 // remember each match, before we change it
-const getOriginal = function (terms) {
+const getOriginal = function (terms, { document, world }) {
   const last = terms.at(-1)
+  const [n, i] = last.index || []
+  // pointers can be out of date
+  const dot = document[n]?.[i] === last ? abbreviationDot(document[n], i, world) : ''
   return {
     pre: terms[0].pre,
-    post: last.post,
+    post: last.post.slice(dot.length),
     isTitleCase: isTitleCase(terms[0].text),
     text: terms[0].text,
     isPossessive: last.tags.has('Possessive'),
@@ -105,7 +109,7 @@ fns.replaceWith = function (input, keep = {}) {
     const strs = main.fullPointer.map(ptr => subDollarSign(input, main, ptr))
     return replaceByFn(main, (_m, i) => strs[i], keep)
   }
-  const originals = main.docs.map(getOriginal)
+  const originals = main.docs.map(terms => getOriginal(terms, main))
   // Preserve old Term identities for plugins before insertion/deletion changes the view.
   const replacements =
     this.world.methods.one.onReplace &&

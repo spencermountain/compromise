@@ -39,21 +39,32 @@ const isPossessive = function (terms, i) {
   return !terms.slice(0, i + 1).some(term => /['‘]/.test(term.pre))
 }
 
+// the period of 'Dr. Smith' belongs to its word, but not the one in '"I like cats. Dogs are nice."'
+const abbreviationDot = function (terms, i, world) {
+  const { text, post } = terms[i]
+  if (i === terms.length - 1 || !/^\.[\s,;:]/.test(post) || !/\p{L}/u.test(text)) {
+    return ''
+  }
+  const { isSentence } = world.methods.one.tokenize
+  return isSentence(` ${text}.`, world.model.one.abbreviations || {}) ? '' : '.'
+}
+
 // periods, commas, closing quotes and brackets end a phrase, so they stay behind it
-const passClosing = function (terms, i, to) {
+const passClosing = function (terms, i, to, world) {
   const from = terms[i]
   // nothing to move, or it is part of the word
   if (!from.post || isJoiner(from.post) || isPossessive(terms, i)) {
     return false
   }
-  let post = from.post
+  const dot = abbreviationDot(terms, i, world)
+  let post = from.post.slice(dot.length)
   // the new words may bring their own ending - 'loudly!'
   if (/[.?!…]/.test(to.post)) {
     post = post.replace(/^[.?!…]+/, '')
   }
   to.post = to.post.trimEnd() + post
-  from.post = ' '
+  from.post = dot + ' '
   return true
 }
 
-export { passCapital, passOpening, passClosing }
+export { passCapital, passOpening, passClosing, abbreviationDot }

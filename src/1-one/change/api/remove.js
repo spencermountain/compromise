@@ -61,7 +61,7 @@ const methods = {
     const gonePtrs = indexN(nots)
     const emptied = getEmptied(gonePtrs, this.document)
     // remove them from the actual document)
-    const document = pluckOutTerm(this.document, nots, opts)
+    const document = pluckOutTerm(this.document, nots, opts, this.world)
     // repair our pointers
     ptrs = fixPointers(ptrs, gonePtrs, emptied)
     // clean up our original inputs

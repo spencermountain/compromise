@@ -1,4 +1,5 @@
 import { toMatchString } from './_spec-lib.js'
+import { resolveTag } from '../tag/methods/_lib.js'
 
 // Diagnostics describe the original parse, before the returned View is mutated.
 const specFailures = (doc, slots, aliases) => {
@@ -34,7 +35,7 @@ const specFailures = (doc, slots, aliases) => {
       }
       const negative = value.startsWith('!')
       const tag = value.replace(/^!?#?/, '')
-      const present = term.tags.has(aliases[tag] || tag)
+      const present = term.tags.has(resolveTag(tag, aliases))
       if (negative && present) {
         problems.push(`unexpected #${tag}`)
       } else if (!negative && !present) {

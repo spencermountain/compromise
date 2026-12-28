@@ -60,6 +60,8 @@ interface DateView extends View {
   /** get parsed date metadata */
   get(): DateJSON[]
   get(n: number): DateJSON | undefined
+  /** a number returns only the row of that date */
+  json: View['json'] & ((n: number) => ReturnType<View['json']>)
   /** drop matches that do not parse to a date, like 'february 222' */
   isValid(): DateView
   /** keep only dates before the given date */
@@ -76,12 +78,16 @@ interface TimeView extends View {
   /** get parsed time metadata */
   get(): TimeJSON[]
   get(n: number): TimeJSON | undefined
+  /** a number returns only the row of that time */
+  json: View['json'] & ((n: number) => ReturnType<View['json']>)
 }
 
 interface DurationView extends View {
   /** get parsed duration metadata */
   get(): DurationJSON[]
   get(n: number): DurationJSON | undefined
+  /** a number returns only the row of that duration */
+  json: View['json'] & ((n: number) => ReturnType<View['json']>)
 }
 
 export interface DatesMethods {

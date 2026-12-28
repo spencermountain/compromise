@@ -5,12 +5,13 @@ const api = function (View) {
 
   class Slashes extends View {
     split() {
-      return this.map((m) => {
-        const str = m.text()
-        const arr = str.split(hasSlash)
-        m = m.replaceWith(arr.join(' '))
-        return m.growRight('(' + arr.join('|') + ')+')
-      })
+      const splitWord = (m) => {
+        // only the word - replaceWith() keeps the punctuation around it
+        const { text } = m.docs[0][0]
+        return m.replaceWith(text.split(hasSlash).join(' '))
+      }
+      // find each word again, as the document may have changed since
+      return this.map((m) => m.match('#SlashedTerm').map(splitWord))
     }
   }
   Slashes.prototype.viewType = 'Slashes'

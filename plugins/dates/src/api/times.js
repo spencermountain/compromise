@@ -62,8 +62,12 @@ const api = function (View) {
       return arr
     }
 
-    json(opts = {}) {
-      return this.map(m => {
+    json(n = {}) {
+      // a number picks one match, like the other selections
+      const isIndex = typeof n === 'number'
+      const opts = isIndex ? {} : n
+      const view = isIndex ? this.getNth(n) : this
+      return view.map(m => {
         const json = m.toView().json(opts)[0] || {}
         if (opts && opts.time !== false) {
           json.time = parse(m)

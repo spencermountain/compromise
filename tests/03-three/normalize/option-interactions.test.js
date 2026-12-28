@@ -111,6 +111,10 @@ test('more-normalize:', function (t) {
   doc.normalize({ honorifics: true })
   t.equal(doc.out('text'), 'i saw michelle obama', here + 'normalize honorifics')
 
+  doc = nlp(`We met Dr. Smith today.`)
+  doc.normalize({ honorifics: true })
+  t.equal(doc.out('text'), 'We met Smith today.', here + 'normalize abbreviated honorifics')
+
   doc = nlp(`google's tax return`)
   doc.normalize({ possessives: true })
   t.equal(doc.out('text'), 'google tax return', here + 'normalize possessives')

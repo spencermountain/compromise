@@ -14,10 +14,13 @@ const getTagSet = (tags) => {
   return set
 }
 
+const titleCase = str => str.charAt(0).toUpperCase() + str.substring(1)
+
 // strip the '#', then follow any alias
+// unknown names are titlecased, as the match-parser does with '#noun'
 export const resolveTag = (tag, aliases) => {
   tag = tag.replace(/^#/, '')
-  return aliases?.[tag] || tag
+  return aliases?.[tag] || aliases?.[titleCase(tag)] || titleCase(tag)
 }
 
 export default getTagSet

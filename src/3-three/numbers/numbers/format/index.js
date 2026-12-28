@@ -1,6 +1,7 @@
 import numOrdinal from './toOrdinal/numOrdinal.js'
 import textOrdinal from './toOrdinal/textOrdinal.js'
 import textCardinal from './toText/index.js'
+import localeFormatter from './locale.js'
 import makeSuffix from './suffix.js'
 import { Ord } from '../../../../2-two/preTagger/tagSet/_lib.js'
 
@@ -12,7 +13,7 @@ const withPrefix = (obj, str) => {
   return obj.prefix + str
 }
 
-const format = function (obj, fmt) {
+const format = function (obj, fmt, formatLocale = localeFormatter()) {
   if (fmt === 'TextOrdinal') {
     // 'millionth dollar', not 'millionth dollars'
     const { prefix, suffix } = makeSuffix({ ...obj, num: 1 })
@@ -28,7 +29,7 @@ const format = function (obj, fmt) {
   // assume Cardinal
   let num = obj.num
   if (obj.hasComma) {
-    num = num.toLocaleString()
+    num = formatLocale(num)
   }
   return withPrefix(obj, String(num)) + obj.suffix
 }

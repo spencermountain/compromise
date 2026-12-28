@@ -246,5 +246,33 @@ test('a number and its fraction are one value', function (t) {
   const doc = nlp('it is five and a quarter inches long')
   doc.numbers().toNumber()
   t.equal(doc.text(), 'it is 5.25 inches long', here + 'toNumber')
+test('unicode fractions', function (t) {
+  const arr = [
+    ['add ½ cup of sugar', 1, 2, 0.5],
+    ['¾ of the vote', 3, 4, 0.75],
+    ['a ⅓ share', 1, 3, 0.333],
+    ['⅞ inch', 7, 8, 0.875],
+    ['⅒ of a second', 1, 10, 0.1],
+    // fraction slash
+    ['add 1⁄2 cup', 1, 2, 0.5],
+    ['5⁄16 inch', 5, 16, 0.313],
+    ['¹⁄₂ cup', 1, 2, 0.5],
+  ]
+  arr.forEach(a => {
+    const doc = nlp(a[0])
+    const res = doc.fractions().get()[0] || {}
+    t.equal(res.numerator, a[1], here + 'numerator - ' + a[0])
+    t.equal(res.denominator, a[2], here + 'denominator - ' + a[0])
+    t.equal(doc.numbers().get()[0], a[3], here + 'number - ' + a[0])
+  })
+  // a whole number before it
+  t.equal(nlp('1 ½ cups').numbers().get()[0], 1.5, here + '1 ½ cups')
+  // a whole number against a super/subscript fraction is not 51/2
+  t.notEqual(nlp('5¹⁄₂ inches').numbers().get()[0], 25.5, here + '5¹⁄₂ inches')
+  // the original text is kept
+  const doc = nlp('add ½ cup')
+  t.equal(doc.text(), 'add ½ cup', here + 'text')
+  t.equal(doc.has('½'), true, here + 'match ½')
+  t.equal(doc.has('1/2'), true, here + 'match 1/2')
   t.end()
 })

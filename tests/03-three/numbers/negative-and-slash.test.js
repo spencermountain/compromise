@@ -22,6 +22,36 @@ test('negative numerals parse:', function (t) {
   t.end()
 })
 
+test('negative numbers with more words parse:', function (t) {
+  const arr = [
+    ['-5 1/2', -5.5],
+    ['(-5 1/2)', -5.5],
+    ['−5 1/2', -5.5],
+    ['minus 5 1/2', -5.5],
+    ['-5.5 million', -5500000],
+    ['-2 1/2 million', -2500000],
+    ['minus five and a half', -5.5],
+    ['negative two and three quarters', -2.75],
+    ['minus two and a half million', -2500000],
+    ['minus one half', -0.5],
+    ['negative three quarters', -0.75],
+    // no sign
+    ['5 1/2', 5.5],
+    ['five and a half', 5.5],
+    ['one half', 0.5],
+  ]
+  arr.forEach(([str, num]) => {
+    t.deepEqual(nlp(str).numbers().get(), [num], here + str)
+  })
+
+  const doc = nlp('it was minus five and a half degrees')
+  doc.numbers().toNumber()
+  t.equal(doc.text(), 'it was -5.5 degrees', here + 'toNumber')
+  doc.numbers().add(1)
+  t.equal(doc.text(), 'it was -4.5 degrees', here + 'add')
+  t.end()
+})
+
 test('negative numerals convert:', function (t) {
   let doc = nlp('-5 is cold')
   doc.numbers().toText()

@@ -69,6 +69,29 @@ test('issue-1139: capture group spanning a wildcard', function (t) {
   t.end()
 })
 
+test('capture a wildcard that stops at its max', function (t) {
+  const arr = [
+    ['one [.{2}]', 'two three'],
+    ['one [.{1,3}]', 'two three four'],
+    ['one [.{,2}]', 'two three'],
+    ['[one .{2}]', 'one two three'],
+    ['one [two .{2}]', 'two three four'],
+    ['one [.{2} four]', 'two three four'],
+    // the max is not reached
+    ['one [.{4}]', 'two three four five'],
+    ['one [.{2,9}]', 'two three four five'],
+  ]
+  arr.forEach(([reg, want]) => {
+    const m = nlp('one two three four five').match(reg, 0)
+    t.equal(m.out('normal'), want, here + reg)
+  })
+
+  const m = nlp('one two three four five').match('one [<target>.{2}]')
+  t.equal(m.out('normal'), 'one two three', here + 'full match')
+  t.equal(m.groups('target').out('normal'), 'two three', here + 'named group')
+  t.end()
+})
+
 test('test greedy min/max', function (t) {
   let doc = nlp('hello John, Lisa, Fred').match('#FirstName{3,6}')
   t.equal(doc.text(), 'John, Lisa, Fred', 'min met')

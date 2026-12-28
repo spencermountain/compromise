@@ -226,6 +226,26 @@ test('ordinal at the end of a bigger number is not a fraction', function (t) {
   t.end()
 })
 
+test('a number and its fraction are one value', function (t) {
+  const arr = [
+    ['five and a half inches', [5.5]],
+    ['five and one half cups', [5.5]],
+    ['five and a quarter inches', [5.25]],
+    ['twenty one and one quarter', [21.25]],
+    ['two and three fourths miles', [2.75]],
+    ['one and two sevenths', [1.286]],
+    ['six and four ninths', [6.444]],
+    ['two and one half million dollars', [2500000]],
+    // two values
+    ['between five and a quarter past six', [5, 6]],
+    ['a team of five and a quarter of the fans', [5, 0.25]],
+  ]
+  arr.forEach(a => {
+    t.deepEqual(nlp(a[0]).numbers().get(), a[1], here + a[0])
+  })
+  const doc = nlp('it is five and a quarter inches long')
+  doc.numbers().toNumber()
+  t.equal(doc.text(), 'it is 5.25 inches long', here + 'toNumber')
 test('unicode fractions', function (t) {
   const arr = [
     ['add ½ cup of sugar', 1, 2, 0.5],

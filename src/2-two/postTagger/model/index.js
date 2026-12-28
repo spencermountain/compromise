@@ -577,8 +577,10 @@ const rules = [
   ],
   // two and a half → Fraction
   ['#Card and a half', Frac],
+  // five and one quarter → Fraction (not five and a quarter of them)
+  ['[#Card and (a|one) (half|quarter)] (of|past|to)?', Frac, { n: '(half|quarter) (of|past|to)' }],
   // five [and] three quarters → Fraction
-  ['#Card [and] #Val (halves|quarters|thirds|fifths|sixths|eighths|tenths)', Frac],
+  ['#Card [and] #Val (halves|quarters|thirds|fourths|fifths|sixths|sevenths|eighths|ninths|tenths)', Frac],
   // [a half] million, [a quarter] million → Fraction
   ['[(a|one) (half|quarter)] #Mult', Frac, { u: Date }],
   ['(a|one) (half|quarter) [of a] #Mult', Frac],

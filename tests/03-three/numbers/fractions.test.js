@@ -246,6 +246,9 @@ test('a number and its fraction are one value', function (t) {
   const doc = nlp('it is five and a quarter inches long')
   doc.numbers().toNumber()
   t.equal(doc.text(), 'it is 5.25 inches long', here + 'toNumber')
+  t.end()
+})
+
 test('unicode fractions', function (t) {
   const arr = [
     ['add ½ cup of sugar', 1, 2, 0.5],

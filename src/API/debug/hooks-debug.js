@@ -37,14 +37,10 @@ const hooksDebug = headings => (doc, hooks) => {
       console.log(`  ${blue(b(ul(hook + ':')))}`) // eslint-disable-line no-console
       debug.prefix = dim('   │  ')
     }
-    // Restore the log prefix even when a plugin hook throws.
-    try {
-      doc.compute(hook)
-      snapshot(hook, nested)
-    } finally {
-      debug.prefix = prefix
-      debug.rule = rule
-    }
+    doc.compute(hook)
+    snapshot(hook, nested)
+    debug.prefix = prefix
+    debug.rule = rule
   })
 }
 

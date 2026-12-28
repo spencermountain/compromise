@@ -34,6 +34,7 @@ While all _Major_ releases should be reviewed, our only _large_ releases are **v
 - **[fix]** - run replaced plugin hook only once #1403
 - **[fix]** - types fix #1393
 - **[docs]** - example output #1405
+- **[change]** - remove internal try/catch blocks
 - **[update]** - dependencies #1443
 
 

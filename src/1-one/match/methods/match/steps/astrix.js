@@ -8,7 +8,7 @@ const doAstrix = function (state) {
   const { regs } = state
   const reg = regs[state.r]
 
-  const skipto = greedyTo(state, regs[state.r + 1])
+  let skipto = greedyTo(state, regs[state.r + 1])
   //maybe we couldn't find it
   if (skipto === null || skipto === state.offset) {
     return null
@@ -19,8 +19,7 @@ const doAstrix = function (state) {
   }
   // reduce it back, if it's too long
   if (reg.max !== undefined && skipto - state.t > reg.max) {
-    state.t = state.t + reg.max
-    return true
+    skipto = state.t + reg.max
   }
   // set the group result
   if (state.hasGroup === true) {

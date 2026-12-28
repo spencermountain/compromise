@@ -23,9 +23,16 @@ const suffixes = [
 ]
 
 const exceptions = {
-  cool: 'cooly',
   whole: 'wholly',
   full: 'fully',
+  dull: 'dully',
+  shrill: 'shrilly',
+  true: 'truly',
+  due: 'duly',
+  undue: 'unduly',
+  eerie: 'eerily',
+  sly: 'slyly',
+  wry: 'wryly',
   good: 'well',
   idle: 'idly',
   public: 'publicly',

@@ -2,13 +2,13 @@ import terser from '@rollup/plugin-terser'
 import { nodeResolve } from '@rollup/plugin-node-resolve'
 import sizeCheck from 'rollup-plugin-filesize-check'
 
-const terserOpts = { compress: { passes: 2 } }
+const terserOpts = { compress: { passes: 2, pure_getters: true, unsafe_methods: true } }
 const modernTerserOpts = {
   ...terserOpts,
   ecma: 2022,
   // Keep the public entry point constructible when other functions become arrows.
   keep_fnames: /^nlp$/,
-  compress: { passes: 2, unsafe_arrows: true },
+  compress: { passes: 2, unsafe_arrows: true, pure_getters: true, unsafe_methods: true },
 }
 
 export default [
@@ -82,7 +82,7 @@ export default [
         plugins: [
           terser(modernTerserOpts),
           sizeCheck({
-            expect: 335,
+            expect: 340,
             warn: 5, // acceptable (+/-)
             throw: 50, // unacceptable (+/-)
           }),

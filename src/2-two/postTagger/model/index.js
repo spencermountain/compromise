@@ -54,6 +54,9 @@ const notIf = '(i|we|they)' //we do not go
 const companySuffix = '(inc|ltd|llc|co|corp|corporation|company|limited)'
 const fractionNoun = '(the|this|that|each|every|last|final|next|#Ord|#Poss)'
 // a 'one' after these is part of a bigger number - twenty one, thousand one
+// what a museum is about - 'Museum of Fine Arts'
+const museumWords = ['art', 'arts', 'history', 'science', 'design', 'industry', 'technology', 'culture']
+const museumWord = `(${museumWords.join('|')})`
 const numLead = '(#Multiple|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)'
 const singularDet = 'a|an|this|that|each|every|another'
 const afterModal = '#Inf|have|not' // may [be], may [have], may [not]
@@ -189,8 +192,10 @@ const rules = [
   ['[way] #Adv #Adj', Adv],
   // [way] too soon → Adverb (not: on his way up)
   ['[way] (too|more|less|so) #Adv', Adv],
-  // sing [like] an angel → Adverb
-  ['#V  [like]', Adv, { n: '(#Mod|#PhrV)' }],
+  // sing [like] an angel → Adverb (not: did like)
+  ['#V  [like]', Adv, { n: '(#Mod|#PhrV|do|does|did)' }],
+  // did, [like], ten → Adverb (a comma rules out emphatic do)
+  ['(#V && @hasComma) [like]', Adv, { n: '(#Mod|#PhrV)' }],
   // even left → Adverb Verb
   ['even left', '#Adv #V'],
   // cheering [hard] → Adverb
@@ -572,8 +577,10 @@ const rules = [
   ],
   // two and a half → Fraction
   ['#Card and a half', Frac],
+  // five and one quarter → Fraction (not five and a quarter of them)
+  ['[#Card and (a|one) (half|quarter)] (of|past|to)?', Frac, { n: '(half|quarter) (of|past|to)' }],
   // five [and] three quarters → Fraction
-  ['#Card [and] #Val (halves|quarters|thirds|fifths|sixths|eighths|tenths)', Frac],
+  ['#Card [and] #Val (halves|quarters|thirds|fourths|fifths|sixths|sevenths|eighths|ninths|tenths)', Frac],
   // [a half] million, [a quarter] million → Fraction
   ['[(a|one) (half|quarter)] #Mult', Frac, { u: Date }],
   ['(a|one) (half|quarter) [of a] #Mult', Frac],
@@ -587,11 +594,17 @@ const rules = [
   // [100th] of it → Fraction
   ['[(#Numeric && #Ord)] of .', Frac],
   // [a twenty fifth] of it → Fraction
-  ['[(a|one) #Card?+ #Ord] of', Frac],
+  // (but not: the one hundred third of them)
+  ['the? [(a|one) #Card?+ #Ord] of', Frac, { n: 'the one #Mult+ (#Val && !#Mult)' }],
 
   // a sixteenth, one twenty fifth (without a following noun) → Fraction
   // (not the end of a bigger number: twenty one millionth)
-  ...['^', `!${numLead} `].map(before => [`${before}[(a|one) #Card+? (#Ord && !first && !second)]$`, Frac]),
+  // (or a bigger number of its own: one hundred third, one thousand two hundredth)
+  ...['^', `!${numLead} `].map(before => [
+    `${before}[(a|one) #Card+? (#Ord && !first && !second)]$`,
+    Frac,
+    { n: '(a|one) #Mult+ (#Val && !#Mult)' },
+  ]),
   ['(a|one) (half|quarter)$', Frac],
 
   // 3 out of 5 → Fraction
@@ -902,6 +915,12 @@ const rules = [
   [`#Mod (#Adv|not)+? [have] (#Adv|not)+? [had] (#Adv|not)+? #V`, Aux, 1],
   // [will] walk → Auxiliary
   ['[(do|does|did|will|have|had|has|got)] (not|#Adv)+? #V', Aux, { n: '#Prop' }],
+  // he [got] up early → PastTense
+  ['[(got|had|did)] #Adv+? (#Particle && !to)', Past],
+  // i [have] it → Infinitive
+  ['[(have|do)] #Adv+? (#Particle && !to)', Inf],
+  // she [has] it → PresentTense
+  ['[(has|does)] #Adv+? (#Particle && !to)', Pres],
   // [about to] go → [Aux, Vb]
   ['[about to] #Adv? #V', [Aux, Vb]],
   // would [be] walking → Auxiliary
@@ -1063,6 +1082,16 @@ const multi = [
     Org,
     { n: '@hasComma #Country' },
   ]),
+  // Museum of Modern [Art] → Place
+  ...museumWords.map(word => [`(museum && #Place) of #Place{0,3} [(@isTitleCase && ${word})]`, Place]),
+  // Museum of Science [and Industry] → Place
+  [`(museum && #Place) of #Place{0,3} ${museumWord} [and ${museumWord}]`, Place, { n: 'and !@isTitleCase' }],
+  // [National] Gallery of Ireland → Place
+  ['[(@isTitleCase && national)] #Place{0,2} (gallery && #Place)', Place],
+  // Metropolitan [Museum of Art] → Organization
+  [`#Org [(museum && #Place) of #Place{0,3} ${museumWord}?]`, Org],
+  // National Museum of Science [and Technology] → Organization
+  [`#Org (museum && #Place) of #Place{0,3} ${museumWord} [and ${museumWord}]`, Org, { n: 'and !@isTitleCase' }],
   // Name pairs can be business names without a known organization suffix. → ProperNoun
   ['#Prop & #Prop', Prop],
   // John & Mary Ltd → Organization
@@ -1140,8 +1169,8 @@ const multi = [
   ['(#Cop|be|been|being) (not|never) [like]', Prep],
   // a lot [like] ours → Preposition
   ['a lot [like] #NN', Prep],
-  // treat them [like] → Preposition
-  ['#Inf #Pron [like]', Prep],
+  // treat them [like] → Preposition (not: do you like)
+  ['#Inf #Pron [like]', Prep, { n: 'do (i|you|we|they)' }],
   // ==== Questions ====
   // where
   // why

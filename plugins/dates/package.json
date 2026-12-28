@@ -1,6 +1,6 @@
 {
   "name": "compromise-dates",
-  "version": "3.13.0",
+  "version": "3.13.1",
   "description": "Date and time extraction for compromise",
   "license": "MIT",
   "repository": {
@@ -45,7 +45,7 @@
     "src/"
   ],
   "dependencies": {
-    "spacetime": "^7.19.0",
+    "spacetime": "catalog:",
     "spacetime-holiday": "0.4.0"
   },
   "peerDependencies": {
@@ -55,10 +55,10 @@
   "devDependencies": {
     "@rollup/plugin-node-resolve": "catalog:",
     "@rollup/plugin-terser": "catalog:",
+    "cross-env": "catalog:",
     "rollup": "catalog:",
     "rollup-plugin-filesize-check": "catalog:",
-    "tape": "catalog:",
-    "cross-env": "catalog:",
-    "tap-dancer": "catalog:"
+    "tap-dancer": "catalog:",
+    "tape": "catalog:"
   }
 }

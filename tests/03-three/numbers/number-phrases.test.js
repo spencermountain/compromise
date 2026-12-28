@@ -83,6 +83,14 @@ test('slash fractions convert as fractions:', function (t) {
   doc.numbers().toOrdinal()
   t.equal(doc.text(), '1/2 of them', here + 'toOrdinal unchanged')
 
+  // amounts, percentages and decimals have no ordinal form
+  const noOrdinal = ['50% of them', 'fifty percent of them', 'it cost $5 today', 'five dollars', '2.5 years', 'two point five years']
+  noOrdinal.forEach(str => {
+    const d = nlp(str)
+    d.numbers().toOrdinal()
+    t.equal(d.text(), str, here + 'toOrdinal unchanged: ' + str)
+  })
+
   doc = nlp('1/2 of them')
   doc.numbers().toLocaleString()
   t.equal(doc.text(), '1/2 of them', here + 'toLocaleString unchanged')

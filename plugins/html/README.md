@@ -126,7 +126,7 @@ there's also these settings:
 ```js
 // passing {fragment: false} ensures the input is wrapped in html/body tags
 const snippet = nlp.fromHtml('<p>Hello world.</p>', { fragment: false })
-const output = snippet.toHtml())
+const output = snippet.toHtml()
 // <html><head></head><body><p>Hello world.</p></body></html>
 
 // beautify html output with { format: true }

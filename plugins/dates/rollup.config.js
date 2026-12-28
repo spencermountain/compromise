@@ -19,7 +19,7 @@ export default {
       plugins: [
         terser({ keep_classnames: true }),
         sizeCheck({
-          expect: 141,
+          expect: 151,
           warn: 5, // acceptable (+/-)
           throw: 10, // unacceptable (+/-)
         }),

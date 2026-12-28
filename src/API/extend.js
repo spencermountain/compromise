@@ -88,8 +88,8 @@ const extend = function (plugin, world, View, nlp) {
     Object.assign(compute, plugin.compute)
   }
   // append new hooks
-  if (hooks) {
-    world.hooks = hooks.concat(plugin.hooks || [])
+  if (plugin.hooks) {
+    world.hooks = Array.from(new Set(hooks.concat(plugin.hooks)))
   }
   // Notify plugins when replacement creates new terms.
   if (plugin.onReplace) {

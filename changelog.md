@@ -6,6 +6,38 @@ compromise uses semver, and pushes to npm and github frequently
 
 While all _Major_ releases should be reviewed, our only _large_ releases are **v6** in 2016 **v12** in 2019 and **v14** in 2022. Others have been mostly incremental.
 
+<!--
+#### [Unreleased]
+-->
+
+#### 14.22.1 [Dec 2026]
+[56 PRs in 9 days](https://github.com/spencermountain/compromise/pulls?q=is%3Apr+state%3Aclosed)
+- **[fix]** - cap contraction-pass on run-on sentences (O(n²) fix)
+- **[new]** - universal part-of-speech tags via `doc.compute('universal')` #1396
+- **[perf]** - faster parseQuestion clone #1394
+- **[fix]** - newspaper names tagged as organizations #1423
+- **[fix]** - verb-conjugation issues #1395 #1397 #1409 #1410 #1420 #1433
+- **[fix]** - phrasal-verb & gerund conjugation #1401 #1406 #1407 #1416
+- **[fix]** - toNegative() on demonstrative questions #1399
+- **[fix]** - noun/adverb inflection issues #1419 #1428 #1431 #1432 #1438
+- **[fix]** - fraction-parsing issues #1408 #1436 #1437 #1440
+- **[fix]** - money & unit parsing #1415 #1417 #1425 #1426
+- **[fix]** - decimal precision issues #1418 #1430 #1444
+- **[fix]** - date-plugin weekday repeats #1398
+- **[fix]** - sentence-splitting after quotes/parens #1422
+- **[fix]** - tagger issues #1411 #1412 #1421 #1441 #1442
+- **[fix]** - unicode titlecasing #1435
+- **[fix]** - .json() numeric indices #1448
+- **[fix]** - .html() single-quote boundaries #1404
+- **[fix]** - .remove()/.replaceWith() overlapping matches #1427
+- **[fix]** - abbreviation periods & slash-splitting #1439 #1446
+- **[fix]** - run replaced plugin hook only once #1403
+- **[fix]** - types fix #1393
+- **[docs]** - example output #1405
+- **[change]** - remove internal try/catch blocks
+- **[update]** - dependencies #1443
+
+
 #### 14.22.0 [Dec 2026]
 
 - **[fix]** - .wrap() runtime-error #1367

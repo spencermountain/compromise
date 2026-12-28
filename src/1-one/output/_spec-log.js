@@ -1,4 +1,5 @@
 import { red, green, dim } from '../../API/_color.js'
+import { resolveTag } from '../tag/methods/_lib.js'
 
 const logSpec = (doc, slots, failures, aliases) => {
   const terms = doc.docs.flat()
@@ -30,7 +31,7 @@ const logSpec = (doc, slots, failures, aliases) => {
       }
       const negative = value.startsWith('!')
       const tag = value.replace(/^!?#?/, '')
-      const present = term.tags.has(aliases[tag] || tag)
+      const present = term.tags.has(resolveTag(tag, aliases))
       return present === negative ? red(value) : value
     }).join('|')
   }).join(',')

@@ -956,3 +956,29 @@ After `nlp('John Smith left.').redact()`:
 ```text
 ██████████ left. {Redacted|Person,Past} # after redaction
 ```
+
+## Universal POS tags
+
+`doc.compute('universal')` maps each term's tags onto the 12-tag [Universal POS tagset](https://arxiv.org/abs/1104.2086) (Petrov, Das & McDonald), for comparison with other taggers and corpora. The result is set on `term.universal`, and returned by `.json({ universal: true })`.
+
+```js
+nlp('the cat sat quickly').json({ universal: true })[0].universal
+// [ 'DET', 'NOUN', 'VERB', 'ADV' ]
+```
+
+| Universal | compromise tags |
+| --- | --- |
+| `NOUN` | #Noun, #Date, #Acronym |
+| `VERB` | #Verb |
+| `ADJ` | #Adjective, #Ordinal |
+| `ADV` | #Adverb, #Negative, _when where why how_ |
+| `PRON` | #Pronoun, _who what whom whose_, possessive pronouns |
+| `DET` | #Determiner, #There, _which_ |
+| `ADP` | #Preposition |
+| `NUM` | #Value, #Cardinal, #Percent, #Year, #PhoneNumber, #Time |
+| `CONJ` | #Conjunction |
+| `PRT` | #Particle, _to_ |
+| `.` | punctuation, currency symbols, dashes, arrows |
+| `X` | #Expression, #Url, #Email, #HashTag, #Emoji, operators, anything else |
+
+Compromise tags come first by rank, so a term's most specific tag decides. `#ProperNoun` and `#Acronym` terms skip the word-overrides, so _WHO_ stays a `NOUN`.

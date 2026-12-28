@@ -1,4 +1,4 @@
-import { passCapital, passOpening } from './_agree.js'
+import { passCapital, passOpening, abbreviationDot } from './_agree.js'
 
 // Remove only the first qualifying run, matching String.replace without /g.
 const removeRunBefore = (str, run, following) => {
@@ -45,9 +45,9 @@ const dropPairs = function (terms, start, end) {
 }
 
 // the word before us becomes the end of the phrase - 'bark loudly, and' -> 'bark, and'
-const repairEnd = function (terms, start, end) {
+const repairEnd = function (terms, start, end, world) {
   const prev = terms[start - 1]
-  const post = terms[end - 1].post
+  const post = terms[end - 1].post.slice(abbreviationDot(terms, end - 1, world).length)
   // is there anything to keep, and room to keep it?
   if (prev && /\S/.test(post) && !/\S/.test(prev.post)) {
     prev.post = post
@@ -69,7 +69,7 @@ const repairStart = function (terms, start, end) {
 }
 
 // remove terms from document json
-const pluckOut = function (document, nots, opts = {}) {
+const pluckOut = function (document, nots, opts = {}, world) {
   nots.forEach(ptr => {
     const [n, start, end] = ptr
     const len = end - start
@@ -81,7 +81,7 @@ const pluckOut = function (document, nots, opts = {}) {
       if (end === document[n].length && end > 1) {
         repairPunct(document[n], len)
       } else if (opts.end !== false) {
-        repairEnd(document[n], start, end)
+        repairEnd(document[n], start, end, world)
       }
       if (opts.start !== false) {
         repairStart(document[n], start, end)

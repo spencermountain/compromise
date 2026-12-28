@@ -1,6 +1,10 @@
 import eachTerm from '../../tokenize/compute/_lib.js'
-// uppercase the first letter - todo: support unicode?
-const titleCase = str => str.replace(/^ *[a-z\u00C0-\u00FF]/, x => x.toUpperCase())
+// uppercase the first letter - skip letters with no one-letter capital, and Georgian (no title-case)
+const titleCase = str =>
+  str.replace(/^ *(?!\p{Script=Georgian})\p{Ll}/u, x => {
+    const up = x.toUpperCase()
+    return up.length === x.length ? up : x
+  })
 
 // change the text of every term
 const mapText = function (view, fn) {

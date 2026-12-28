@@ -1,63 +1,51 @@
 import eachTerm from '../../../1-one/tokenize/compute/_lib.js'
-import { Conj, Prop, Plur, Poss, Pron } from '../tagSet/_lib.js'
+import {
+  NN, Sing, Plur, Prop, Pron, Poss, Adj, Comp, Sup, Adv, Det, Vb, Inf, Past, Ger, Participle, Pres,
+  Mod, Aux, Conj, Prep, Expr, QW, Pers, Place, Org, Card,
+} from '../tagSet/_lib.js'
 // rough connection between compromise tagset and Penn Treebank
 // https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html
+const NNP = 'NNP'
+const VB = 'VB'
+const MD = 'MD'
 
 const mapping = {
   // adverbs
-  // 'Comparative': 'RBR',
-  // 'Superlative': 'RBS',
-  Adverb: 'RB',
-
+  [Adv]: 'RB',
   // adjectives
-  Comparative: 'JJR',
-  Superlative: 'JJS',
-  Adjective: 'JJ',
-  TO: Conj,
-
+  [Comp]: 'JJR',
+  [Sup]: 'JJS',
+  [Adj]: 'JJ',
   // verbs
-  Modal: 'MD',
-  Auxiliary: 'MD',
-  Gerund: 'VBG', //throwing
-  PastTense: 'VBD', //threw
-  Participle: 'VBN', //thrown
-  PresentTense: 'VBZ', //throws
-  Infinitive: 'VB', //throw
+  [Mod]: MD,
+  [Aux]: MD,
+  [Ger]: 'VBG', //throwing
+  [Past]: 'VBD', //threw
+  [Participle]: 'VBN', //thrown
+  [Pres]: 'VBZ', //throws
+  [Inf]: VB, //throw
   Particle: 'RP', //phrasal particle
-  Verb: 'VB', // throw
-
+  [Vb]: VB, // throw
   // pronouns
-  Pronoun: 'PRP',
-
+  [Pron]: 'PRP',
   // misc
-  Cardinal: 'CD',
-  Conjunction: 'CC',
-  Determiner: 'DT',
-  Preposition: 'IN',
-  // 'Determiner': 'WDT',
-  // 'Expression': 'FW',
-  QuestionWord: 'WP',
-  Expression: 'UH',
-
+  [Card]: 'CD',
+  [Conj]: 'CC',
+  [Det]: 'DT',
+  [Prep]: 'IN',
+  [QW]: 'WP',
+  [Expr]: 'UH',
   //nouns
-  Possessive: 'POS',
-  ProperNoun: 'NNP',
-  Person: 'NNP',
-  Place: 'NNP',
-  Organization: 'NNP',
-  Singular: 'NN',
-  Plural: 'NNS',
-  Noun: 'NN',
-
+  [Poss]: 'POS',
+  [Prop]: NNP,
+  [Pers]: NNP,
+  [Place]: NNP,
+  [Org]: NNP,
+  [Sing]: 'NN',
+  [Plur]: 'NNS',
+  [NN]: 'NN',
   There: 'EX', //'there'
-  // 'Adverb':'WRB',
-  // 'Noun':'PDT', //predeterminer
-  // 'Noun':'NFP', //
-
-  //  WDT 	Wh-determiner
-  // 	WP 	Wh-pronoun
-  // 	WP$ 	Possessive wh-pronoun
-  // 	WRB 	Wh-adverb
+  // not mapped: WDT, WP$, WRB, PDT, FW, NFP
 }
 
 const toPenn = function (term) {

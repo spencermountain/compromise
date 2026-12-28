@@ -73,16 +73,12 @@ const doesMatch = function (term, reg, index, length) {
     if (reg.use) {
       str = term[reg.use]
     }
-    if (reg.regex.global || reg.regex.sticky) {
-      const lastIndex = reg.regex.lastIndex
-      try {
-        reg.regex.lastIndex = 0
-        return reg.regex.test(str)
-      } finally {
-        reg.regex.lastIndex = lastIndex
-      }
-    }
-    return reg.regex.test(str)
+    // a global or sticky regex has a cursor - leave it where we found it
+    const { lastIndex } = reg.regex
+    reg.regex.lastIndex = 0
+    const found = reg.regex.test(str)
+    reg.regex.lastIndex = lastIndex
+    return found
   }
   //support <chunk>
   if (reg.chunk !== undefined) {

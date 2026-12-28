@@ -4,6 +4,36 @@ const here = '[three/verbs/conjugate] '
 
 const arr = [
   {
+    Infinitive: 'kidnap',
+    PresentTense: 'kidnaps',
+    Gerund: 'kidnapping',
+    PastTense: 'kidnapped',
+  },
+  {
+    Infinitive: 'rivet',
+    PresentTense: 'rivets',
+    Gerund: 'riveting',
+    PastTense: 'riveted',
+  },
+  {
+    Infinitive: 'pivot',
+    PresentTense: 'pivots',
+    Gerund: 'pivoting',
+    PastTense: 'pivoted',
+  },
+  {
+    Infinitive: 'outfit',
+    PresentTense: 'outfits',
+    Gerund: 'outfitting',
+    PastTense: 'outfitted',
+  },
+  {
+    Infinitive: 'catalog',
+    PresentTense: 'catalogs',
+    Gerund: 'cataloging',
+    PastTense: 'cataloged',
+  },
+  {
     Infinitive: 'allow',
     PresentTense: 'allows',
     Gerund: 'allowing',
@@ -848,8 +878,122 @@ const arr = [
     PresentTense: 'wakes',
     PastTense: 'woke',
     Gerund: 'waking',
+  },
+  {
+    Infinitive: 'misspell',
+    PresentTense: 'misspells',
+    PastTense: 'misspelled',
+    Gerund: 'misspelling',
+  },
+  {
+    Infinitive: 'sip',
+    PresentTense: 'sips',
+    PastTense: 'sipped',
+    Gerund: 'sipping',
+  },
+  {
+    Infinitive: 'pet',
+    PresentTense: 'pets',
+    PastTense: 'petted',
+    Gerund: 'petting',
+  },
+  {
+    Infinitive: 'trek',
+    PresentTense: 'treks',
+    PastTense: 'trekked',
+    Gerund: 'trekking',
+  },
+  {
+    Infinitive: 'gut',
+    PresentTense: 'guts',
+    PastTense: 'gutted',
+    Gerund: 'gutting',
+  },
+  {
+    Infinitive: 'demean',
+    PresentTense: 'demeans',
+    PastTense: 'demeaned',
+    Gerund: 'demeaning',
+  },
+  {
+    Infinitive: 'accost',
+    PresentTense: 'accosts',
+    PastTense: 'accosted',
+    Gerund: 'accosting',
+  },
+  {
+    Infinitive: 'mishear',
+    PresentTense: 'mishears',
+    PastTense: 'misheard',
+    Gerund: 'mishearing',
+  },
+  {
+    Infinitive: 'mislay',
+    PresentTense: 'mislays',
+    PastTense: 'mislaid',
+    Gerund: 'mislaying',
+  },
+  {
+    Infinitive: 'tread',
+    PresentTense: 'treads',
+    PastTense: 'trod',
+    Gerund: 'treading',
+  },
+  {
+    Infinitive: 'wet',
+    PresentTense: 'wets',
+    PastTense: 'wet',
+    Gerund: 'wetting',
+  },
+  {
+    Infinitive: 'abet',
+    PresentTense: 'abets',
+    PastTense: 'abetted',
+    Gerund: 'abetting',
+  },
+  {
+    Infinitive: 'abhor',
+    PresentTense: 'abhors',
+    PastTense: 'abhorred',
+    Gerund: 'abhorring',
+  },
+  {
+    Infinitive: 'outwit',
+    PresentTense: 'outwits',
+    PastTense: 'outwitted',
+    Gerund: 'outwitting',
+  },
+  {
+    Infinitive: 'strut',
+    PresentTense: 'struts',
+    PastTense: 'strutted',
+    Gerund: 'strutting',
+  },
+  {
+    Infinitive: 'jut',
+    PresentTense: 'juts',
+    PastTense: 'jutted',
+    Gerund: 'jutting',
+  },
+  {
+    Infinitive: 'overspend',
+    PresentTense: 'overspends',
+    PastTense: 'overspent',
+    Gerund: 'overspending',
   }
 ]
+test('gerund spelling:', function (t) {
+  const cases = [
+    ['frolic', 'frolicking'],
+    ['retrofit', 'retrofitting'],
+  ]
+  cases.forEach(([inf, gerund]) => {
+    const found = nlp(inf).tag('Infinitive').verbs().conjugate()[0] || {}
+    t.equal(found.Gerund, gerund, here + inf)
+  })
+  t.end()
+})
+
 test('conjugation:', function (t) {
   const test_conjugation = function (inf, o, form, original) {
     const msg = 'from ' + original + ' to ' + form + ':  [' + o[original] + '] -> [' + inf[form] + ']'
@@ -872,5 +1016,13 @@ test('conjugation:', function (t) {
       test_conjugation(inf, o, 'Gerund', from)
     }
   })
+  t.end()
+})
+
+// 'programmed' can be from 'programme', too
+test('program:', function (t) {
+  const doc = nlp('he programs robots')
+  doc.verbs().toGerund()
+  t.equal(doc.text(), 'he is programming robots', here + 'gerund')
   t.end()
 })

@@ -74,6 +74,8 @@ export interface JsonProps {
   unique?: boolean
   /** starting term # in document */
   index?: boolean
+  /** universal part-of-speech tag of each term, from compute('universal') */
+  universal?: boolean
   /** options for each term */
   terms?: {
     text?: boolean
@@ -102,6 +104,8 @@ export interface JsonTerm {
   post: string
   normal: string
   tags: string[]
+  /** universal part-of-speech tag, after compute('universal') */
+  universal?: string
   /** additional term metadata */
   [key: string]: any
 }
@@ -112,6 +116,8 @@ export interface JsonResult {
   text: string
   /** one entry per term; present by default */
   terms: JsonTerm[]
+  /** one universal tag per term; with { universal: true } */
+  universal?: string[]
   /** additional result metadata */
   [key: string]: any
 }

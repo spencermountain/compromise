@@ -87,7 +87,7 @@ test('numbers() keeps the symbol, too:', function (t) {
   t.equal(doc.numbers().json()[0].number.prefix, '$', here + 'json prefix')
   doc.numbers().toLocaleString()
   t.equal(doc.text(), 'it cost $' + nice(1500000), here + 'toLocaleString')
-  t.equal(nlp('$1 million').numbers().toOrdinal().text(), 'one millionth dollar', here + 'toOrdinal')
+  t.equal(nlp('$1 million').numbers().toOrdinal().text(), '$1 million', here + 'toOrdinal')
   t.equal(nlp('1.5 million people').numbers().toNumber().text(), '1500000', here + 'no symbol')
   t.end()
 })

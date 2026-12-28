@@ -7,12 +7,15 @@ compromise uses semver, and pushes to npm and github frequently
 While all _Major_ releases should be reviewed, our only _large_ releases are **v6** in 2016 **v12** in 2019 and **v14** in 2022. Others have been mostly incremental.
 
 <!--
-#### 14.22.1 [Unreleased]
+#### [Unreleased]
+-->
+
+#### 14.22.1 [Dec 2026]
 [56 PRs in 9 days](https://github.com/spencermountain/compromise/pulls?q=is%3Apr+state%3Aclosed)
+- **[fix]** - cap contraction-pass on run-on sentences (O(n²) fix)
 - **[new]** - universal part-of-speech tags via `doc.compute('universal')` #1396
-- **[new]** - newspaper names tagged as organizations #1423
 - **[perf]** - faster parseQuestion clone #1394
-- **[perf]** - cap contraction-pass on run-on sentences (O(n²) fix)
+- **[fix]** - newspaper names tagged as organizations #1423
 - **[fix]** - verb-conjugation issues #1395 #1397 #1409 #1410 #1420 #1433
 - **[fix]** - phrasal-verb & gerund conjugation #1401 #1406 #1407 #1416
 - **[fix]** - toNegative() on demonstrative questions #1399
@@ -32,7 +35,7 @@ While all _Major_ releases should be reviewed, our only _large_ releases are **v
 - **[fix]** - types fix #1393
 - **[docs]** - example output #1405
 - **[update]** - dependencies #1443
--->
+
 
 #### 14.22.0 [Dec 2026]
 

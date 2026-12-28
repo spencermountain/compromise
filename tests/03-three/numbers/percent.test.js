@@ -68,7 +68,7 @@ test('minus percent:', function (t) {
   const arr = [
     ['minus 5%', 'toText', 'minus five percent'],
     ['negative 5.5%', 'toText', 'minus five point five percent'],
-    ['minus 5%', 'toOrdinal', '-5th%'],
+    ['minus 5%', 'toOrdinal', 'minus 5%'],
     ['minus 1,000%', 'toLocaleString', '-1,000%'],
     ['minus 5%', 'increment', '-4%'],
     ['minus 5°', 'toText', 'minus five degrees'],

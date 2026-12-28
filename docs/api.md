@@ -120,6 +120,9 @@ _(available on every View)_
 
 - **`.text(options?)`** — return the document as text
 - **`.json(options?)`** — pull out desired metadata from the document
+- **`.json({ universal: true })`** — one Universal POS tag per term, from `.compute('universal')`
+- **`.compute('universal')`** — set `term.universal` to one of 12 [Universal POS tags](tag-definitions.md#universal-pos-tags)
+- **`.compute('penn')`** — set `term.penn` to a Penn Treebank tag
 - **`.debug()`** — pretty-print the current document and its tags
 - **`.out(format?)`** — return the document in a named or custom format
 - **`.html(toHighlight)`** — produce an html string

@@ -1,39 +1,51 @@
 import eachTerm from '../../../1-one/tokenize/compute/_lib.js'
+import {
+  NN, Vb, Adj, Adv, Pron, Det, Prep, Card, Val, Conj, Ord, Neg, PhoneNumber, Year, Date, Acronym, Expr, Prop,
+  HashTag, Url, Email, Emoji, Emoticon, Time,
+} from '../tagSet/_lib.js'
 // Universal POS tagset from Petrov, Das & McDonald
 // https://arxiv.org/abs/1104.2086
+const NOUN = 'NOUN'
+const ADJ = 'ADJ'
+const ADV = 'ADV'
+const PRON = 'PRON'
+const DET = 'DET'
+const NUM = 'NUM'
+const X = 'X'
 
 const mapping = {
-  Noun: 'NOUN',
-  Verb: 'VERB',
-  Adjective: 'ADJ',
-  Adverb: 'ADV',
-  Pronoun: 'PRON',
-  Determiner: 'DET',
-  Preposition: 'ADP',
-  Cardinal: 'NUM',
-  Value: 'NUM',
-  Conjunction: 'CONJ',
+  [NN]: NOUN,
+  [Vb]: 'VERB',
+  [Adj]: ADJ,
+  [Adv]: ADV,
+  [Pron]: PRON,
+  [Det]: DET,
+  [Prep]: 'ADP',
+  [Card]: NUM,
+  [Val]: NUM,
+  [Conj]: 'CONJ',
   Particle: 'PRT',
-  Ordinal: 'ADJ',
-  Negative: 'ADV',
-  Percent: 'NUM',
-  NumberRange: 'NUM',
-  PhoneNumber: 'NUM',
-  Year: 'NUM',
-  Date: 'NOUN',
-  Acronym: 'NOUN',
-  Expression: 'X',
-  There: 'DET',
+  [Ord]: ADJ,
+  [Neg]: ADV,
+  Percent: NUM,
+  NumberRange: NUM,
+  [PhoneNumber]: NUM,
+  [Year]: NUM,
+  [Date]: NOUN,
+  [Acronym]: NOUN,
+  [Expr]: X,
+  There: DET,
 }
 
-const words = {
-  when: 'ADV', where: 'ADV', why: 'ADV', how: 'ADV',
-  who: 'PRON', what: 'PRON', whom: 'PRON', whose: 'PRON',
-  which: 'DET', to: 'PRT',
-  my: 'PRON', your: 'PRON', his: 'PRON', her: 'PRON', its: 'PRON', our: 'PRON', their: 'PRON',
-  mine: 'PRON', yours: 'PRON', hers: 'PRON', ours: 'PRON', theirs: 'PRON',
-}
-const structured = ['HashTag', 'Url', 'Email', 'Emoji', 'Emoticon']
+// word-level overrides, unless the word is a proper-noun
+const words = {}
+const setWords = (str, tag) => str.split(' ').forEach(w => (words[w] = tag))
+setWords('when where why how', ADV)
+setWords('who what whom whose my your his her its our their mine yours hers ours theirs', PRON)
+setWords('which', DET)
+setWords('to', 'PRT')
+
+const structured = [HashTag, Url, Email, Emoji, Emoticon]
 
 const toUniversal = term => {
   const word = term.implicit || term.normal
@@ -44,15 +56,15 @@ const toUniversal = term => {
     return '.'
   }
   if (/^[*/+=<>|~^×÷±≠≤≥]+$/.test(term.text)) {
-    return 'X'
+    return X
   }
   if (structured.some(tag => term.tags.has(tag))) {
-    return 'X'
+    return X
   }
-  if (term.tags.has('Time') && !term.tags.has('Noun')) {
-    return 'NUM'
+  if (term.tags.has(Time) && !term.tags.has(NN)) {
+    return NUM
   }
-  if (!term.tags.has('ProperNoun') && !term.tags.has('Acronym') && Object.hasOwn(words, word)) {
+  if (!term.tags.has(Prop) && !term.tags.has(Acronym) && Object.hasOwn(words, word)) {
     return words[word]
   }
   const arr = term.tagRank || []
@@ -61,7 +73,7 @@ const toUniversal = term => {
       return mapping[arr[i]]
     }
   }
-  return 'X'
+  return X
 }
 
 const universalTag = view => {

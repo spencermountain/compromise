@@ -35,6 +35,7 @@ catalog:
   eslint-plugin-redos: ^4.6.2
   vttpeg: ^0.1.0
   typescript: 7.1.2
+  spacetime: ^7.20.1
 
 linkWorkspacePackages: false
 
@@ -43,3 +44,4 @@ overrides:
 
 minimumReleaseAgeExclude:
   - vttpeg@0.1.0
+  - spacetime@7.20.1

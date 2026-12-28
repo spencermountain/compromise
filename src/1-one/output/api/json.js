@@ -40,6 +40,8 @@ const fns = {
   syllables: (_terms, view, i) => view.eq(i).syllables(),
   sentence: (_terms, view, i) => view.eq(i).fullSentence().text(),
   dirty: terms => terms.some(t => t.dirty === true),
+  // from compute('universal') - ['DET', 'NOUN', 'VERB']
+  universal: terms => terms.map(t => t.universal),
 }
 fns.sentences = fns.sentence
 fns.clean = fns.normal
@@ -54,6 +56,9 @@ const toJSON = function (view, option) {
   // run any necessary upfront steps
   if (option.offset) {
     view.compute('offset')
+  }
+  if (option.universal) {
+    view.compute('universal')
   }
   return view.docs.map((terms, i) => {
     const res = {}

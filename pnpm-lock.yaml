@@ -233,6 +233,9 @@ catalogs:
     rollup-plugin-filesize-check:
       specifier: 2.0.1
       version: 2.0.1
+    spacetime:
+      specifier: ^7.20.1
+      version: 7.20.1
     tap-dancer:
       specifier: 0.4.4
       version: 0.4.4
@@ -309,11 +312,11 @@ importers:
         specifier: workspace:^
         version: link:../..
       spacetime:
-        specifier: ^7.19.0
-        version: 7.19.0
+        specifier: 'catalog:'
+        version: 7.20.1
       spacetime-holiday:
         specifier: 0.4.0
-        version: 0.4.0(spacetime@7.19.0)
+        version: 0.4.0(spacetime@7.20.1)
     devDependencies:
       '@rollup/plugin-node-resolve':
         specifier: 'catalog:'
@@ -2084,8 +2087,8 @@ packages:
     peerDependencies:
       spacetime: '>=7.0.0'
 
-  spacetime@7.19.0:
-    resolution: {integrity: sha512-uNeYW0fcjpz2RVAqrLbfS0XuJ/4T11P59zJ+WQOhAuV+9kFfQmpjOJ4gB48kGWUcsfl+6YbQvl7hNrgJqnwAlA==}
+  spacetime@7.20.1:
+    resolution: {integrity: sha512-38+wcZQvTAxDSDVc4lxFVLTAQigISTLxSmulEON5nV1DgFZhPVxuf7iVRA2HEhrY4eF0CHTPBjx34ZRYBoJlBA==}
     engines: {node: '>=18.0.0'}
 
   stop-iteration-iterator@1.1.0:
@@ -4038,11 +4041,11 @@ snapshots:
 
   space-separated-tokens@2.0.2: {}
 
-  spacetime-holiday@0.4.0(spacetime@7.19.0):
+  spacetime-holiday@0.4.0(spacetime@7.20.1):
     dependencies:
-      spacetime: 7.19.0
+      spacetime: 7.20.1
 
-  spacetime@7.19.0: {}
+  spacetime@7.20.1: {}
 
   stop-iteration-iterator@1.1.0:
     dependencies:

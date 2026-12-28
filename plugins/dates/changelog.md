@@ -1,6 +1,7 @@
-<!-- #### [Unreleased]
-- **[fix]** - repeating dates with times #1398
--->
+### 3.13.1 [Dec 2026]
+
+- **[fix]** - repeating weekday dates with times #1398
+- **[fix]** - numeric index in `.json()` for dates, times and durations #1448
 
 ### 3.13.0 [Dec 2026]
 

@@ -141,6 +141,7 @@ const parseNumber = function (m) {
   let frPart = m.match('#Frac{2,}$')
   frPart = frPart.found ? frPart : m.match('^#Frac$')
   let fraction = null
+  const isNegative = /^(minus |negative |[-−])/.test(str)
   if (frPart.found) {
     if (frPart.has('#Val and #Val #Frac')) {
       frPart = frPart.match('and #Val #Frac')
@@ -161,15 +162,17 @@ const parseNumber = function (m) {
     // the tagger already decided if this is a year
     const year = m.has('#Year') ? parseYear(text) : null
     // '-$2 million' has its sign before the symbol
-    num = year ?? parseText(text.replace(/^[-−](?=[^0-9.])/, 'minus '))
+    num = year ?? parseText(text.replace(/^[-−]/, 'minus '))
     // 'negative zero'
     if (num === 0) {
       num = 0
     }
   }
-  // apply numeric fraction
+  // apply numeric fraction - a sign is for the whole number, 'minus five and a half'
   if (fraction && fraction.decimal !== undefined) {
-    num = (num || 0) + fraction.decimal
+    const isMinus = isNegative || fraction.decimal < 0
+    num = Math.abs(num || 0) + Math.abs(fraction.decimal)
+    num = isMinus ? -num || 0 : num
   }
 
 

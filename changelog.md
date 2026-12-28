@@ -8,14 +8,30 @@ While all _Major_ releases should be reviewed, our only _large_ releases are **v
 
 <!--
 #### 14.22.1 [Unreleased]
+[56 PRs in 9 days](https://github.com/spencermountain/compromise/pulls?q=is%3Apr+state%3Aclosed)
+- **[new]** - universal part-of-speech tags via `doc.compute('universal')` #1396
+- **[new]** - newspaper names tagged as organizations #1423
 - **[perf]** - faster parseQuestion clone #1394
-- **[fix]** - conjugation issues #1395
-- **[new]** - doc.compute('universal') tags #1396
-- **[fix]** - case-sensitivity in verb conjugation #1397
-- **[fix]** - toNegative() fixes #1399
-- **[fix]** - sentence conjugation fixes #1401
-- **[fix]** - run plugin hook only-once #1403
-- **[fix]** - html encoding #1404
+- **[perf]** - cap contraction-pass on run-on sentences (O(n²) fix)
+- **[fix]** - verb-conjugation issues #1395 #1397 #1409 #1410 #1420 #1433
+- **[fix]** - phrasal-verb & gerund conjugation #1401 #1406 #1407 #1416
+- **[fix]** - toNegative() on demonstrative questions #1399
+- **[fix]** - noun/adverb inflection issues #1419 #1428 #1431 #1432 #1438
+- **[fix]** - fraction-parsing issues #1408 #1436 #1437 #1440
+- **[fix]** - money & unit parsing #1415 #1417 #1425 #1426
+- **[fix]** - decimal precision issues #1418 #1430 #1444
+- **[fix]** - date-plugin weekday repeats #1398
+- **[fix]** - sentence-splitting after quotes/parens #1422
+- **[fix]** - tagger issues #1411 #1412 #1421 #1441 #1442
+- **[fix]** - unicode titlecasing #1435
+- **[fix]** - .json() numeric indices #1448
+- **[fix]** - .html() single-quote boundaries #1404
+- **[fix]** - .remove()/.replaceWith() overlapping matches #1427
+- **[fix]** - abbreviation periods & slash-splitting #1439 #1446
+- **[fix]** - run replaced plugin hook only once #1403
+- **[fix]** - types fix #1393
+- **[docs]** - example output #1405
+- **[update]** - dependencies #1443
 -->
 
 #### 14.22.0 [Dec 2026]

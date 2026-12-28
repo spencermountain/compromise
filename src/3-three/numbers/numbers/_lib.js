@@ -18,6 +18,11 @@ const convert = (view, tag, skip, getFormat) => {
     if (obj.num === null) {
       return val
     }
+    // amounts, percentages and decimals have no ordinal form -
+    // leave '50%', '$5', 'five dollars' and '2.5' alone
+    if (tag === Ord && (!Number.isInteger(obj.num) || obj.suffix || obj.unit || (obj.prefix && obj.prefix !== '+' && obj.prefix !== '-'))) {
+      return val
+    }
     const str = format(obj, getFormat(val))
     dropPreSign(val, str)
     val.replaceWith(str, { tags: true, possessives: true })

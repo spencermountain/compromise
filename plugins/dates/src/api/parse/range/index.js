@@ -59,6 +59,10 @@ const tryRanges = function (doc, context) {
 
 // 'quarter to five' is a time, not a range
 const isClockTime = function (doc) {
+  // 'quarter to 5pm'
+  if (/^((at|by|before|around) )?quarter to [0-9]{1,2} ?(am|pm)$/.test(doc.text('reduced'))) {
+    return true
+  }
   return doc.has('^(at|by|before|around)? (quarter|half|five|ten|fifteen|twenty|5|10|15|20|25) (to|past|after) #Cardinal$')
 }
 

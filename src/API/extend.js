@@ -14,7 +14,8 @@ function mergeDeep(model, plugin) {
       }
       if (isObject(plugin[key])) {
         if (!model[key]) {
-          model[key] = {}
+          // keep null-prototype maps, like the lexicon, as plain-key maps
+          model[key] = Object.getPrototypeOf(plugin[key]) === null ? Object.create(null) : {}
         }
         mergeDeep(model[key], plugin[key]) //recursion
       } else if (Array.isArray(plugin[key]) && Array.isArray(model[key])) {

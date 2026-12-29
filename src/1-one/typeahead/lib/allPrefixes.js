@@ -1,6 +1,6 @@
 // generate all the possible prefixes up-front
 const getPrefixes = function (arr, opts, world) {
-  let index = {}
+  let index = Object.create(null)
   const collisions = []
   const existing = world.prefixes || {}
   arr.forEach((str) => {
@@ -28,7 +28,7 @@ const getPrefixes = function (arr, opts, world) {
     }
   })
   // merge with existing prefixes
-  index = { ...existing, ...index }
+  index = Object.assign(Object.create(null), existing, index)
   // remove ambiguous-prefixes
   collisions.forEach((str) => {
     delete index[str]

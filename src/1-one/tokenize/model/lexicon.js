@@ -19,7 +19,7 @@ const list = [
 // create key-val for sentence-tokenizer
 const abbreviations = {}
 // add them to a future lexicon
-const lexicon = {}
+const lexicon = Object.create(null) // null-prototype, so any word is a plain key
 
 list.forEach(a => {
   a[0].forEach(w => {

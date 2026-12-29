@@ -4,9 +4,9 @@ import byTag from './byTag.js'
 // this method runs as the pre-tagger plugin gets loaded
 const expand = function (words, world) {
   const { methods, model } = world
-  const lex = {}
+  const lex = Object.create(null)
   // console.log('start:', Object.keys(lex).length)
-  const _multi = {}
+  const _multi = Object.create(null)
   // go through each word in this key-value obj:
   Object.keys(words).forEach(word => {
     const tag = words[word]

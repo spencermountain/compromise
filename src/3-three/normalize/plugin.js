@@ -20,7 +20,8 @@ const presets = {
 const api = function (View) {
   View.prototype.normalize = function (opts = 'light') {
     if (typeof opts === 'string') {
-      opts = presets[opts]
+      // an unknown preset name gets the default
+      opts = Object.hasOwn(presets, opts) ? presets[opts] : presets.light
     }
     // run each method
     Object.keys(opts).forEach(fn => {

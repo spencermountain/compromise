@@ -4,9 +4,10 @@ import lib from './lib.js'
 
 const model = {
   one: {
-    lexicon: {}, //setup blank lexicon
-    _multiCache: {},
-    frozenLex: {}, //2nd lexicon
+    // null-prototype maps, so words like 'constructor' are plain keys
+    lexicon: Object.create(null), //setup blank lexicon
+    _multiCache: Object.create(null),
+    frozenLex: Object.create(null), //2nd lexicon
   },
 }
 

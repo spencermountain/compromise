@@ -11,7 +11,8 @@ const tokenize = function (phrase, world) {
 const buildTrie = function (phrases, world) {
 
   // const tokenize=methods.one.
-  const goNext = [{}]
+  // null-prototype nodes, so any word can be a key
+  const goNext = [Object.create(null)]
   const endAs = [null]
   const failTo = [0]
 
@@ -28,7 +29,7 @@ const buildTrie = function (phrases, world) {
       } else {
         n++
         goNext[curr][word] = n
-        goNext[n] = {}
+        goNext[n] = Object.create(null)
         curr = n
         endAs[n] = null
       }

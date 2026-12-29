@@ -63,7 +63,7 @@ const toJSON = function (view, option) {
   return view.docs.map((terms, i) => {
     const res = {}
     Object.keys(option).forEach(k => {
-      if (option[k] && fns[k]) {
+      if (option[k] && Object.hasOwn(fns, k)) {
         res[k] = fns[k](terms, view, i)
       }
     })

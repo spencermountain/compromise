@@ -39,6 +39,7 @@ const toTime = function (s) {
   return s.format('{hour-24-pad}:{minute-pad}:{second-pad}')
 }
 
+
 // the hour that 'noon' and 'midnight' name
 const namedHours = { noon: 12, midday: 12, midnight: 0 }
 
@@ -52,6 +53,7 @@ const halfPast = function (m, s) {
   if (isNamed) {
     hour = namedHours[hour]
   }
+
   let mins = punt.text('reduced')
   // support 'quarter'
   if (Object.hasOwn(minMap, mins)) {
@@ -63,6 +65,7 @@ const halfPast = function (m, s) {
   s = s.startOf('hour')
   // assume 'half past 5' is 5pm
   if (!isNamed && hour < 6) {
+
     s = s.ampm('pm')
   }
   if (behind) {
@@ -156,6 +159,7 @@ const parseTime = function (doc, context) {
 
   // 'quarter to two'
   m = time.match('(half|quarter|25|20|15|10|5) (past|after|to) (#Cardinal|noon|midday|midnight)')
+
   if (m.found) {
     s = halfPast(m, s)
     if (s.isValid() && !s.isEqual(now)) {

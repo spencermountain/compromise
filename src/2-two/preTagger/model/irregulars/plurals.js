@@ -11,6 +11,16 @@ opus opera
 ovum ova
 phenomenon phenomena
 referendum referenda
+bacterium bacteria
+stratum strata
+erratum errata
+symposium symposia
+millennium millennia
+aquarium aquaria
+planetarium planetaria
+honorarium honoraria
+ultimatum ultimata
+desideratum desiderata
 alga algae
 alumna alumnae
 antenna antennae

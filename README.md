@@ -1004,7 +1004,7 @@ These are some helpful extensions:
 - **.markdown()** - serializes the last-updated tree to a markdown string
 - **.debug('ast')** - prints which text nodes own the selected terms
 
-##### AST ouput
+##### AST output
 
 create a Abstract-Syntax-Tree in Unist (NLCST) format.
 `npm install compromise-unist`

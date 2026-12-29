@@ -1,12 +1,14 @@
 // nouns that already end in 'ie'
-const ie = 'birdie|boogie|brownie|budgie|collie|cutie|foodie|genie|goalie|groupie|hippie|hoodie|laddie|lassie|magpie|menagerie|necktie|newbie|pixie|potpie|prairie|reverie|smoothie|veggie'
+const ie = 'baddie|beanie|birdie|boogie|bookie|brownie|budgie|collie|coterie|cutie|foodie|freebie|genie|goalie|groupie|hippie|homie|hoodie|hottie|junkie|laddie|lassie|magpie|menagerie|necktie|newbie|nightie|oldie|pixie|potpie|prairie|preemie|quickie|reverie|roadie|rotisserie|selfie|smoothie|softie|sortie|sweetie|talkie|techie|veggie|yuppie'
 
 export default [
   [/((?:^|docu|mini|sub|web)series|species)$/i, '$1'],//miniseries, subspecies
   [new RegExp(`(${ie})s$`, 'i'), '$1'],
   [/^([dlpt])ies$/i, '$1ie'],//lies, ties
   [/([^v])ies$/i, '$1y'],
+  [/(chrysal|ib|mant|opol|pelv|pen|portcull|probosc|trell)ises$/i, '$1is'],//metropolises
   [/(ise)s$/i, '$1'],//promises
+  [/(crevasse|diocese|^finesse|impasse|masseuse|mousse|posse|psyche|recluse)s$/i, '$1'],
   [/(kn|^l|[^o]l|w)ives$/i, '$1ife'],//lives, knives, wives
   [/^((?:e|(?:our|them|your)?se)l)ves$/i, '$1f'],
   [/((?:ca|ha|she|wo)l|lea|loa|shea|thie)ves$/i, '$1f'],//wolves, bookshelves

@@ -2,12 +2,15 @@
 const suffixes = {
   a: [
     [/(antenn|formul|nebul|vertebr|vit)a$/i, '$1ae'],
+    // 'cafeterias', but not 'bacterias'
+    [/((?:cafet|pizz)eria|^aria|(?:encycloped|hern|maf|magnol|man|milit|petun|phob|sequo|top)ia)$/i, '$1s'],
     [/ia$/i, 'ia'],
   ],
   e: [
     [/(kn|l|w)ife$/i, '$1ives'],
     [/(hive)$/i, '$1s'],
-    [/([ml])ouse$/i, '$1ice'],
+    // 'woodlouse', but not 'blouse'
+    [/(^l|dl|m)ouse$/i, '$1ice'],
     [/^([ml])ice$/i, '$1ice'],
   ],
   f: [

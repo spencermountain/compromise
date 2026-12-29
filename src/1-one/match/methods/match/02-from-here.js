@@ -106,7 +106,7 @@ const tryHere = function (terms, regs, start_i, phrase_length, offset = 0) {
   if (pntr[1] === pntr[2]) {
     return null //found 0 terms
   }
-  const groups = {}
+  const groups = Object.create(null)
   if (state.groups) {
     Object.keys(state.groups).forEach(k => {
       const o = state.groups[k]

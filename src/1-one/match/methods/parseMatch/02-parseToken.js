@@ -1,6 +1,7 @@
 const hasMinMax = /\{([0-9]+)?(, *[0-9]*)?\}/
 const andSign = /&&/
 // const hasDash = /\p{Letter}[-–—]\p{Letter}/u
+const unsafeNames = new Set(['__proto__', 'constructor', 'prototype'])
 const captureName = /^<\s*([^\s>]+)\s*>/
 /* break-down a match expression into this:
 {
@@ -71,6 +72,10 @@ const parseToken = function (w, opts, aliases) {
           throw new SyntaxError('Invalid named capture: expected [<name> ...]')
         }
         if (res.length >= 2) {
+          // a group name is used as an object key - keep it off Object.prototype
+          if (unsafeNames.has(res[1])) {
+            throw new SyntaxError('Invalid named capture: unsafe group name')
+          }
           obj.group = res[1]
           w = w.replace(res[0], '')
         }

@@ -4,9 +4,9 @@ import doesMatch from './term/doesMatch.js'
 export const getGroup = function (state, term_index) {
   // Most attempts fail without capturing anything.
   if (!state.groups) {
-    state.groups = {}
+    state.groups = Object.create(null)
   }
-  if (state.groups[state.inGroup]) {
+  if (Object.hasOwn(state.groups, state.inGroup)) {
     return state.groups[state.inGroup]
   }
   state.groups[state.inGroup] = {

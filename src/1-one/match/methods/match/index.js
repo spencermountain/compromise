@@ -31,7 +31,7 @@ const runMatch = function (docs, todo, cache) {
   const { regs, group, justOne, checkFirst } = todo
   let results = []
   if (!regs || regs.length === 0) {
-    return { ptrs: [], byGroup: {} }
+    return { ptrs: [], byGroup: Object.create(null) }
   }
   const attempt = (todo.fixed ?? isFixed(regs)) ? fromFixed : fromHere
 

@@ -2,13 +2,13 @@
 // like 'foo [bar] baz' -> bar
 const getGroup = function (res, group) {
   const ptrs = []
-  const byGroup = {}
+  const byGroup = Object.create(null)
   if (typeof group === 'number') {
     group = String(group)
   }
   if (group) {
     res.forEach(r => {
-      if (r.groups[group]) {
+      if (Object.hasOwn(r.groups, group)) {
         ptrs.push(r.groups[group])
       }
     })

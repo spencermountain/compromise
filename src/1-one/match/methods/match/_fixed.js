@@ -21,11 +21,11 @@ const fromFixed = (terms, regs, start, length, offset = 0) => {
     }
   }
   // Failed attempts never need capture state.
-  const groups = {}
+  const groups = Object.create(null)
   for (let r = 0; r < regs.length; r += 1) {
     const name = regs[r].group
     if (name) {
-      if (!groups[name]) {
+      if (!Object.hasOwn(groups, name)) {
         groups[name] = [null, start + r, start + r]
       }
       groups[name][2] += 1

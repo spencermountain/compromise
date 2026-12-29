@@ -15,6 +15,8 @@ const rules = [
   ['(#Val && !#Year) #Address+', null, { n: '(#Address && !@isTitleCase && !@isUpperCase)$', u: 'Date' }],
   // at 12 march street → remove Date
   ['at (#Val && !#Year) #Address+', null, { u: 'Date' }],
+  // it was [her], look at [her] → remove Possessive
+  ['(#V|#Prep) [her]$', null, { u: 'Possessive' }],
   // Keep comma context, but don't turn unambiguous verbs into list items.
   // food, drinks and [thanks] → Noun
   ...[

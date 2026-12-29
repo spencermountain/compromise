@@ -20,8 +20,8 @@ const timeTagger = function (doc) {
       // 3-4 on tuesday
       let m = range.match('[#NumberRange+] (on|by|at)? #WeekDay', 0)
       tagTimeRange(m, '3-4-tuesday')
-      // 3-4 on march 2nd
-      m = range.match('[#NumberRange+] (on|by|at)? #Month #Value', 0)
+      // 3-4 on march 2nd - not the days in '3-4 march 2025'
+      m = range.match('[#NumberRange+] (on|by|at)? #Month (#Value && !#Year)', 0)
       tagTimeRange(m, '3-4 mar 3')
       // 3-4pm
       m = range.match('[#NumberRange] to (#NumberRange && #Time)', 0)
@@ -52,8 +52,11 @@ const timeTagger = function (doc) {
     m = date.match('#Cardinal to #Time on? #Date')
     tagTimeRange(m, '3-4pm wed')
     // 3 to 4 on wednesday
-    m = date.match('#Cardinal to #Cardinal on? (#WeekDay|#Month #Value)')
+    m = date.match('#Cardinal to #Cardinal on? #WeekDay')
     tagTimeRange(m, '3-4 wed')
+    // 3 to 4 on march 2nd - not '3 to 4 march 2025'
+    m = date.match('[#Cardinal to #Cardinal] on? #Month (#Value && !#Year)', 0)
+    tagTimeRange(m, '3-4 mar 2')
     // 3 to 4 pm
     // m = date.match('^#Cardinal to #Time')
     // tagTimeRange(m, '3 to 4pm')

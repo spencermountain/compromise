@@ -260,7 +260,8 @@ export default [
   },
   {
     // one month, one year, second form - '5 to 7 of january 1998'
-    match: '#Value (to|until|upto|through|thru) the? #Value of? #Month #Date+?',
+    // not the year, in '1980 to 5 may 1999'
+    match: '(#Value && !#Year) (to|until|upto|through|thru) the? #Value of? #Month #Date+?',
     desc: '5 to 7 of january 1998',
     parse: (m, context) => {
       // sub-matches, not groups - 'the tenth' may have shifted group pointers
@@ -280,7 +281,8 @@ export default [
 
   {
     // one month, no year - 'january 5 to 7'
-    match: '[<from>#Month #Value] (to|until|upto|through|thru) [<to>#Value]',
+    // not 'january 1998 to 7 june 1999'
+    match: '[<from>#Month (#Value && !#Year)] (to|until|upto|through|thru) [<to>#Value]',
     desc: 'january 5 to 7',
     parse: (m, context) => {
       let from = m.groups('from')

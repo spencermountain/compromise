@@ -7,7 +7,10 @@ const suffixes = [
   },
   {
     ly: 'ly',//unchanged
-    ic: 'ically'
+    ic: 'ically',
+    ay: 'ayly',
+    ey: 'eyly',
+    oy: 'oyly',
   },
   {
     ial: 'ially',
@@ -15,6 +18,14 @@ const suffixes = [
     tle: 'tly',
     ble: 'bly',
     ple: 'ply',
+    dle: 'dly',
+    gle: 'gly',
+    kle: 'kly',
+    cey: 'cily',//pricey
+    gey: 'gily',//cagey
+    ill: 'illy',
+    oll: 'olly',
+    ull: 'ully',
     ary: 'arily',
   },
   {},
@@ -24,19 +35,17 @@ const suffixes = [
 
 const exceptions = {
   whole: 'wholly',
-  full: 'fully',
-  dull: 'dully',
-  shrill: 'shrilly',
   true: 'truly',
   due: 'duly',
   undue: 'unduly',
   eerie: 'eerily',
   sly: 'slyly',
   wry: 'wryly',
+  gay: 'gaily',
+  small: 'smally',
+  ill: 'illy',
   good: 'well',
-  idle: 'idly',
   public: 'publicly',
-  single: 'singly',
   special: 'especially',
 }
 

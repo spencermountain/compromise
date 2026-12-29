@@ -87,6 +87,10 @@ abuse abuses
 avocado avocados
 barracks barracks
 child children
+grandchild grandchildren
+stepchild stepchildren
+schoolchild schoolchildren
+godchild godchildren
 clothes clothes
 echo echoes
 embargo embargoes

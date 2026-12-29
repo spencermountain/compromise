@@ -7,10 +7,10 @@ const isPlural = {
   t: ['feet'],
 }
 // plural words as exceptions to suffix-rules
-const exceptions = toSet('israelis menus logos')
+const exceptions = toSet('israelis menus logos phobias')
 
 // christmas, alias, probocis, tennis, thesis, mantis, nucleus, doofus, fungus, radius, stimulus, octopus, virus, census, status, chaos, barbados
-const notPlural = `bus mas was ias xas vas cis lis nis ois ris sis tis xis aus cus eus fus gus ius lus nus das ous pus rus sus tus xus aos igos ados ogos 's ss`.split(' ')
+const notPlural = `bus mas was adias alias bias elias ilias thias xas vas cis lis nis ois ris sis tis xis aus cus eus fus gus ius lus nus das ous pus rus sus tus xus aos igos ados ogos 's ss`.split(' ')
 
 const looksPlural = function (str) {
   // not long enough to be plural

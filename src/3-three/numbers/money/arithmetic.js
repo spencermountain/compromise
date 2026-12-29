@@ -19,16 +19,9 @@ const replace = (part, amount, negative = amount < 0) => {
       str = 'minus ' + str
     }
   } else {
-    let text = number.text('reduced')
-    if (number.text().includes('¢')) {
-      text = text.replace(/c$/, '¢')
-    }
-    const original = text.match(/\d[\d,]*(?:\.\d+)?/)
+    // The parser already expanded '$1k' to 1000. Only recover the decimal places.
+    const original = number.text('reduced').match(/\d[\d,]*(?:\.\d+)?/)
     const precision = original ? places(original[0]) : 0
-    if (original) {
-      obj.prefix = text.slice(0, original.index).replace(/[-+]/g, '')
-      obj.suffix = text.slice(original.index + original[0].length)
-    }
     let digits = fixed(amount, precision)
     if (obj.hasComma) {
       const [whole, fraction] = digits.split('.')

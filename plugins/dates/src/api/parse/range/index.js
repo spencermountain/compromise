@@ -63,7 +63,7 @@ const isClockTime = function (doc) {
   if (/^((at|by|before|around) )?quarter to [0-9]{1,2} ?(am|pm)$/.test(doc.text('reduced'))) {
     return true
   }
-  return doc.has('^(at|by|before|around)? (quarter|half|five|ten|fifteen|twenty|5|10|15|20|25) (to|past|after) #Cardinal$')
+  return doc.has('^(at|by|before|around)? (quarter|half|five|ten|fifteen|twenty|5|10|15|20|25) (to|past|after) (#Cardinal|noon|midday|midnight)$')
 }
 
 const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']

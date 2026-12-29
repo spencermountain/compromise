@@ -39,7 +39,10 @@ const toTime = function (s) {
   return s.format('{hour-24-pad}:{minute-pad}:{second-pad}')
 }
 
-// parse 'twenty past 2', 'twenty past 2pm'
+// the hour that 'noon' and 'midnight' name
+const namedHours = { noon: 12, midday: 12, midnight: 0 }
+
+// parse 'twenty past 2', 'twenty past 2pm', 'quarter to noon'
 const halfPast = function (m, s) {
   const ampm = m.text('reduced').match(/(am|pm)$/)
   m = m.not('(am|pm)$')
@@ -47,6 +50,10 @@ const halfPast = function (m, s) {
   const punt = m.not(hour).match('(half|quarter|25|20|15|10|5)')
   // get the mins, and the hour
   hour = hour.text('reduced').replace(/(am|pm)$/, '')
+  const isNamed = Object.hasOwn(namedHours, hour)
+  if (isNamed) {
+    hour = namedHours[hour]
+  }
   let mins = punt.text('reduced')
   // support 'quarter'
   if (Object.hasOwn(minMap, mins)) {
@@ -58,7 +65,7 @@ const halfPast = function (m, s) {
   s = s.startOf('hour')
   if (ampm) {
     s = s.ampm(ampm[0])
-  } else if (hour < 6) {
+  } else if (!isNamed && hour < 6) {
     // assume 'half past 5' is 5pm
     s = s.ampm('pm')
   }
@@ -156,11 +163,15 @@ const parseTime = function (doc, context) {
   if (!m.found) {
     m = time.match('(half|quarter|25|20|15|10|5) (past|after|to) /^[0-9]{1,2}(am|pm)$/')
   }
+  if (!m.found) {
+    m = time.match('(half|quarter|25|20|15|10|5) (past|after|to) (noon|midday|midnight)')
+  }
+
   if (m.found) {
     s = halfPast(m, s)
     if (s.isValid() && !s.isEqual(now)) {
       // choose ambiguous ampm
-      if (!/(am|pm)$/.test(m.text('reduced'))) {
+      if (!/(am|pm)$/.test(m.text('reduced')) && !m.has('(noon|midday|midnight)$')) {
         s = ampmChooser(s)
       }
       return { result: s.time(), m }

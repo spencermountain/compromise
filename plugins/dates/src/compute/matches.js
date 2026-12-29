@@ -231,6 +231,12 @@ const matches = [
     tag: 'Time',
     reason: 'quarter-to-seven',
   },
+  // quarter to noon, ten past midnight
+  {
+    match: '(5|10|15|20|25|five|ten|fifteen|quarter|twenty|half) (after|past|to) (noon|midday|midnight)',
+    tag: 'Time',
+    reason: 'quarter-to-noon',
+  },
   // quarter to 7pm
   { match: 'quarter to /^[0-9]{1,2}(am|pm)$/', tag: 'Time', reason: 'quarter-to-7pm' },
   // at ten to seven

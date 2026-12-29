@@ -18,7 +18,7 @@ export default [
   [/(octop|vir|radi|nucle|fung|cact|stimul)(i)$/i, '$1us'],
   [/(buffal|tomat|tornad)(oes)$/i, '$1o'],
 
-  [/(emphas|hypnos|thes)es$/i, '$1is'],//hypotheses, syntheses
+  [/(emphas|hypnos|thes|psychos|symbios|osmos|metamorphos|apotheos|tuberculos|scolios)es$/i, '$1is'],//hypotheses, psychoses, not roses
   [/(bias)es$/i, '$1'],
   [/(tz)es$/i, '$1'],//waltzes, blitzes
   [/(ious)es$/i, '$1'],//geniouses

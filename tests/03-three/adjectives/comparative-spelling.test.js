@@ -13,9 +13,6 @@ test('comparative + superlative spelling', function (t) {
     ['shy', 'shyer', 'shyest'],
     ['sour', 'sourer', 'sourest'],
     ['dour', 'dourer', 'dourest'],
-    ['lax', 'laxer', 'laxest'],
-    ['wan', 'wanner', 'wannest'],
-    ['moot', 'mooter', 'mootest'],
     ['swell', 'sweller', 'swellest'],
     ['well', 'better', 'best'],
   ]

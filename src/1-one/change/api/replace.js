@@ -50,6 +50,7 @@ const getOriginal = function (terms, { document, world }) {
   return {
     pre: terms[0].pre,
     post: last.post.slice(dot.length),
+    ids: terms.map(term => term.id),
     isTitleCase: isTitleCase(terms[0].text),
     text: terms[0].text,
     isPossessive: last.tags.has('Possessive'),
@@ -146,6 +147,13 @@ fns.replaceWith = function (input, keep = {}) {
   // the new words take the sentence's capital, unless {case: false}
   // (we restore the punctuation ourselves, below)
   main.delete(original, { agree, start: keep.case !== false, end: false }) //science.
+  // a word-for-word swap keeps the old ids, so any wider view that began or ended here still does
+  main.docs.forEach((terms, i) => {
+    const ids = originals[i] ? originals[i].ids : []
+    if (ids.length === terms.length) {
+      terms.forEach((term, k) => (term.id = ids[k]))
+    }
+  })
 
   // main now points at only the new terms
   if (agree) {

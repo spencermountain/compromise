@@ -19,9 +19,11 @@ const addMethod = function (View) {
         const tmp = cloneSelection(p)
         tmp.possessives().strip()
         const parsed = parse(tmp)
+        // The normal text preset replaces hyphens with spaces.
+        const format = parsed.lastName.has('@hasHyphen') ? { form: 'normal', keepEndPunct: false } : 'normal'
         return {
           firstName: parsed.firstName.text('normal'),
-          lastName: parsed.lastName.text('normal'),
+          lastName: parsed.lastName.text(format),
           honorific: parsed.honorific.text('normal'),
           presumed_gender: gender(parsed, p),
         }

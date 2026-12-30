@@ -276,7 +276,7 @@ export default [
   ['amending', 'amend'],
   ['searching', 'search'],
   ['retaining', 'retain'],
-  ['fulfilling', 'fulfill'], // Prefer the existing American spelling when recovering the root.
+  ['fulfilling', 'fulfil'],
   ['influencing', 'influence'],
   ['reading', 'read'],
   ['missing', 'miss'],
@@ -825,7 +825,7 @@ export default [
   ['pulling', 'pull'],
   ['weaving', 'weave'],
   ['milling', 'mill'],
-  ['enrolling', 'enroll'], // Prefer enroll over enrol; a surface form has one canonical root.
+  ['enrolling', 'enrol'],
   ['filming', 'film'],
   ['machining', 'machine'],
   ['healing', 'heal'],
@@ -1812,7 +1812,7 @@ export default [
   ['relinquishing', 'relinquish'],
   ['silencing', 'silence'],
   ['patching', 'patch'],
-  ['instilling', 'instill'], // Prefer instill over instil, preserving the existing model.
+  ['instilling', 'instil'],
   ['offloading', 'offload'],
   ['zoning', 'zone'],
   ['bolting', 'bolt'],

@@ -60,10 +60,6 @@ const toInfinitive = function (str, model, tense) {
     inf = 'be'
   } else if (Object.hasOwn(byTense, tense)) {
     inf = convert(verb, model.two.models[byTense[tense]])
-    // the model invents 'annull' and 'imperile' for these gerunds
-    if (tense === Ger && (verb === 'annulling' || verb === 'imperiling')) {
-      inf = verb === 'annulling' ? 'annul' : 'imperil'
-    }
     if ((tense === Past || tense === Participle) && !verb.endsWith('ed')) {
       inf = fromIrregular(verb, inf, model)
     }

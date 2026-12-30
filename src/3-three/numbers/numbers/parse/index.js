@@ -48,7 +48,7 @@ const findSymbol = function (str, m) {
   return found[1]
 }
 
-// zeros to add for a short magnitude - '$5k'
+// zeros to add for a short magnitude - '5k'
 const magnitudes = { k: 3, m: 6, b: 9, bn: 9 }
 
 const parseNumeric = function (str, m) {
@@ -66,6 +66,8 @@ const parseNumeric = function (str, m) {
     num = -num || 0
   }
   prefix = prefix.replace(/[-−]/, '')
+  // '5%!'
+  suffix = suffix.replace(/[!?]/g, '')
   // strip an ordinal off the suffix
   if (suffix === 'st' || suffix === 'nd' || suffix === 'rd' || suffix === 'th') {
     suffix = ''
@@ -74,8 +76,9 @@ const parseNumeric = function (str, m) {
   if (suffix === "'s" && m.has('#Poss')) {
     suffix = ''
   }
-  // '$2.5m' is 2,500,000 - but '2.5m' may be metres
-  if (num !== null && /\p{Currency_Symbol}$/u.test(prefix) && Object.hasOwn(magnitudes, suffix)) {
+  // '$2.5m' and '2.5M' are 2,500,000 - but '2.5m' may be metres
+  const isMagnitude = /\p{Currency_Symbol}$/u.test(prefix) || suffix === 'k' || suffix === 'bn' || /[0-9]M\b/.test(m.text('text'))
+  if (num !== null && isMagnitude && Object.hasOwn(magnitudes, suffix)) {
     num = shiftDecimal(num, magnitudes[suffix])
     suffix = ''
   }

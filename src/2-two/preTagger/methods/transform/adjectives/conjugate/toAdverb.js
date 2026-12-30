@@ -1,68 +1,15 @@
-import doRules from './lib.js'
+import { convert } from 'suffix-thumb'
+import models from '../../../../model/models/index.js'
 
-const suffixes = [
-  null,
-  {
-    y: 'ily'
-  },
-  {
-    ly: 'ly',//unchanged
-    ic: 'ically',
-    ay: 'ayly',
-    ey: 'eyly',
-    oy: 'oyly',
-  },
-  {
-    ial: 'ially',
-    ual: 'ually',
-    tle: 'tly',
-    ble: 'bly',
-    ple: 'ply',
-    dle: 'dly',
-    gle: 'gly',
-    kle: 'kly',
-    cey: 'cily',//pricey
-    gey: 'gily',//cagey
-    ill: 'illy',
-    oll: 'olly',
-    ull: 'ully',
-    ary: 'arily',
-  },
-  {},
-  {},
-  {},
-]
-
-const exceptions = {
-  whole: 'wholly',
-  true: 'truly',
-  due: 'duly',
-  undue: 'unduly',
-  eerie: 'eerily',
-  sly: 'slyly',
-  wry: 'wryly',
-  gay: 'gaily',
-  small: 'smally',
-  ill: 'illy',
-  good: 'well',
-  public: 'publicly',
-  special: 'especially',
-}
-
-// a lot of adjectives *don't really* have a adverb
-// 'roomy' -> 'roomily'
+// a lot of adjectives *don't really* have an adverb - 'roomy' -> 'roomily'
 // but here, conjugate what it would be, if it made sense to
-const toAdverb = function (str) {
-  if (Object.hasOwn(exceptions, str)) {
-    return exceptions[str]
+const toAdverb = function (input, model) {
+  const str = input.toLowerCase() // the models only know lower-case words
+  // an adjective already ending in -ly is its own adverb - 'friendly', 'lonely'
+  if (/[a-z]{2}ly$/.test(str)) {
+    return str
   }
-  let adv = doRules(str, suffixes)
-  if (!adv) {
-    adv = str + 'ly'
-  }
-  // only return this if it exists in lexicon?
-  // console.log(model.one.lexicon[adv])
-  return adv
+  const found = model ? model.two.models.toAdverb : models.toAdverb
+  return convert(str, found)
 }
 export default toAdverb
-// console.log(toAdverb('unsightly'))

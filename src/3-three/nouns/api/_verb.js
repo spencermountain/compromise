@@ -1,4 +1,4 @@
-import { keepTags as keep, causative } from '../../_lib.js'
+import { keepWord as keep, causative } from '../../_lib.js'
 
 // irregular helpers - 'the dog [is]' <-> 'the dogs [are]'
 const pairs = [

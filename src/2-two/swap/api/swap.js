@@ -21,7 +21,7 @@ const swapNoun = function (m, from, lemma) {
 
 const swapAdverb = function (m, lemma) {
   const { toAdverb } = m.methods.two.transform.adjective
-  const adv = toAdverb(lemma)
+  const adv = toAdverb(lemma, m.model)
   if (adv) {
     m.replaceWith(adv)
   }

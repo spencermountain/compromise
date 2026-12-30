@@ -11,8 +11,9 @@ const isParticiple = (str, model) => {
 
 //we run this on every verb in the lexicon, so please keep it fast
 //we assume the input word is a proper infinitive
-const conjugate = function (inf, model) {
+const conjugate = function (input, model) {
   const { toPast, toPresent, toGerund, toParticiple } = model.two.models
+  const inf = input.toLowerCase() // the models only know lower-case words
   // ad-hoc Copula response
   if (inf === 'be') {
     return {

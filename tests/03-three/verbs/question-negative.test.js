@@ -188,7 +188,7 @@ test(here + 'selections stay inside their sentence and clause', t => {
   }
   // half of the question's verb is negated on its own, even when that breaks the question
   const halves = [
-    [1, 'She walks. Does not Has he eaten? They sleep.'],
+    [1, 'She walks. Does not have he eaten? They sleep.'],
     [2, 'She walks. Has he did not eat? They sleep.'],
   ]
   halves.forEach(([index, expected]) => {

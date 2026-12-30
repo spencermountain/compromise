@@ -10,7 +10,6 @@ const keepClass = (Cls, name) => {
 }
 
 // replace() options: keep the tags of the replaced words, their case, or both
-const keepTags = { tags: true }
 const keepCase = { case: true }
 const keepWord = { tags: true, case: true }
 
@@ -51,5 +50,5 @@ const cloneSelection = function (view) {
   return m
 }
 
-export { keepTags, keepCase, keepWord, toArray, jsonWith, causative, cloneSelection }
+export { keepCase, keepWord, toArray, jsonWith, causative, cloneSelection }
 export default keepClass

@@ -4,7 +4,7 @@ import misc from './misc.js'
 import frozenLex, { shared } from './frozenLex.js'
 import emoticons from './emoticons.js'
 import toPlural from '../../methods/transform/nouns/toPlural/index.js'
-import irregularPlurals from '../irregulars/plurals.js'
+import models from '../models/index.js'
 import { Conj, Country, Acronym, Emoticon, NounVerb, PluralVerb } from '../../tagSet/_lib.js'
 // unpack our lexicon of words
 // (found in ./lexicon/)
@@ -16,7 +16,7 @@ const countryAcronyms = ['uk', 'usa', 'ussr']
 const lexicon = { ...misc, ...shared }
 const switches = {}
 
-const tmpModel = { two: { irregularPlurals, uncountable: {} } }
+const tmpModel = { two: { models, uncountable: {} } }
 
 Object.keys(lexData).forEach(tag => {
   // the packer strips the shared 'true¦' prefix
@@ -35,8 +35,7 @@ Object.keys(lexData).forEach(tag => {
     // pluralize Noun|Verb switches
     if (tag === NounVerb) {
       const plural = toPlural(w, tmpModel)
-      // Invariant irregular plurals intentionally share a switch.
-      if (plural !== w || irregularPlurals[w] === w) {
+      if (plural !== w) {
         switches[plural] = PluralVerb
       }
     }

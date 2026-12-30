@@ -1,4 +1,4 @@
-import { inflect, plain } from './inflect.js'
+import { inflect } from './inflect.js'
 import byForm from './_lib.js'
 import { noop, wasWere, noWill } from '../lib.js'
 import { Past, Participle, Aux } from '../../../../2-two/preTagger/tagSet/_lib.js'
@@ -21,7 +21,7 @@ const fns = {
     if (root.has('#Mod')) {
       return vb
     }
-    let str = inflect(root, Past, plain(root))
+    let str = inflect(root, Past)
     // but skip the 'is' participle..
     str = str === 'been' ? 'was' : str
     if (str === 'was') {

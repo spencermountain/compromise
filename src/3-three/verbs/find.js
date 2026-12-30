@@ -1,3 +1,5 @@
+import { openQuote } from '../../1-one/tokenize/model/pairs.js'
+
 const findVerbs = function (doc) {
   let m = doc.match('<Verb>')
   // want to see
@@ -24,6 +26,9 @@ const findVerbs = function (doc) {
 
 
   m = m.splitAfter('@hasComma')
+  // a quoted word after a lexical verb is its own phrase - 'he said "walk"' (but not 'he will "walk"')
+  const quoted = m.match('(#Verb && !#Aux && !#Modal && !#Copula) [@hasQuotation]', 0)
+  m = m.splitBefore(quoted.filter(q => openQuote.test(q.docs[0][0].pre)))
 
   // the reason he will is ...
   // all i do is talk

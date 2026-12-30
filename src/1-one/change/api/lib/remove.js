@@ -1,4 +1,5 @@
 import { passCapital, passOpening, abbreviationDot } from './_agree.js'
+import { quotes, brackets } from '../../../tokenize/model/pairs.js'
 
 // Remove only the first qualifying run, matching String.replace without /g.
 const removeRunBefore = (str, run, following) => {
@@ -30,7 +31,7 @@ const repairPunct = function (terms, len) {
   }
 }
 
-const pairs = { '(': ')', '[': ']', '"': '"', '“': '”', '‘': '’' }
+const pairs = { ...brackets, ...quotes }
 
 // a quote or bracket that opens and closes on the removed words leaves with them - '(loudly)'
 const dropPairs = function (terms, start, end) {

@@ -35,7 +35,7 @@ const agree = (value, singular, verb) => {
   const transform = methods.two.transform.noun
   const word = noun.text('normal')
   // A countable reading (two beers) can differ from the lexical mass noun.
-  const countModel = { two: { irregularPlurals: model.two.irregularPlurals, uncountable: {} } }
+  const countModel = { two: { models: model.two.models, uncountable: {} } }
   const str = singular ? transform.toSingular(word, model) : transform.toPlural(word, countModel)
   // 'two dogs are barking' -> 'one dog is barking' (before the noun moves)
   // a list is plural anyway - 'two dogs and [one cat] are here'

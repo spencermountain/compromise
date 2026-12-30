@@ -23,8 +23,10 @@ const api = function (View) {
       const opts = Object.assign({}, typeof n === 'object' ? n : {}, { normal: true })
       return this.getNth(n).map(m => {
         const json = m.toView().json(opts)[0] || {}
+        // an adverb with no adjective form comes back unchanged
+        const adj = fromAdverb(json.normal, this.model)
         json.adverb = {
-          adjective: fromAdverb(json.normal)
+          adjective: adj === json.normal ? null : adj
         }
         return json
       }, [])

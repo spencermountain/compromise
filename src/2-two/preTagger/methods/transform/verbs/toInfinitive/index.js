@@ -48,15 +48,14 @@ const fromIrregular = (verb, inf, model) => {
   return others.find(str => lex[str] && isFrom(str)) || inf
 }
 
-const toInfinitive = function (str, model, tense) {
+const toInfinitive = function (input, model, tense) {
+  const str = input.toLowerCase() // the models only know lower-case words
   const { prefix, verb, particle } = toParts(str, model)
   let inf = ''
   if (!tense) {
     tense = getTense(str)
   }
-  // a sentence-start can keep its case: 'Is happy'
-  const lower = str.toLowerCase()
-  if (copulas.has(lower)) {
+  if (copulas.has(str)) {
     inf = 'be'
   } else if (Object.hasOwn(byTense, tense)) {
     inf = convert(verb, model.two.models[byTense[tense]])

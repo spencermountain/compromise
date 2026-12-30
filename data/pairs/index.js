@@ -5,6 +5,8 @@ import PastTense from './PastTense.js'
 import PresentTense from './PresentTense.js'
 import Superlative from './Superlative.js'
 import AdjToNoun from './AdjToNoun.js'
+import Plural from './Plural.js'
+import Adverb from './Adverb.js'
 import { validatePairs } from '../validate.js'
 
 const models = {
@@ -15,6 +17,8 @@ const models = {
   PresentTense,
   Superlative,
   AdjToNoun,
+  Plural,
+  Adverb,
 }
 
 validatePairs(models)

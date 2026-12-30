@@ -1,41 +1,15 @@
-import rules from './_rules.js'
-const addE = /([xsz]|ch|sh)$/
+import { convert } from 'suffix-thumb'
 
-const trySuffix = function (str) {
-  const c = str[str.length - 1]
-  if (Object.hasOwn(rules, c)) {
-    for (let i = 0; i < rules[c].length; i += 1) {
-      const reg = rules[c][i][0]
-      if (reg.test(str)) {
-        return str.replace(reg, rules[c][i][1])
-      }
-    }
-  }
-  return null
-}
 /** Turn a singular noun into a plural
  * assume the given string is singular
  */
 const pluralize = function (str = '', model) {
-  const { irregularPlurals, uncountable } = model.two
+  const { uncountable, models } = model.two
+  const word = str.toLowerCase() // the models only know lower-case words
   // is it a word without a plural form?
-  if (Object.hasOwn(uncountable, str)) {
-    return str
+  if (Object.hasOwn(uncountable, word)) {
+    return word
   }
-  // check irregulars list
-  if (Object.hasOwn(irregularPlurals, str)) {
-    return irregularPlurals[str]
-  }
-  //we have some rules to try-out
-  const plural = trySuffix(str)
-  if (plural !== null) {
-    return plural
-  }
-  //like 'church'
-  if (addE.test(str)) {
-    return str + 'es'
-  }
-  // ¯\_(ツ)_/¯
-  return str + 's'
+  return convert(word, models.toPlural)
 }
 export default pluralize

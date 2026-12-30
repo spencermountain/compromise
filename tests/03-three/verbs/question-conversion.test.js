@@ -58,7 +58,7 @@ test(here + 'question perfect and gerund conversions use the same auxiliary mode
 test(here + 'question conversion respects selection and sentence boundaries', t => {
   const selected = nlp('Has she eaten?')
   selected.verbs(0).toPastTense()
-  t.equal(selected.text(), 'Has she eaten?', 'incomplete inverted phrase stays intact')
+  t.equal(selected.text(), 'Had she eaten?', 'half of an inverted phrase converts on its own')
   verify(t, 'Has she eaten? They walk.', 'Had she eaten? They walked.', 'toPastTense', 'verbs')
   verify(t, 'Has she eaten? Is he swimming?', 'Will she have eaten? Will he be swimming?', 'toFutureTense', 'sentences')
   verify(t, 'Will Smith walked.', 'Will Smith walks.', 'toPresentTense', 'verbs')

@@ -21,7 +21,7 @@ const toRoot = {
   // 'quietest' -> 'quiet'
   Superlative: (str, world) => world.methods.two.transform.adjective.fromSuperlative(str, world.model),
   // 'suddenly' -> 'sudden'
-  Adverb: (str, world) => world.methods.two.transform.adjective.fromAdverb(str),
+  Adverb: (str, world) => world.methods.two.transform.adjective.fromAdverb(str, world.model),
 }
 
 const getRoot = function (view) {

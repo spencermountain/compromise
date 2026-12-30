@@ -7,7 +7,7 @@ const all = function (str, model) {
   let arr = [str]
   arr.push(toSuperlative(str, model))
   arr.push(toComparative(str, model))
-  arr.push(toAdverb(str))
+  arr.push(toAdverb(str, model))
   arr = arr.filter(s => s)
   arr = new Set(arr)
   return Array.from(arr)

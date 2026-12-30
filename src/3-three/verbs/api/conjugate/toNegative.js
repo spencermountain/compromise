@@ -1,12 +1,11 @@
 import { doDoes, getTense } from '../lib.js'
-import { plain } from './inflect.js'
 import { keepWord as keep } from '../../../_lib.js'
 import { Imperative, WantInf, SimplePres, SimplePast, AuxPast, PassivePast, InfForm } from '../parse/grammar/forms.js'
 
 // walked -> walk, using the tense of the whole phrase
 const toInf = function (vb, parsed) {
   const { toInfinitive } = vb.methods.two.transform.verb
-  const str = toInfinitive(parsed.root.text(plain(parsed.root)), vb.model, getTense(vb))
+  const str = toInfinitive(parsed.root.text('normal'), vb.model, getTense(vb))
   if (str) {
     vb.replace(parsed.root, str, keep)
   }

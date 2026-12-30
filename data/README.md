@@ -55,5 +55,17 @@ matters when a root has two spellings of a form:
   double-l spellings, but not the other way around, so these roots stay British.
 - `witty` derives `wit`; `wittiness` is not a competing row.
 
+`Plural.js` (plural → singular) and `Adverb.js` (adverb → adjective) replace the
+old regex rules and hand-written tables, so they also carry the regular patterns:
+
+- Every suffix family lists several real words (`wolves`, `shelves`, `halves`),
+  or the learner picks the wrong rule for words it has not seen.
+- An invariant noun is paired with itself only when it needs to be (`series`,
+  which would otherwise lose its -s); nouns in `lexicon/nouns/uncountables.js`
+  are handled before the model. Each invariant gets a few regular neighbours
+  (`beers`/`beer` beside `deer`), or its shape spreads to unseen words.
+- An adjective that already ends in -ly is its own adverb; that one check lives
+  in `toAdverb.js`, because the model cannot learn a rule that changes nothing.
+
 The learner previously kept the first row for a repeated input. Do not express
 alternatives with duplicate inputs: choose and document a canonical mapping.

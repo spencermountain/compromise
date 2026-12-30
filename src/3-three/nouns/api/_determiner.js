@@ -1,4 +1,4 @@
-import { keepTags as keep } from '../../_lib.js'
+import { keepWord as keep } from '../../_lib.js'
 
 const forms = {
   singular: { these: 'this', those: 'that' },

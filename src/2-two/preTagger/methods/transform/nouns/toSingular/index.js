@@ -1,26 +1,10 @@
-import rules from './_rules.js'
-const invertObj = function (obj) {
-  return Object.keys(obj).reduce((h, k) => {
-    h[obj[k]] = k
-    return h
-  }, {})
-}
+import { convert } from 'suffix-thumb'
 
+/** Turn a plural noun into a singular
+ * assume the given string is plural
+ */
 const toSingular = function (str, model) {
-  const { irregularPlurals } = model.two
-  const invert = invertObj(irregularPlurals) //(not very efficient)
-  // check irregulars list
-  if (Object.hasOwn(invert, str)) {
-    return invert[str]
-  }
-  // go through our regexes
-  for (let i = 0; i < rules.length; i++) {
-    if (rules[i][0].test(str)) {
-      // console.log(rules[i])
-      str = str.replace(rules[i][0], rules[i][1])
-      return str
-    }
-  }
-  return str
+  // the models only know lower-case words
+  return convert(str.toLowerCase(), model.two.models.fromPlural)
 }
 export default toSingular

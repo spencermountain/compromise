@@ -17,14 +17,6 @@ test(here + 'bare point', t => {
   t.end()
 })
 
-// letter suffixes for thousand, million and billion
-test(here + 'letter multipliers', t => {
-  t.deepEqual(nlp('100k').numbers().get(), [100000], here + '100k')
-  t.deepEqual(nlp('2M').numbers().get(), [2000000], here + '2M')
-  t.deepEqual(nlp('5bn').numbers().get(), [5000000000], here + '5bn')
-  t.end()
-})
-
 // a vague count before a multiplier is not a number
 test(here + 'vague multiples', t => {
   t.equal(nlp('several hundred').numbers().found, false, here + 'several hundred')

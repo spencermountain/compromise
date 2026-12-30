@@ -30,6 +30,35 @@ test('suffix:', function (t) {
   t.end()
 })
 
+test('abbreviated numbers:', function (t) {
+  const arr = [
+    ['100k', 100000, 'one hundred thousand'],
+    ['1.5k', 1500, 'one thousand five hundred'],
+    ['20K', 20000, 'twenty thousand'],
+    ['2M', 2000000, 'two million'],
+    ['-3.2M', -3200000, 'minus three million two hundred thousand'],
+    ['5bn', 5000000000, 'five billion'],
+  ]
+  arr.forEach(([str, num, text]) => {
+    const doc = nlp(`it got ${str} views`)
+    t.deepEqual(doc.numbers().get(), [num], here + str + ' number')
+    t.deepEqual(doc.numbers().units().out('array'), [], here + str + ' has no unit')
+    doc.numbers().toText()
+    t.equal(doc.text(), `it got ${text} views`, here + str + ' text')
+  })
+  const doc = nlp('it got 100k views')
+  doc.numbers().add(1)
+  t.equal(doc.text(), 'it got 100001 views', here + '100k add')
+  // with punctuation after it
+  t.deepEqual(nlp('it got 5k!').numbers().get(), [5000], here + '5k!')
+  t.deepEqual(nlp('it cost $5k?').numbers().get(), [5000], here + '$5k?')
+  t.equal(nlp('it rose 5%!').numbers().toText().all().text(), 'it rose five percent!', here + '5%!')
+  // these are units
+  t.deepEqual(nlp('it was 10m long').numbers().json()[0].number.unit, 'm', here + '10m')
+  t.deepEqual(nlp('it was 10km away').numbers().json()[0].number.unit, 'km', here + '10km')
+  t.end()
+})
+
 test('abbreviated money:', function (t) {
   const arr = [
     ['$47.5m', 47500000, 'forty seven million five hundred thousand dollars'],

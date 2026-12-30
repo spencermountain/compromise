@@ -40,6 +40,8 @@ export default [
   [/^(?!0+[a-z])[0-9]+(,[0-9]{3})*(st|nd|rd|r?th)$/, [Ord, Numeric]], // 53rd
   // .73th
   [/^\.[0-9]+\+?$/, [Card, Numeric]], // .73th
+  // 5k | 1.5k | 3bn
+  [/^[-+]?[0-9]+(,[0-9]{3})*(\.[0-9]+)?(k|bn)$/, [Card, Numeric]],
   //percent
   [/^[-+]?[0-9]+(,[0-9]{3})*(\.[0-9]+)?%\+?$/, ['Percent', Card, Numeric]], // -4%
   [/^\.[0-9]+%$/, ['Percent', Card, Numeric]], // .3%

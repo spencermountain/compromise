@@ -64,7 +64,7 @@ const repairStart = function (terms, start, end) {
   passOpening(terms[start], next)
   // 'The dogs' -> 'Dogs'
   if (start === 0) {
-    passCapital(terms[start], next)
+    passCapital(terms[start], next, false, terms[end + 1])
   }
 }
 

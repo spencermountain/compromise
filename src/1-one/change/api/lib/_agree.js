@@ -1,4 +1,4 @@
-import { isTitleCase, toTitleCase, toLowerCase } from './_case.js'
+import { isTitleCase, isUpperCase, toTitleCase, toLowerCase } from './_case.js'
 
 // Heal the edges of a sentence, when its first or last words change.
 // Shared by insert and remove, and by the noun and verb conversions.
@@ -11,14 +11,34 @@ const ownsCapital = function (term) {
   return term.text.length === 1 || !isTitleCase(term.text)
 }
 
+// 'WALK TO WORK' is shouted ('I' says nothing), 'Walk To Work' is a title
+const isLoud = term => Boolean(term) && isUpperCase(term.text)
+const isTitled = term => Boolean(term) && isTitleCase(term.text) && !ownsCapital(term)
+
 // the first word of a sentence lends its capital to a new first word
-const passCapital = function (from, to, drop) {
+const passCapital = function (from, to, drop, next) {
+  // a numeral has none to lend - the next word says if '2 Dogs Ran' is a title
+  if (!/^\p{L}/u.test(from.text)) {
+    if (isTitled(next)) {
+      to.text = toTitleCase(to.text)
+    }
+    return
+  }
   if (!/^\p{Lu}/u.test(from.text)) {
     return
   }
   to.text = toTitleCase(to.text)
-  if (drop && !ownsCapital(from)) {
+  // 'Walk To Work' -> 'Will Walk To Work'
+  if (drop && !ownsCapital(from) && !isTitled(next)) {
     from.text = toLowerCase(from.text)
+  }
+}
+
+// words added between shouted words are shouted too - 'HE WALKED HOME' -> 'HE WILL WALK HOME'
+const passShouting = function (home, i, needle) {
+  const near = [home[i - 1], home[i], home[i + 1], home[i - 2]].filter(t => t && t.text.length > 1).slice(0, 2)
+  if (near.length === 2 && near.every(isLoud)) {
+    needle.forEach(term => (term.text = term.text.toUpperCase()))
   }
 }
 
@@ -67,4 +87,4 @@ const passClosing = function (terms, i, to, world) {
   return true
 }
 
-export { passCapital, passOpening, passClosing, abbreviationDot }
+export { passCapital, passShouting, passOpening, passClosing, abbreviationDot, isPossessive }

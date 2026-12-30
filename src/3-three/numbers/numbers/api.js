@@ -9,7 +9,7 @@ import isUnit from './isUnit.js'
 import isValid from './isValid.js'
 import convert from './_lib.js'
 import agree from './agree.js'
-import { isPercent, dropPreSign, dropUnits } from './_conversion.js'
+import { isPercent, replaceValue, dropUnits } from './_conversion.js'
 import toFraction from './toFraction.js'
 import toPercentage from './toPercentage.js'
 import toDecimal from './toDecimal.js'
@@ -44,8 +44,7 @@ const edit = (view, n, opts, apply, operation, isText, strip) => {
     if (strip) {
       val = val.not(strip)
     }
-    dropPreSign(val)
-    val.replaceWith(str, keep)
+    replaceValue(val, str, keep)
     // 'two dogs bark' -> 'one dog barks', unless {agree: false}. A year counts nothing - "2020's election"
     const counts = fmt !== Ord && fmt !== textOrdinal && !val.has('(#Year|#Poss)')
     if (counts && (!opts || opts.agree !== false)) {
@@ -117,8 +116,7 @@ const addMethod = function (View) {
           num += format(obj, Ord).slice(obj.prefix.length).match(/[a-z]+/)[0]
         }
         const str = withPrefix(obj, num) + obj.suffix
-        dropPreSign(val)
-        val.replaceWith(str, keep)
+        replaceValue(val, str, keep)
         return val
       })
       return this.update(res.pointer)

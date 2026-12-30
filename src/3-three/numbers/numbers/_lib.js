@@ -1,7 +1,7 @@
 import parse from './parse/index.js'
 import format from './format/index.js'
 import agree from './agree.js'
-import { dropPreSign, unitWord, dropUnits } from './_conversion.js'
+import { replaceValue, unitWord, dropUnits } from './_conversion.js'
 import { keepWord } from '../../_lib.js'
 import { Ord, Card, TxtNum } from '../../../2-two/preTagger/tagSet/_lib.js'
 
@@ -26,8 +26,7 @@ const convert = (view, tag, skip, getFormat) => {
       return val
     }
     const str = format(obj, getFormat(val))
-    dropPreSign(val)
-    val.replaceWith(str, { ...keepWord, possessives: true })
+    replaceValue(val, str, { ...keepWord, possessives: true })
     // Generated unit words keep their noun tags.
     val.not(unitWord).tag(tag)
     // the tagger misses these - 'won' reads as a verb, 'kip' as a first name

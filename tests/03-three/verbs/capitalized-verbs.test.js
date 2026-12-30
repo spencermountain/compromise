@@ -21,7 +21,7 @@ const arr = [
   ['The Dogs Walk Home.', 'The Dogs Walked Home.', 'The Dogs have Walked Home.', 'The Dogs do not Walk Home.'],
   // phrasal verbs
   ['Parents Look After The Kids.', 'Parents Looked After The Kids.', 'Parents have Looked After The Kids.', 'Parents do not Look After The Kids.'],
-  ['I WAKE UP EARLY.', 'I WOKE UP EARLY.', 'I have WOKEN UP EARLY.', 'I do not WAKE UP EARLY.'],
+  ['I WAKE UP EARLY.', 'I WOKE UP EARLY.', 'I HAVE WOKEN UP EARLY.', 'I DO NOT WAKE UP EARLY.'],
   // lower-case is unchanged
   ['we go home.', 'we went home.', 'we have gone home.', 'we do not go home.'],
 ]

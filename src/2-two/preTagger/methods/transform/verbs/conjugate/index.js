@@ -34,7 +34,7 @@ const conjugate = function (inf, model) {
   }
   // add past-participle if it's interesting
   // drive -> driven (not drove)
-  let pastPrt = convert(str, toParticiple)
+  const pastPrt = convert(str, toParticiple)
   if (/(came|ran)$/.test(found.PastTense)) {
     // became -> become, ran -> run
     found.Participle = str
@@ -42,10 +42,6 @@ const conjugate = function (inf, model) {
     // ensure it's a known participle, or built on one (mistaken, overdrawn)
     const isIrregular = !found.PastTense.endsWith('ed')
     if (isParticiple(pastPrt, model) || (isIrregular && isParticiple(pastPrt.replace(prefix, ''), model))) {
-      // one exception
-      if (inf === 'play') {
-        pastPrt = 'played'
-      }
       found.Participle = pastPrt
     }
   }

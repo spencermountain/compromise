@@ -1,4 +1,4 @@
-import { passCapital, passOpening, passClosing } from './_agree.js'
+import { passCapital, passShouting, passOpening, passClosing } from './_agree.js'
 
 // splice an array into an array
 const spliceArr = (parent, index, child) => {
@@ -38,9 +38,10 @@ const cleanPrepend = function (home, ptr, needle, document, agree) {
   if (agree) {
     // '"dogs' -> '"the dogs'
     passOpening(home[start], needle[0])
+    passShouting(home, start, needle)
     // 'Dogs' -> 'The dogs'
     if (start === 0) {
-      passCapital(home[start], needle[0], true)
+      passCapital(home[start], needle[0], true, home[start + 1])
     }
   }
   spliceArr(home, start, needle)
@@ -49,6 +50,9 @@ const cleanPrepend = function (home, ptr, needle, document, agree) {
 const cleanAppend = function (home, ptr, needle, { document, world }, agree) {
   const [n, , end] = ptr
   const total = (document[n] || []).length
+  if (agree) {
+    passShouting(home, end, needle)
+  }
   // 'bark.' -> 'bark loudly.'
   const moved = agree && home[end - 1] && passClosing(home, end - 1, needle.at(-1), world)
   if (!moved && end < total) {

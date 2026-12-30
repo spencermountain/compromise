@@ -1,6 +1,7 @@
 import { keepWord } from '../../_lib.js'
 import { retag } from '../../../API/_helpers.js'
 import { matchCase } from '../../../1-one/change/api/lib/_case.js'
+import { isPossessive as isApostrophe } from '../../../1-one/change/api/lib/_agree.js'
 
 // new words have no chunk, and .nouns() needs one to find them again
 const setChunk = function (m) {
@@ -12,11 +13,17 @@ const setChunk = function (m) {
   return m
 }
 
-// a plural possessive keeps its apostrophe in the whitespace - "dogs' bowls"
-const hasApostrophe = term => /^['’] /.test(term.post)
+// a plural possessive keeps its apostrophe in the whitespace - "dogs' bowls" (but not the closing quote of 'dog')
+const hasApostrophe = (terms, i) => /^['’] /.test(terms[i].post) && isApostrophe(terms, i)
+
+// the words of a view with such an apostrophe, found in their sentence
+const apostropheTerms = view => view.terms().filter(t => {
+  const [n, i] = t.fullPointer[0]
+  return hasApostrophe(t.document[n], i)
+})
 
 // "spencer's" or "the boys'" - these do not inflect
-const isPossessive = root => root.has('#Poss') || root.docs.some(terms => terms.some(hasApostrophe))
+const isPossessive = root => root.has('#Poss') || apostropheTerms(root).found
 
 // an acronym, already pluralized - 'CDs'
 const isPluralAcronym = root => /^\p{Lu}{2,}s$/u.test(root.text('trim'))
@@ -72,4 +79,4 @@ const replaceRoot = function (m, root, words, str) {
   return swapped
 }
 
-export { getWords, replaceRoot, matchCase, setChunk, hasApostrophe, isPossessive, isFixed }
+export { getWords, replaceRoot, matchCase, setChunk, apostropheTerms, isPossessive, isFixed }

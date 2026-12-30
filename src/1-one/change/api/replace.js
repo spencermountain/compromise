@@ -77,8 +77,11 @@ const restoreCase = function (terms, originals) {
   const len = terms.length === originals.length ? terms.length : 1
   for (let k = 0; k < len; k += 1) {
     const was = originals[k].text
-    const transformCase = isTitleCase(was) ? toTitleCase : toLowerCase
-    terms[k].text = matchCase(was, transformCase(terms[k].text))
+    // a numeral has no case to give - '2 Dogs' -> 'Two Dogs'
+    if (/^\p{L}/u.test(was)) {
+      const transformCase = isTitleCase(was) ? toTitleCase : toLowerCase
+      terms[k].text = matchCase(was, transformCase(terms[k].text))
+    }
   }
 }
 

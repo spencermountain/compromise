@@ -1,4 +1,4 @@
-import { isTitleCase, toTitleCase } from '../../../1-one/change/api/lib/_case.js'
+import { isUpperCase, matchCase } from '../../../1-one/change/api/lib/_case.js'
 import contract from './contract.js'
 
 const api = function (View) {
@@ -7,8 +7,7 @@ const api = function (View) {
     /** i've -> 'i have' */
     expand() {
       this.docs.forEach(terms => {
-        // uppercase, then lowercase - also 'Tis
-        const capital = isTitleCase(terms[0].text)
+        const was = terms[0].text
         terms.forEach((t, i) => {
           // an overlapping match may have expanded it already
           t.text = t.implicit || t.text
@@ -20,9 +19,10 @@ const api = function (View) {
           // flag it as dirty
           t.dirty = true
         })
-        // make the first word title-case?
-        if (capital) {
-          terms[0].text = toTitleCase(terms[0].text)
+        // "He's" -> 'He is', "HE'S" -> 'HE IS' (also 'Tis)
+        const len = isUpperCase(was) ? terms.length : 1
+        for (let i = 0; i < len; i += 1) {
+          terms[i].text = matchCase(was, terms[i].text)
         }
       })
       this.compute('normal') //re-set normalized text

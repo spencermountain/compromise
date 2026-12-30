@@ -12,7 +12,7 @@ test('verbs keep their case in every tense', function (t) {
     ['He WALKS fast.', 'toInfinitive', 'He WALK fast.'],
     ['He WALKS fast.', 'toNegative', 'He does not WALK fast.'],
     ['HE WALKED HOME', 'toPresentTense', 'HE WALKS HOME'],
-    ['HE WALKED HOME', 'toFutureTense', 'HE will WALK HOME'],
+    ['HE WALKED HOME', 'toFutureTense', 'HE WILL WALK HOME'],
     // phrasal verbs
     ['Dogs Look After Kids', 'toPastTense', 'Dogs Looked After Kids'],
     ['Dogs Look After Kids', 'toGerund', 'Dogs are Looking After Kids'],

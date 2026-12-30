@@ -63,10 +63,18 @@ const dropPreSign = value => {
   first.pre = first.pre.replace(/(?<!\.)\.$/, '').replace(/[-−]$/, '')
 }
 
-const replaceNumber = (value, str) => {
+// '(2)' is one word, like a list marker - the new text keeps its brackets
+const bracketed = /^\(.*\)$/
+const replaceValue = function (value, str, keep) {
   dropPreSign(value)
-  return value.replaceWith(str).firstTerm()
+  const terms = value.docs[0]
+  if (terms.length === 1 && bracketed.test(terms[0].text) && !bracketed.test(str)) {
+    str = `(${str})`
+  }
+  return value.replaceWith(str, keep)
 }
+
+const replaceNumber = (value, str) => replaceValue(value, str).firstTerm()
 
 // Unicode normalization maps '¢' to 'c'; restore each '¢' from its original term.
 const restoreCent = m => {
@@ -107,4 +115,4 @@ const restoreCent = m => {
   return reduced.replace(/c/g, () => (flags[idx++] ? '¢' : 'c'))
 }
 
-export { shiftDecimal, decimalText, decimalFraction, isPercent, replaceNumber, dropPreSign, unitWord, dropUnits, restoreCent }
+export { shiftDecimal, decimalText, decimalFraction, isPercent, replaceNumber, replaceValue, unitWord, dropUnits, restoreCent }

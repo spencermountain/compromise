@@ -1,6 +1,6 @@
 import isSubordinate from './isSubordinate.js'
 import isPlural from './isPlural.js'
-import { hasApostrophe } from './_lib.js'
+import { apostropheTerms } from './_lib.js'
 import { cloneSelection } from '../../_lib.js'
 
 // full: copy the whole document, for views that parse() hands to the caller
@@ -10,8 +10,8 @@ const getRoot = function (m, full) {
   tmp = tmp.remove('(#Adj|#Prep|#Det|#Val)')
   tmp = tmp.not('#Poss')
   // "[dogs'] bowls" (check the raw terms first, it's rare)
-  if (tmp.docs.some(terms => terms.some(hasApostrophe))) {
-    tmp = tmp.not(tmp.terms().filter(t => hasApostrophe(t.docs[0][0])))
+  if (tmp.docs.some(terms => terms.some(t => /^['’] /.test(t.post)))) {
+    tmp = tmp.not(apostropheTerms(tmp))
   }
   tmp = tmp.first()
   if (!tmp.found) {

@@ -53,6 +53,7 @@ export default [
   ['shone', 'shine'],
   ['shown', 'show'],
   ['slain', 'slay'],
+  ['played', 'play'],
   ['sought', 'seek'],
   ['sown', 'sow'],
   ['spoken', 'speak'],

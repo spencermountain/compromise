@@ -4,6 +4,17 @@ import { Adj } from '../../../../tagSet/_lib.js'
 // mistake, overdraw, undertake
 const prefix = /^(back|be|brow|fore?|ghost|inter|mis|out|over|par|re|under)/
 
+// the packed model only knows the double-l roots (fulfill, enroll, ...),
+// so the single-l spellings conjugate to themselves or lose the doubling
+const exceptions = {
+  fulfil: { PastTense: 'fulfilled', Gerund: 'fulfilling' },
+  enrol: { PastTense: 'enrolled', Gerund: 'enrolling' },
+  instil: { PastTense: 'instilled', Gerund: 'instilling' },
+  distil: { PastTense: 'distilled', Gerund: 'distilling' },
+  annul: { Gerund: 'annulling' },
+  imperil: { Gerund: 'imperiling' },
+}
+
 const isParticiple = (str, model) => {
   const lex = model.one.lexicon || {}
   return lex[str] === 'Participle' || lex[str] === Adj
@@ -31,6 +42,9 @@ const conjugate = function (inf, model) {
     PresentTense: convert(str, toPresent),
     Gerund: convert(str, toGerund),
     FutureTense: 'will ' + str
+  }
+  if (exceptions[str]) {
+    Object.assign(found, exceptions[str])
   }
   // add past-participle if it's interesting
   // drive -> driven (not drove)

@@ -3,7 +3,7 @@ import { isAreAm, retag } from '../lib.js'
 import convertAuxiliary from './auxiliary.js'
 import parseVerb from '../parse/index.js'
 import { Ger } from '../../../../2-two/preTagger/tagSet/_lib.js'
-import { keepTags as keep } from '../../../_lib.js'
+import { keepWord as keep } from '../../../_lib.js'
 
 // all verb forms are the same
 const toGerund = function (vb, parsed, form) {

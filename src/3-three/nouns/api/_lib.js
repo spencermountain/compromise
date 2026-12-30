@@ -1,4 +1,4 @@
-import { keepTags as keep } from '../../_lib.js'
+import { keepWord } from '../../_lib.js'
 import { retag } from '../../../API/_helpers.js'
 import { matchCase } from '../../../1-one/change/api/lib/_case.js'
 
@@ -35,18 +35,33 @@ const getWords = function (root, form) {
   return words
 }
 
-// swap the inflected words, and return them. Only the last word of 'song "Lakota"' has a
-// new form, so the others keep their quotes, brackets, hyphens and tags
+// swap only the words with a new form, so the rest of 'song "Lakota"' keeps its spelling and tags.
+// replaceWith() keeps the punctuation and case of each swapped word
 const replaceRoot = function (m, root, words, str) {
   const found = m.match(root)
-  const head = words.slice(0, -1).map(word => word + ' ').join('')
-  // a contraction is replaced as one
-  const isWhole = root.has('@hasContraction') || found.text('normal') !== root.text('normal')
-  if (isWhole || !str.startsWith(head)) {
-    return found.replaceWith(str, keep)
+  if (!found.found) {
+    return found
   }
-  const last = found.terms().eq(words.length - 1).replaceWith(str.slice(head.length), keep)
-  // tag the new phrase from scratch, in case it is a name - 'Christian church'
+  const after = str.split(' ')
+  let from = 0
+  let to = words.length
+  // a contraction is replaced as one
+  const eachWord = after.length === words.length && !root.has('@hasContraction')
+  if (eachWord) {
+    while (from < to && words[from] === after[from]) {
+      from += 1
+    }
+    while (to > from && words[to - 1] === after[to - 1]) {
+      to -= 1
+    }
+  }
+  const [n, start] = found.fullPointer[0]
+  const span = found.update([[n, start + from, start + to]])
+  const swapped = span.replaceWith(after.slice(from, to).join(' '), keepWord)
+  if (!eachWord) {
+    return swapped
+  }
+  // tag the whole phrase from scratch, in case it is a name - 'Christian church', 'dog house'
   const terms = found.docs[0]
   const tags = terms.map(term => Array.from(term.tags))
   terms.forEach(term => (term.tags = new Set()))
@@ -54,7 +69,7 @@ const replaceRoot = function (m, root, words, str) {
   // but keep the tags it had, and keep it one noun
   found.terms().forEach((term, i) => term.tag(tags[i]))
   setChunk(found)
-  return last
+  return swapped
 }
 
 export { getWords, replaceRoot, matchCase, setChunk, hasApostrophe, isPossessive, isFixed }

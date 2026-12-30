@@ -1,4 +1,5 @@
 import select from '../_select.js'
+import { keepCase } from '../_lib.js'
 const transforms = ['toComparative', 'toSuperlative', 'toAdverb', 'toNoun']
 
 // guard against superlative+comparative forms
@@ -55,7 +56,7 @@ const api = function (View) {
     }
     toRoot(n) {
       return this.getNth(n).map(adj => {
-        return adj.replaceWith(toRoot(adj))
+        return adj.replaceWith(toRoot(adj), keepCase)
       })
     }
   }
@@ -69,7 +70,7 @@ const api = function (View) {
       value: function (n) {
         const transform = this.methods.two.transform.adjective[name]
         return this.getNth(n).map(adj => {
-          return adj.replaceWith(transform(toRoot(adj), this.model))
+          return adj.replaceWith(transform(toRoot(adj), this.model), keepCase)
         })
       },
     })

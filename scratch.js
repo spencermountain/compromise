@@ -13,23 +13,5 @@ let str = `
   - the fewest votes
   - the innermost circle
   - the fattest cat`
-
-// nlp('Test date 11/8').dates().out('array')
-// // []
-// let doc = nlp('Test date 11/8')
-// doc.match('/^[0-9]{1,2}\\/[0-9]{1,2}$/').tag('Date')
-// console.log(doc.dates().json())
-// ['11/8']
-// ['one one twenty one']  — ambiguous by nature, left as one value
-
-// 1. Fixed match path pollutes Object.prototype[2] = NaN
-nlp('hello world').match('[<__proto__> hello]', null, { noRegex: true })
-console.log(Object.hasOwn(Object.prototype, '2'), Object.prototype[2]) // true NaN
-
-// 2. General match path pollutes Object.prototype.length = NaN
-nlp('hello world').match('[<__proto__> .+]', null, { noRegex: true })
-console.log(Object.hasOwn(Object.prototype, 'length'), Object.prototype.length) // true NaN
-
-// 3. Subsequent benign calls fail for the rest of the process lifetime
-// nlp('keep it') // TypeError: Cannot read properties of undefined (reading 'has')
-// nlp('hello world').lookup(['hello']) // TypeError: Cannot convert undefined or null to object
+const doc = nlp('The ratio was 1/0. A valid ratio is 1/2. Another value is 0.')
+console.log(doc.numbers().json())

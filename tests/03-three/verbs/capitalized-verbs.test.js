@@ -14,14 +14,14 @@ const arr = [
   // regular verbs
   ['Walking home.', 'Walked home.', 'Has walked home.', 'Does not walk home.'],
   // upper-case
-  ['I TAKE the bus.', 'I TOOK the bus.', 'I have taken the bus.', 'I do not take the bus.'],
-  ['They WALK home.', 'They WALKED home.', 'They have walked home.', 'They do not walk home.'],
+  ['I TAKE the bus.', 'I TOOK the bus.', 'I have TAKEN the bus.', 'I do not TAKE the bus.'],
+  ['They WALK home.', 'They WALKED home.', 'They have WALKED home.', 'They do not WALK home.'],
   // title-case
-  ['The Dogs Go Home.', 'The Dogs Went Home.', 'The Dogs have gone Home.', 'The Dogs do not go Home.'],
-  ['The Dogs Walk Home.', 'The Dogs Walked Home.', 'The Dogs have walked Home.', 'The Dogs do not walk Home.'],
+  ['The Dogs Go Home.', 'The Dogs Went Home.', 'The Dogs have Gone Home.', 'The Dogs do not Go Home.'],
+  ['The Dogs Walk Home.', 'The Dogs Walked Home.', 'The Dogs have Walked Home.', 'The Dogs do not Walk Home.'],
   // phrasal verbs
-  ['Parents Look After The Kids.', 'Parents Looked After The Kids.', 'Parents have looked after The Kids.', 'Parents do not look after The Kids.'],
-  ['I WAKE UP EARLY.', 'I WOKE UP EARLY.', 'I have woken up EARLY.', 'I do not wake up EARLY.'],
+  ['Parents Look After The Kids.', 'Parents Looked After The Kids.', 'Parents have Looked After The Kids.', 'Parents do not Look After The Kids.'],
+  ['I WAKE UP EARLY.', 'I WOKE UP EARLY.', 'I have WOKEN UP EARLY.', 'I do not WAKE UP EARLY.'],
   // lower-case is unchanged
   ['we go home.', 'we went home.', 'we have gone home.', 'we do not go home.'],
 ]

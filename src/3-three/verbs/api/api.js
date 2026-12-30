@@ -1,5 +1,5 @@
 import select from '../../_select.js'
-import keepClass, { keepTags as keep } from '../../_lib.js'
+import keepClass, { keepWord as keep } from '../../_lib.js'
 import find from '../find.js'
 import coordinate from './conjugate/coordinate.js'
 import toJSON from './toJSON.js'

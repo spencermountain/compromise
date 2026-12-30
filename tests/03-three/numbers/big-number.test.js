@@ -34,7 +34,7 @@ test('text ordinal', function (t) {
   t.equal(nlp('thirty quadrillion and two hundred').values().toText().toOrdinal().text(), 'thirty quadrillion two hundredth', here + '1')
   t.equal(nlp('nine trillion seven hundred fifty').values().toText().toOrdinal().text(), 'nine trillion seven hundred and fiftieth', here + '2')
   t.equal(nlp('a quintillion').values().toText().toOrdinal().text(), 'one quintillionth', here + '3')
-  t.equal(nlp('seventy-two quintillion').values().toText().toOrdinal().text(), 'seventy two quintillionth', here + '4')
+  t.equal(nlp('seventy-two quintillion').values().toText().toOrdinal().text(), 'seventy-two quintillionth', here + '4')
   t.end()
 })
 

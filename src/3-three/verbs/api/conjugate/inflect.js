@@ -1,4 +1,5 @@
 import { getTense } from '../lib.js'
+import keepDoubling from './spelling.js'
 import { Inf, Participle } from '../../../../2-two/preTagger/tagSet/_lib.js'
 
 // The conjugation models only know lower-case words: 'Going' -> 'going'
@@ -9,13 +10,15 @@ export const plain = root => {
 }
 
 // Inflect the lexical root only, using its existing tags to disambiguate tense.
-export const infinitive = (root, format = 'normal') => {
-  return root.methods.two.transform.verb.toInfinitive(root.text(format), root.model, getTense(root))
-}
+const toInf = (root, str) => root.methods.two.transform.verb.toInfinitive(str, root.model, getTense(root))
 
-export const inflect = (root, tense, format) => {
-  const word = infinitive(root, format)
+export const infinitive = (root, format = 'normal') => toInf(root, root.text(format))
+
+export const inflect = (root, tense, format = 'normal') => {
+  const str = root.text(format)
+  const word = toInf(root, str)
   if (tense === Inf) return word
   const forms = root.methods.two.transform.verb.conjugate(word, root.model)
-  return forms[tense] || (tense === Participle ? forms.PastTense : undefined)
+  const form = forms[tense] || (tense === Participle ? forms.PastTense : undefined)
+  return keepDoubling(str, word, form)
 }

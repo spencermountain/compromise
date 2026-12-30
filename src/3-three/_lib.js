@@ -9,8 +9,10 @@ const keepClass = (Cls, name) => {
   }
 }
 
-// replace() option: keep the tags of the replaced words
+// replace() options: keep the tags of the replaced words, their case, or both
 const keepTags = { tags: true }
+const keepCase = { case: true }
+const keepWord = { tags: true, case: true }
 
 // the json of each match, plus a parsed form under one key
 const jsonWith = (view, n, key, fn) => {
@@ -49,5 +51,5 @@ const cloneSelection = function (view) {
   return m
 }
 
-export { keepTags, toArray, jsonWith, causative, cloneSelection }
+export { keepTags, keepCase, keepWord, toArray, jsonWith, causative, cloneSelection }
 export default keepClass

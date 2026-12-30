@@ -1,4 +1,5 @@
 import { Plur } from '../../../2-two/preTagger/tagSet/_lib.js'
+import { keepWord } from '../../_lib.js'
 import fixVerb from '../../nouns/api/_verb.js'
 import isSubordinate from '../../nouns/api/isSubordinate.js'
 const boundary = /[,;:.!?]/
@@ -29,20 +30,14 @@ const agree = (value, singular, verb) => {
   const word = noun.text('normal')
   // A countable reading (two beers) can differ from the lexical mass noun.
   const countModel = { two: { irregularPlurals: model.two.irregularPlurals, uncountable: {} } }
-  let str = singular ? transform.toSingular(word, model) : transform.toPlural(word, countModel)
-  const original = noun.docs[0][0].text
-  if (original === original.toUpperCase()) {
-    str = str.toUpperCase()
-  } else if (/^\p{Lu}/u.test(original)) {
-    str = str.charAt(0).toUpperCase() + str.slice(1)
-  }
+  const str = singular ? transform.toSingular(word, model) : transform.toPlural(word, countModel)
   // 'two dogs are barking' -> 'one dog is barking' (before the noun moves)
   // a list is plural anyway - 'two dogs and [one cat] are here'
   if (verb && !value.before('and$').found) {
     const m = value.growRight('(#Adv|#Adj)+? #NN')
     fixVerb(m, { isSubordinate: isSubordinate(m) }, !singular)
   }
-  noun.replaceWith(str, { tags: true }).tag(tag)
+  noun.replaceWith(str, keepWord).tag(tag)
 }
 
 export default agree

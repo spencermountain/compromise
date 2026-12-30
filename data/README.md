@@ -2,10 +2,11 @@
 
 Run `pnpm run pack` after changing the data. It regenerates:
 
-- `src/2-two/preTagger/model/lexicon/_data.js`: the lexicon, packed with efrt.
-- `src/2-two/preTagger/model/models/_data.js`: the suffix-thumb transformation models.
+- `src/2-two/_built/lexicon.js`: the lexicon, packed with efrt.
+- `src/2-two/_built/conjugations.js`: the suffix-thumb transformation models.
+- `src/shared/lexicon/_built.js`: the proper nouns, for other languages.
 
-Then run `pnpm test`. Packing validates source data before writing either output;
+Then run `pnpm test`. Packing validates source data before writing any output;
 invalid entries and duplicate words or transformation inputs are errors.
 
 ## Lexicon ownership
@@ -46,8 +47,9 @@ Empty pairs and reserved suffix-thumb characters (`~|:,{}0-9`) are rejected.
 
 The maintained preferences preserve the existing models:
 
-- `enrolling`, `fulfilling`, and `instilling` recover `enroll`, `fulfill`, and
-  `instill`, respectively, rather than their single-l spelling variants.
+- `enrolled`, `fulfilling`, `instilled`, and `distilled` recover the single-l
+  roots `enrol`, `fulfil`, `instil`, and `distil`. The suffix rules handle the
+  double-l spellings, but not the other way around.
 - `witty` derives `wit`; `wittiness` is not a competing row.
 
 The learner previously kept the first row for a repeated input. Do not express

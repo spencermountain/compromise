@@ -2,7 +2,7 @@ import { infinitive } from './inflect.js'
 import byForm from './_lib.js'
 import { noop, isAreAm } from '../lib.js'
 import { Vb, Aux } from '../../../../2-two/preTagger/tagSet/_lib.js'
-import { keepTags as keep } from '../../../_lib.js'
+import { keepWord as keep } from '../../../_lib.js'
 import { WantInf, GerPhrase, SimplePres, SimplePast, SimpleFut, PresCond, PastCond, AuxFut, AuxPast, AuxPres, ModalPast, ModalInf, InfForm } from '../parse/grammar/forms.js'
 
 const simple = (vb, parsed) => {

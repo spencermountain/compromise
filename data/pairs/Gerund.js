@@ -136,6 +136,7 @@ export default [
   ['reviewing', 'review'],
   ['owing', 'owe'],
   ['focusing', 'focus'],
+  ['focussing', 'focus'],
   ['recognizing', 'recognize'],
   ['serving', 'serve'],
   ['facilitating', 'facilitate'],

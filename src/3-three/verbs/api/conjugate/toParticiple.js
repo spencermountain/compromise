@@ -2,6 +2,7 @@ import { Participle, Ger, Conj, Aux } from '../../../../2-two/preTagger/tagSet/_
 import { infinitive, inflect, plain } from './inflect.js'
 import byForm from './_lib.js'
 import { noop, haveHas } from '../lib.js'
+import { keepWord as keep } from '../../../_lib.js'
 import { SimplePres, SimpleFut, PresCond, PastCond, AuxFut, ModalPast, ModalInf, ModalPerfProg, InfForm } from '../parse/grammar/forms.js'
 
 // walk-> has walked
@@ -25,13 +26,13 @@ const simple = (vb, parsed) => {
   // Replace emphatic do in place, retaining intervening adverbs and negation.
   if (auxiliary.has('(do|does|did)')) {
     const have = haveHas(vb, parsed)
-    vb.replace(root, str)
+    vb.replace(root, str, keep)
     vb.replace('(do|does|did)', have).match(have).tag(Aux)
     return vb
   }
 
   if (str) {
-    vb = vb.replace(root, str)
+    vb = vb.replace(root, str, keep)
     // 'have/had/has eaten'
     const have = haveHas(vb, parsed)
     vb.prepend(have).match(have).tag(Aux)

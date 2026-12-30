@@ -1,9 +1,8 @@
 import { inflect, plain } from './inflect.js'
 import byForm from './_lib.js'
 import { noop, wasWere, noWill } from '../lib.js'
-import { matchCase } from '../../../../1-one/change/api/lib/_case.js'
 import { Past, Participle, Aux } from '../../../../2-two/preTagger/tagSet/_lib.js'
-import { keepTags as keep } from '../../../_lib.js'
+import { keepWord as keep } from '../../../_lib.js'
 import { WantInf, GerPhrase, SimplePres, SimplePast, SimpleFut, PresCond, PastCond, AuxFut, AuxPast, AuxPres, ModalPast, ModalInf, InfForm } from '../parse/grammar/forms.js'
 
 const fns = {
@@ -29,10 +28,7 @@ const fns = {
       str = wasWere(vb, parsed)
     }
     if (str) {
-      // 'Dogs Look After Kids' -> 'Dogs Looked After Kids'
-      const terms = root.docs[0]
-      str = str.split(' ').map((w, i) => (terms[i] ? matchCase(terms[i].text, w) : w)).join(' ')
-      vb.replace(root, str, { ...keep, case: true })
+      vb.replace(root, str, keep)
     }
     return vb
   },

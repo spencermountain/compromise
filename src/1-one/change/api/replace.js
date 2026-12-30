@@ -51,11 +51,34 @@ const getOriginal = function (terms, { document, world }) {
   return {
     pre: terms[0].pre,
     post: last.post.slice(dot.length),
-    ids: terms.map(term => term.id),
-    isTitleCase: isTitleCase(terms[0].text),
-    text: terms[0].text,
     isPossessive: last.tags.has('Possessive'),
     tags: terms.map(term => Array.from(term.tags)),
+    // each word, for a word-for-word swap
+    terms: terms.map(term => ({ id: term.id, pre: term.pre, post: term.post, text: term.text })),
+  }
+}
+
+// a word-for-word swap keeps the punctuation between its words - '"big" dog' -> '"big" cat'
+// (but not the missing space of a contraction - "won't" -> 'have not')
+const restoreEach = function (terms, originals) {
+  terms.forEach((term, k) => {
+    if (k > 0 && !term.pre) {
+      term.pre = originals[k].pre
+    }
+    if (k < terms.length - 1 && !term.post.trim() && originals[k].post.trim()) {
+      term.post = originals[k].post
+    }
+  })
+}
+
+// give a new word the case of the old one - 'DOGS' -> 'CATS', 'Look After' -> 'Looked After'
+const restoreCase = function (terms, originals) {
+  // every word of a word-for-word swap, or else the first
+  const len = terms.length === originals.length ? terms.length : 1
+  for (let k = 0; k < len; k += 1) {
+    const was = originals[k].text
+    const transformCase = isTitleCase(was) ? toTitleCase : toLowerCase
+    terms[k].text = matchCase(was, transformCase(terms[k].text))
   }
 }
 
@@ -158,9 +181,12 @@ fns.replaceWith = function (input, keep = {}) {
   main.delete(original, { agree, start: keep.case !== false, end: false }) //science.
   // a word-for-word swap keeps the old ids, so any wider view that began or ended here still does
   main.docs.forEach((terms, i) => {
-    const ids = originals[i] ? originals[i].ids : []
-    if (ids.length === terms.length) {
-      terms.forEach((term, k) => (term.id = ids[k]))
+    const was = originals[i] ? originals[i].terms : []
+    if (was.length === terms.length) {
+      terms.forEach((term, k) => (term.id = was[k].id))
+      if (agree) {
+        restoreEach(terms, was)
+      }
     }
   })
 
@@ -179,11 +205,7 @@ fns.replaceWith = function (input, keep = {}) {
   }
   // try to co-erce case, too
   if (keep.case) {
-    m.docs.forEach((terms, i) => {
-      const transformCase = originals[i].isTitleCase ? toTitleCase : toLowerCase
-      // 'DOGS' -> 'CATS'
-      terms[0].text = matchCase(originals[i].text, transformCase(terms[0].text))
-    })
+    m.docs.forEach((terms, i) => restoreCase(terms, originals[i].terms))
   }
   // Transfer plugin metadata after replacement text, punctuation, and case are finalized.
   if (m.world.methods.one.onReplace) {

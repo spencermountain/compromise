@@ -1,10 +1,5 @@
-const titleCase = /^['’]?\p{Lu}[\p{Ll}'’]/u //upercase, then lowercase - also 'Tis
+import { isTitleCase, toTitleCase } from '../../../1-one/change/api/lib/_case.js'
 import contract from './contract.js'
-
-const toTitleCase = function (str = '') {
-  str = str.replace(/^ *[a-z\u00C0-\u00FF]/, x => x.toUpperCase()) //TODO: support unicode
-  return str
-}
 
 const api = function (View) {
   /** */
@@ -12,7 +7,8 @@ const api = function (View) {
     /** i've -> 'i have' */
     expand() {
       this.docs.forEach(terms => {
-        const isTitleCase = titleCase.test(terms[0].text)
+        // uppercase, then lowercase - also 'Tis
+        const capital = isTitleCase(terms[0].text)
         terms.forEach((t, i) => {
           // an overlapping match may have expanded it already
           t.text = t.implicit || t.text
@@ -25,7 +21,7 @@ const api = function (View) {
           t.dirty = true
         })
         // make the first word title-case?
-        if (isTitleCase) {
+        if (capital) {
           terms[0].text = toTitleCase(terms[0].text)
         }
       })

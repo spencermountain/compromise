@@ -36,6 +36,7 @@ import modals from './verbs/modals.js'
 import phrasals from './verbs/phrasals.js'
 import verbs from './verbs/verbs.js'
 import participles from './verbs/participles.js'
+import pastTense from './verbs/pastTense.js'
 
 import adjectives from './adjectives/adjectives.js'
 import comparables from './adjectives/comparables.js'
@@ -116,6 +117,7 @@ const data = [
   [modals, 'Modal'],
   [verbs, 'Verb'],
   [participles, 'Participle'],
+  [pastTense, 'PastTense'],
   [phrasals, 'PhrasalVerb'], //3kb
 
   // switches - 10kb

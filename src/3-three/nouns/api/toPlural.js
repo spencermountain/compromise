@@ -1,6 +1,6 @@
 import hasPlural from './hasPlural.js'
 import { Plur } from '../../../2-two/preTagger/tagSet/_lib.js'
-import { matchCase, setChunk, isFixed, getWords, replaceRoot } from './_lib.js'
+import { setChunk, isFixed, getWords, replaceRoot } from './_lib.js'
 import { removeArticle, withAdjectives } from './_article.js'
 import fixDeterminer from './_determiner.js'
 import fixVerb from './_verb.js'
@@ -12,17 +12,13 @@ const nounToPlural = function (m, parsed, opts = {}) {
   }
   const { methods, model } = m.world
   const { toPlural } = methods.two.transform.noun
-  // inflect the root noun
-  const words = getWords(parsed.root, 'text')
+  // inflect the root noun - the conversion works on the normalized text, and the case is put back later
+  const words = getWords(parsed.root, 'normal')
   const str = words.join(' ')
   if (!str) {
     return m
   }
-  let plural = toPlural(str, model)
-  // 'MOUSE' -> 'MICE'
-  if (str === str.toUpperCase()) {
-    plural = matchCase(str, toPlural(str.toLowerCase(), model))
-  }
+  const plural = toPlural(str, model)
   // nothing to do - 'sheep'
   if (plural === str) {
     return m

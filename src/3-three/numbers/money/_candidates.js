@@ -3,10 +3,15 @@ import { Val } from '../../../2-two/preTagger/tagSet/_lib.js'
 
 const isQualifier = word => word === 'cad' || word === 'usd'
 
+const isCentPrefix = term => {
+  const t = term.docs[0][0]
+  return /^¢[-+]?[0-9]/.test(t.text) && /^[\s(["'\u201C\u2018\u00AB]*[-+]?$/.test(t.pre)
+}
+
 // Inspect terms directly instead of constructing a View for every word.
 const tagCents = doc => {
   if (doc.docs.some(terms => terms.some(term => term.text.includes('¢') || term.pre.includes('¢')))) {
-    doc.terms().filter(term => /^¢[0-9]/.test(term.text())).tag(['Money', Val])
+    doc.terms().filter(isCentPrefix).tag(['Money', Val])
   }
 }
 

@@ -68,4 +68,43 @@ const replaceNumber = (value, str) => {
   return value.replaceWith(str).firstTerm()
 }
 
-export { shiftDecimal, decimalText, decimalFraction, isPercent, replaceNumber, dropPreSign, unitWord, dropUnits }
+// Unicode normalization maps '¢' to 'c'; restore each '¢' from its original term.
+const restoreCent = m => {
+  const reduced = m.text('reduced')
+  if (!m.text().includes('¢')) {
+    return reduced
+  }
+  const unicode = m.world.model.one.unicode || {}
+  const flags = []
+  for (const terms of m.docs) {
+    for (const term of terms) {
+      const raw = term.text || ''
+      const word = term.root || term.implicit || term.normal || ''
+      const count = (word.match(/c/g) || []).length
+      if (!raw.includes('¢')) {
+        for (let i = 0; i < count; i += 1) {
+          flags.push(false)
+        }
+        continue
+      }
+      const found = []
+      for (const ch of raw) {
+        const low = ch.toLowerCase()
+        if (low === 'c' || unicode[low] === 'c') {
+          found.push(ch === '¢')
+        }
+      }
+      if (found.length === count) {
+        flags.push(...found)
+      } else {
+        for (let i = 0; i < count; i += 1) {
+          flags.push(false)
+        }
+      }
+    }
+  }
+  let idx = 0
+  return reduced.replace(/c/g, () => (flags[idx++] ? '¢' : 'c'))
+}
+
+export { shiftDecimal, decimalText, decimalFraction, isPercent, replaceNumber, dropPreSign, unitWord, dropUnits, restoreCent }

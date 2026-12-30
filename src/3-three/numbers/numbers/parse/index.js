@@ -1,7 +1,7 @@
 import parseText from './toNumber/index.js'
 import parseFraction from '../../fractions/parse.js'
 import spokenYear from '../../../../2-two/preTagger/methods/spokenYear.js'
-import { dropUnits, shiftDecimal } from '../_conversion.js'
+import { dropUnits, restoreCent, shiftDecimal } from '../_conversion.js'
 
 // 'twenty twenty-six'
 const parseYear = str => spokenYear(str.split(/[ -]/))
@@ -35,7 +35,7 @@ const rangeUnit = function (m) {
 const numericForm = /^([^0-9.]*)(\.?[0-9][0-9,.]*)([^0-9,.].*)?$/
 
 // '$1.5 million' -> '$'
-const leadSymbol = /^(?:minus |negative |[-−])?([$€¥£])[0-9.]/
+const leadSymbol = /^(?:minus |negative |[-−])?([$€¥£¢])[0-9.]/
 // 'pounds' can be tagged as a unit, and 'US dollars' has no currency tag
 const currencyWord = '(#Currency|dollar|dollars|euro|pound|pounds|quid)'
 
@@ -92,10 +92,7 @@ const parseNumber = function (m) {
     return { num: parseYear(m) ?? parseText(m) }
   }
   m = dropUnits(m)
-  let str = m.text('reduced')
-  if (m.text().includes('¢')) {
-    str = str.replace(/^c|c$/g, '¢')
-  }
+  let str = restoreCent(m)
   // reach for '12 litres'
   const ownUnit = m.growRight('#Unit').match('#Unit$').text('machine')
   const unit = ownUnit || rangeUnit(m)

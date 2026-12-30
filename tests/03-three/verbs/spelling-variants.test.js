@@ -26,18 +26,18 @@ test('irregular -t pasts find their infinitive:', function (t) {
   t.end()
 })
 
-test('conjugation keeps the input doubling:', function (t) {
+test('both spellings conjugate to the american form:', function (t) {
   const arr = [
-    ['they travelled far', 'toGerund', 'they are travelling far'],
+    ['they travelled far', 'toGerund', 'they are traveling far'],
     ['they traveled far', 'toGerund', 'they are traveling far'],
     ['she is travelling', 'toPastTense', 'she was travelling'],
     ['she is traveling', 'toPastTense', 'she was traveling'],
-    ['he labelled it', 'toGerund', 'he is labelling it'],
+    ['he labelled it', 'toGerund', 'he is labeling it'],
     ['he labeled it', 'toGerund', 'he is labeling it'],
     ['she leveled up', 'toPastParticiple', 'she has leveled up'],
-    ['he dialled in', 'toGerund', 'he is dialling in'],
+    ['he dialled in', 'toGerund', 'he is dialing in'],
     ['he dialed in', 'toGerund', 'he is dialing in'],
-    ['he focussed on it', 'toGerund', 'he is focussing on it'],
+    ['he focussed on it', 'toGerund', 'he is focusing on it'],
     ['they worshiped it', 'toGerund', 'they are worshiping it'],
     // mandatory doublings are untouched
     ['he stopped', 'toGerund', 'he is stopping'],

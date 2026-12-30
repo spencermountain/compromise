@@ -1,5 +1,4 @@
 import { getTense } from '../lib.js'
-import keepDoubling from './spelling.js'
 import { Inf, Participle } from '../../../../2-two/preTagger/tagSet/_lib.js'
 
 // Inflect the lexical root only, using its existing tags to disambiguate tense.
@@ -12,6 +11,5 @@ export const inflect = (root, tense) => {
   const word = toInf(root, str)
   if (tense === Inf) return word
   const forms = root.methods.two.transform.verb.conjugate(word, root.model)
-  const form = forms[tense] || (tense === Participle ? forms.PastTense : undefined)
-  return keepDoubling(str, word, form)
+  return forms[tense] || (tense === Participle ? forms.PastTense : undefined)
 }

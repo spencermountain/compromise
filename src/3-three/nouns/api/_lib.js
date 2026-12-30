@@ -35,7 +35,9 @@ const hasLetter = /[\p{L}\p{N}]/u
 
 // the words of a noun, without their punctuation, or any emoticon after them - 'dog house ;)'
 const getWords = function (root, form) {
-  const words = (root.docs[0] || []).map(term => term[form])
+  // a contraction holds more than our word - 'dog' in "the dog's barking"
+  // (but its other half has no text to change - the 'km' of '10km')
+  const words = (root.docs[0] || []).map(term => term[form] && (term.implicit || term[form]))
   while (words.length > 0 && !hasLetter.test(words.at(-1))) {
     words.pop()
   }

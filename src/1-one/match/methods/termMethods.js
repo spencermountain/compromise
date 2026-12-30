@@ -1,4 +1,5 @@
 import { openQuote, closeQuote } from '../../tokenize/model/pairs.js'
+import { isTitleCase, isUpperCase } from '../../change/api/lib/_case.js'
 // these methods are called with '@hasComma' in the match syntax
 
 const hasHyphen = /^[-–—]$/
@@ -40,9 +41,9 @@ const methods = {
   /** does it have any tags */
   isKnown: term => term.tags.size > 0,
   /** uppercase first letter, then a lowercase - also 'Tis */
-  isTitleCase: term => /^['\u2019]?\p{Lu}[a-z'\u00C0-\u00FF]/u.test(term.text),
-  /** uppercase all letters */
-  isUpperCase: term => /^\p{Lu}+$/u.test(term.text),
+  isTitleCase: term => isTitleCase(term.text),
+  /** uppercase all letters - 'DOGS', but not 'I' */
+  isUpperCase: term => isUpperCase(term.text),
 }
 // aliases
 methods.hasQuotation = methods.hasQuote

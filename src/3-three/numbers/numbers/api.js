@@ -194,7 +194,10 @@ const addMethod = function (View) {
   const p = Numbers.prototype
   // filter by each value, like .isEqual(n) or .between(min, max)
   const compare = test => function (a, b) {
-    return this.filter(val => test(val.get(0)[0], a, b))
+    return this.filter(val => {
+      const num = val.get(0)[0]
+      return Number.isFinite(num) && test(num, a, b)
+    })
   }
   const equals = compare((num, n) => num === n)
   const between = compare((num, min, max) => num > min && num < max)

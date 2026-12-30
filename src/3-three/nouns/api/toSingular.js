@@ -1,6 +1,5 @@
 import { Sing } from '../../../2-two/preTagger/tagSet/_lib.js'
-import { keepTags as keep } from '../../_lib.js'
-import { matchCase, setChunk, isFixed } from './_lib.js'
+import { matchCase, setChunk, isFixed, getWords, replaceRoot } from './_lib.js'
 import { addArticle, needsArticle, withAdjectives } from './_article.js'
 import fixDeterminer from './_determiner.js'
 import fixVerb from './_verb.js'
@@ -20,10 +19,11 @@ const nounToSingular = function (m, parsed, opts = {}) {
   const { methods, model } = m.world
   const { toSingular } = methods.two.transform.noun
   // inflect the root noun
-  const str = parsed.root.text('normal')
+  const words = getWords(parsed.root, 'normal')
+  const str = words.join(' ')
   const single = toSingular(str, model)
-  // nothing to do - 'sheep'
-  if (single === str) {
+  // nothing to do - 'sheep', or the lone 's' of 'Galaxy Tab S'
+  if (single === str || /(^| )$/.test(single)) {
     return m
   }
   // decide this before the phrase is changed
@@ -36,11 +36,13 @@ const nounToSingular = function (m, parsed, opts = {}) {
   if (agree) {
     fixDeterminer(withAdjectives(m), 'singular')
   }
-  const before = (parsed.root.docs[0] || []).map(term => term.text)
-  const after = m.replace(parsed.root, single, keep).tag(Sing, 'toSingular')
+  const after = replaceRoot(m, parsed.root, words, single).tag(Sing, 'toSingular')
+  // the words before it may be plural too - 'sports cars'
+  m.match(parsed.root).match('#Plural').tag(Sing, 'toSingular')
   setChunk(after)
   // the conversion works on the normalized text, so put the original case back
   const terms = after.docs[0] || []
+  const before = getWords(parsed.root, 'text').slice(-terms.length)
   if (terms.length === before.length) {
     terms.forEach((term, i) => {
       term.text = matchCase(before[i], term.text)

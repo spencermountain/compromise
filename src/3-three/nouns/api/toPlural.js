@@ -1,7 +1,6 @@
 import hasPlural from './hasPlural.js'
 import { Plur } from '../../../2-two/preTagger/tagSet/_lib.js'
-import { keepTags as keep } from '../../_lib.js'
-import { matchCase, setChunk, isFixed } from './_lib.js'
+import { matchCase, setChunk, isFixed, getWords, replaceRoot } from './_lib.js'
 import { removeArticle, withAdjectives } from './_article.js'
 import fixDeterminer from './_determiner.js'
 import fixVerb from './_verb.js'
@@ -14,7 +13,11 @@ const nounToPlural = function (m, parsed, opts = {}) {
   const { methods, model } = m.world
   const { toPlural } = methods.two.transform.noun
   // inflect the root noun
-  const str = parsed.root.text({ keepPunct: false })
+  const words = getWords(parsed.root, 'text')
+  const str = words.join(' ')
+  if (!str) {
+    return m
+  }
   let plural = toPlural(str, model)
   // 'MOUSE' -> 'MICE'
   if (str === str.toUpperCase()) {
@@ -33,7 +36,7 @@ const nounToPlural = function (m, parsed, opts = {}) {
   if (agree) {
     fixDeterminer(withAdjectives(m), 'plural')
   }
-  const after = m.match(parsed.root).replaceWith(plural, keep).tag(Plur, 'toPlural')
+  const after = replaceRoot(m, parsed.root, words, plural).tag(Plur, 'toPlural')
   setChunk(after)
   // 'a captain' -> 'captains'
   if (agree) {

@@ -58,9 +58,7 @@ const api = function (View) {
       return concatDoc(this, (view) => view.terms())
     }
     filter(fn) {
-      const res = this.views.filter(p => {
-        return p.some(fn)
-      })
+      const res = this.views.filter(fn)
       return this.update(res)
     }
     forEach(fn) {

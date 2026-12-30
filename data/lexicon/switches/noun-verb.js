@@ -725,6 +725,7 @@ export default [
   'ski',
   'sleep',
   'slice',
+  'sling',
   'slip',
   'slit',
   'slouch',

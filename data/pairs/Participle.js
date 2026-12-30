@@ -78,5 +78,7 @@ export default [
   ['woven', 'weave'],
   ['written', 'write'],
   ['wrung', 'wring'],
+  ['flowed', 'flow'],
+  ['slung', 'sling'],
 
 ]

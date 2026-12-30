@@ -1,0 +1,35 @@
+import test from 'tape'
+import nlp from '../lib.js'
+
+test('number comparisons ignore numbers without a parsed value', t => {
+  const values = nlp('The ratio was 1/0. A valid ratio is 1/2. Another value is 0.').numbers()
+  t.deepEqual(values.get(), [null, 0.5, 0], 'all three matches remain available')
+  t.deepEqual(values.lessThan(1).get(), [0.5, 0], 'lessThan')
+  t.deepEqual(values.greaterThan(-1).get(), [0.5, 0], 'greaterThan')
+  t.deepEqual(values.between(-1, 1).get(), [0.5, 0], 'between')
+  t.deepEqual(values.isBetween(-1, 1).get(), [0.5, 0], 'isBetween alias')
+  t.deepEqual(values.isEqual(null).get(), [], 'null is not a comparable number')
+  t.deepEqual(values.equals(0).get(), [0], 'zero is a real number')
+  t.deepEqual(values.greaterThan(0).get(), [0.5], 'strict lower bound')
+  t.deepEqual(values.lessThan(0).get(), [], 'strict upper bound')
+  t.deepEqual(values.between(0, 0.5).get(), [], 'strict bounds')
+  t.deepEqual(values.lessThan(Infinity).get(), [0.5, 0], 'unbounded maximum')
+  t.deepEqual(values.greaterThan(-Infinity).get(), [0.5, 0], 'unbounded minimum')
+  t.deepEqual(values.lessThan(NaN).get(), [], 'NaN is not a bound')
+  t.deepEqual(values.get(), [null, 0.5, 0], 'comparison does not change original view')
+  t.end()
+})
+
+test('number comparisons keep genuine valid values', t => {
+  const values = nlp('There was -3. There was zero. There was 5.').numbers()
+  t.deepEqual(values.get(), [-3, 0, 5], 'negative, zero and positive')
+  t.deepEqual(values.lessThan(0).get(), [-3], 'negative')
+  t.deepEqual(values.greaterThan(0).get(), [5], 'positive')
+  t.deepEqual(values.between(-3, 5).get(), [0], 'zero in range')
+  const money = nlp('I paid 5 dollars and then 50 cents.').money()
+  t.deepEqual(money.lessThan(1).get(), [0.5], 'money uses major-unit values')
+  t.equal(money.lessThan(1).viewType, 'Money', 'subclass retained')
+  const percentages = nlp('Scores of 0% and 25%.').percentages()
+  t.deepEqual(percentages.lessThan(1).get(), [0], 'percentage zero')
+  t.end()
+})

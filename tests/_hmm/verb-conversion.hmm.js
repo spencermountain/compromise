@@ -16,22 +16,7 @@ const check = (t, select, rows) => {
   t.end()
 }
 
-// 'is on' is tagged as a phrasal verb, but 'be on' can't be conjugated.
-// The first of these loses a word.
-test(here + 'a copula tagged as a phrasal verb', t => {
-  check(t, 'verbs', [
-    ['the book is on', 'toPresentTense', 'the book is on'],
-    ['the book is on', 'toFutureTense', 'the book will be on'],
-    ['the book is on', 'toInfinitive', 'the book be on'],
-    ['the book is on', 'toPastParticiple', 'the book has been on'],
-    ['the book was on', 'toFutureTense', 'the book will be on'],
-    ['the dishes are for?', 'toPresentTense', 'the dishes are for?'],
-    ['the dishes are for?', 'toPastTense', 'the dishes were for?'],
-    ['the dishes are for?', 'toFutureTense', 'the dishes will be for?'],
-  ])
-})
-
-// These can't be split until the phrasal copula above works: 'Did the book bed on?'
+// 'Will the book on be?'
 test(here + 'a stranded preposition belongs to the predicate', t => {
   check(t, 'sentences', [
     ['Is the book on?', 'toFutureTense', 'Will the book be on?'],

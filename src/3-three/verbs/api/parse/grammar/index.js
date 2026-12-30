@@ -20,7 +20,7 @@ const cleanUp = function (vb, res) {
     vb = vb.remove('#Prefix')
   }
   // cut-off phrasal-verb
-  if (res.root.has('#PhrV #Particle')) {
+  if (vb.has('#PhrV #Particle$')) {
     vb.remove('#Particle$')
   }
   // did we miss any of these?

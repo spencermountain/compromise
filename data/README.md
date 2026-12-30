@@ -45,11 +45,14 @@ Each file in `pairs/` defines one directional mapping. Inputs must be unique;
 outputs may repeat (for example, `learned` and `learnt` both map to `learn`).
 Empty pairs and reserved suffix-thumb characters (`~|:,{}0-9`) are rejected.
 
-The maintained preferences preserve the existing models:
+The first form listed for a root is the one `conjugate()` generates, so order
+matters when a root has two spellings of a form:
 
+- American spelling comes first: `traveled` before `travelled`, `labeling`
+  before `labelling`. Both spellings are parsed.
 - `enrolled`, `fulfilling`, `instilled`, and `distilled` recover the single-l
   roots `enrol`, `fulfil`, `instil`, and `distil`. The suffix rules handle the
-  double-l spellings, but not the other way around.
+  double-l spellings, but not the other way around, so these roots stay British.
 - `witty` derives `wit`; `wittiness` is not a competing row.
 
 The learner previously kept the first row for a repeated input. Do not express

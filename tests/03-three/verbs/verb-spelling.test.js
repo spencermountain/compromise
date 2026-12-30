@@ -22,7 +22,7 @@ test('american and british spelling:', function (t) {
 
 test('conjugate, and back:', function (t) {
   const arr = [
-    ['travel', 'travelled', 'travels', 'travelling'],
+    ['travel', 'traveled', 'travels', 'traveling'],
     ['gallop', 'galloped', 'gallops', 'galloping'],
     ['sync', 'synced', 'syncs', 'syncing'],
     ['wheel', 'wheeled', 'wheels', 'wheeling'],

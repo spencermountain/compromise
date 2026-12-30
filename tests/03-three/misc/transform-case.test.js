@@ -51,6 +51,15 @@ test('nouns and numbers keep their case', function (t) {
     ['I have 2 DOGS.', 'numbers', 'decrement', 'I have 1 DOG.'],
     ['I have 2 dogs.', 'numbers', 'decrement', 'I have 1 dog.'],
     ['Two Dogs ran', 'numbers', 'toNumber', '2 Dogs ran'],
+    ['I bought THREE DOGS', 'numbers', 'toNumber', 'I bought 3 DOGS'],
+    ['I bought THREE DOGS', 'numbers', 'increment', 'I bought FOUR DOGS'],
+    ['TWENTY-ONE dogs', 'numbers', 'increment', 'TWENTY-TWO dogs'],
+    // an all-caps noun is not an acronym to pluralize again
+    ['I have 2 CATS here', 'numbers', 'increment', 'I have 3 CATS here'],
+    ['I have 2 DOGS', 'numbers', 'decrement', 'I have 1 DOG'],
+    ['three APIs', 'numbers', 'increment', 'four APIs'],
+    ['two CDs', 'numbers', 'increment', 'three CDs'],
+    ['one bus', 'numbers', 'increment', 'two buses'],
   ]
   arr.forEach(([str, sel, method, want]) => {
     const doc = nlp(str)
@@ -71,6 +80,8 @@ test('transforms keep the punctuation around the word', function (t) {
     ['the quick, brown fox', 'adjectives', 'toAdverb', 'the quickly, brownly fox'],
     ['I have "2" dogs.', 'numbers', 'toText', 'I have "two" dogs.'],
     ['"2 dogs" ran', 'numbers', 'toText', '"two dogs" ran'],
+    ['(2 dogs) ran', 'numbers', 'toText', '(two dogs) ran'],
+    ['(2 dogs) ran', 'numbers', 'increment', '(3 dogs) ran'],
     ['[two] dogs ran', 'numbers', 'toNumber', '[2] dogs ran'],
     ['the (dog) ran', 'nouns', 'toPlural', 'the (dogs) ran'],
     ['well-fed dogs', 'nouns', 'toSingular', 'well-fed dog'],

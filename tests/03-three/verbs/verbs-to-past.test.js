@@ -195,7 +195,7 @@ test('toPast:', function (t) {
     ["he jogs in the park every morning", "he jogged in the park every morning"],
     ["he teaches math at a high school", "he taught math at a high school"],
     ["he remembers the good old days", "he remembered the good old days"],
-    ["he travels around the world", "he travelled around the world"],
+    ["he travels around the world", "he traveled around the world"],
     ["he paints a beautiful landscape", "he painted a beautiful landscape"],
     ["he trains for the marathon", "he trained for the marathon"],
     ["he watches a comedy show", "he watched a comedy show"],

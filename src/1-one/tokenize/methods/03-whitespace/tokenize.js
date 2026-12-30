@@ -8,7 +8,9 @@ const hasAcronym = /^[a-z]\.([a-z]\.)+/i
 const chillin = /[sn]['’]$/
 // a leading apostrophe that stands for letters - 'tis, 'em, 'cause
 const elision = /^['’](tis|twas|em|cause|til|bout|round)\b/i
-const isFullNumber = /^[(+\-]?\d+(th|st|nd|rd)?[)+\-]?$/
+const isFullNumber = /^[+\-]?\d+(th|st|nd|rd)?[+\-]?$/
+// a list marker - '(2)', but not the '(2' of '(2 dogs)'
+const isBracketed = /^\(\d+(th|st|nd|rd)?\)$/
 const openers = { ')': '(', ']': '[', '}': '{' }
 
 // does this closing bracket close one inside the word, like 'foo(bar)'
@@ -48,8 +50,11 @@ const normalizePunctuation = function (str, model) {
     if (prePunctuation[c] === true) {
       break//keep it
     }
-    // keep '+' or '-' only before a number
-    if ((c === '+' || c === '-' || c === '(') && isFullNumber.test(trimmed)) {
+    // keep '+' or '-' only before a number, and '(' only for '(800)'
+    if ((c === '+' || c === '-') && isFullNumber.test(trimmed)) {
+      break//done
+    }
+    if (c === '(' && isBracketed.test(trimmed)) {
       break//done
     }
     // start of word
@@ -95,8 +100,8 @@ const normalizePunctuation = function (str, model) {
     if (c === "'" && chillin.test(original)) {
       break//keep it
     }
-    // keep '+' or ')' only for a number like (800) or 500+
-    if ((c === '+' || c === ')') && isFullNumber.test(trimmed)) {
+    // keep '+' or ')' only for a number like 500+ or (800)
+    if ((c === '+' && isFullNumber.test(trimmed)) || (c === ')' && isBracketed.test(trimmed))) {
       break//done
     }
     if (Object.hasOwn(openers, c) && closesInside(chars, start, end)) {

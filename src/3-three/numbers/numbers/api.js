@@ -1,5 +1,5 @@
 import select from '../../_select.js'
-import keepClass, { jsonWith } from '../../_lib.js'
+import keepClass, { jsonWith, keepWord } from '../../_lib.js'
 import localeFormatter from './format/locale.js'
 import { Numeric, Ord, Card, TxtNum } from '../../../2-two/preTagger/tagSet/_lib.js'
 import find from './find.js'
@@ -19,7 +19,8 @@ const ordinalMatch = '#Ord'
 const textValueMatch = '#TxtNum'
 const textOrdinal = 'TextOrdinal'
 const textCardinal = 'TextCardinal'
-const keep = { tags: true, possessives: true }
+// keep the tags, case and possessive of the number - "the 1990's"
+const keep = { ...keepWord, possessives: true }
 
 // shared by set() and add(): give each number a new value, in its current format
 // eslint-disable-next-line max-params

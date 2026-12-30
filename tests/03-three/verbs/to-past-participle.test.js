@@ -43,7 +43,7 @@ test('toPastParticiple:', function (t) {
     [`They make cookies.`, `They have made cookies.`],
     [`He surfs the internet.`, `He has surfed the internet.`],
     [`She plays the guitar.`, `She has played the guitar.`],
-    [`We travel the world.`, `We have travelled the world.`],
+    [`We travel the world.`, `We have traveled the world.`],
     [`You speak to friends.`, `You have spoken to friends.`],
     [`They fish in the river.`, `They have fished in the river.`],
     [`I write stories.`, `I have written stories.`],

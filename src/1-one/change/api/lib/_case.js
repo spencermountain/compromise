@@ -5,6 +5,10 @@ export const toLowerCase = str => str.replace(/^\p{Lu}/u, x => x.toLowerCase())
 
 // give a new word the case of the one it replaced: 'Danes' -> 'Dane', 'DANES' -> 'DANE'
 export const matchCase = (original, str) => {
+  // a numeral has no case to give - '20K', '$5'
+  if (!/^\p{L}/u.test(original)) {
+    return str
+  }
   if (original.length > 1 && original === original.toUpperCase() && original !== original.toLowerCase()) {
     return str.toUpperCase()
   }

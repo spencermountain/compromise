@@ -2,6 +2,8 @@ import { Plur } from '../../../2-two/preTagger/tagSet/_lib.js'
 import { keepWord } from '../../_lib.js'
 import fixVerb from '../../nouns/api/_verb.js'
 import isSubordinate from '../../nouns/api/isSubordinate.js'
+import isPlural from '../../nouns/api/isPlural.js'
+import { isFixed } from '../../nouns/api/_lib.js'
 const boundary = /[,;:.!?]/
 
 // Agree only the following noun, without reaching into another phrase.
@@ -22,7 +24,11 @@ const agree = (value, singular, verb) => {
     return
   }
   const tag = singular ? 'Singular' : Plur
-  if (noun.has('#' + tag)) {
+  if (noun.has('#' + tag) || isFixed(noun)) {
+    return
+  }
+  // an all-caps noun reads as an acronym, but is already plural - 'two DOGS'
+  if (!singular && isPlural(noun, noun)) {
     return
   }
   const { methods, model } = value.world

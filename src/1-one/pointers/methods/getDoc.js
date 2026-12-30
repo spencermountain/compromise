@@ -1,3 +1,5 @@
+import { findStart, findEnd } from './replacedIds.js'
+
 const max = 20
 
 // sweep-around looking for our start term uuid
@@ -6,7 +8,7 @@ const blindSweep = function (id, doc, n) {
     // look up a sentence, then down one
     for (const k of [n - i, n + i]) {
       if (doc[k]) {
-        const index = doc[k].findIndex(term => term.id === id)
+        const index = findStart(doc[k], id)
         if (index !== -1) {
           return [k, index]
         }
@@ -20,13 +22,14 @@ const repairEnding = function (ptr, document) {
   const [n, start, , , endId] = ptr
   const terms = document[n]
   // look for end-id
-  const newEnd = terms.findIndex(t => t.id === endId)
+  const newEnd = findEnd(terms, endId)
   if (newEnd === -1) {
     // if end-term wasn't found, so go all the way to the end
     ptr[2] = document[n].length
     ptr[4] = terms.length > 0 ? terms[terms.length - 1].id : null
   } else {
     ptr[2] = newEnd + 1 // repair ending pointer, which is exclusive
+    ptr[4] = terms[newEnd].id
   }
   return document[n].slice(start, ptr[2])
 }
@@ -56,7 +59,7 @@ const getDoc = function (ptrs, document) {
         // actually change the pointer
         const startId = terms[0] ? terms[0].id : null
         // the ending may have moved too, if its term still exists
-        endId = document[wild[0]].some(term => term.id === endId) ? endId : undefined
+        endId = findEnd(document[wild[0]], endId) === -1 ? undefined : endId
         ptr = [wild[0], wild[1], wild[1] + len, startId, endId]
         ptrs[i] = ptr
       } else {
@@ -73,8 +76,8 @@ const getDoc = function (ptrs, document) {
     if (start === end) {
       return
     }
-    // test end-id, if it exists
-    if (endId && terms[terms.length - 1].id !== endId) {
+    // test end-id, if it exists (a shorter sentence can end before our pointer)
+    if (endId && terms[end - start - 1]?.id !== endId) {
       terms = repairEnding(ptr, document)
     }
     // otherwise, looks good!

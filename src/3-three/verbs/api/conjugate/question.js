@@ -2,6 +2,7 @@ import { firstGroup } from './groups.js'
 import { doDoes } from '../lib.js'
 import { Vb, Aux } from '../../../../2-two/preTagger/tagSet/_lib.js'
 import { cloneSelection } from '../../../_lib.js'
+import { matchCase } from '../../../../1-one/change/api/lib/_case.js'
 
 const methods = {
   past: 'toPastTense', present: 'toPresentTense', future: 'toFutureTense',
@@ -347,7 +348,10 @@ const question = function (sentence, target) {
       rest = rest.not(not)
     }
   }
-  if (!prefix && /^[A-Z]/.test(trimLead(sentence.text()))) head = head[0].toUpperCase() + head.slice(1)
+  // the new head takes the case of the word it displaces - 'Is he happy?' -> 'Was he happy?'
+  if (!prefix) {
+    head = matchCase(trimLead(sentence.text()).split(/\s/)[0], head)
+  }
   if (elided) {
     rest = rest.not('(walk|walks|walked|walking)')
   }

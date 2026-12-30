@@ -28,5 +28,7 @@ const chars = arr => '[' + Array.from(new Set(arr)).join('') + ']'
 // any opening quote, in a term's pre - and any closing one, in its post
 const openQuote = new RegExp(chars(Object.keys(quotes)))
 const closeQuote = new RegExp(chars(Object.values(quotes)))
+// an opening single quote - the ones an apostrophe could be closing
+const openSingle = new RegExp(chars(Object.keys(quotes).filter(k => /['’]/.test(quotes[k]))))
 
-export { quotes, brackets, openQuote, closeQuote }
+export { quotes, brackets, openQuote, closeQuote, openSingle }

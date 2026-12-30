@@ -57,6 +57,8 @@ test('quotes survive every transform', function (t) {
     // a closing single quote is not a possessive apostrophe
     ["she saw the 'dog' there", 'nouns', 'toPlural', "she saw the 'dogs' there"],
     ["she saw the 'dogs' there", 'nouns', 'toSingular', "she saw the 'dog' there"],
+    ['she saw the ‘dog’ there', 'nouns', 'toPlural', 'she saw the ‘dogs’ there'],
+    ['"the dogs\' bowls" are here', 'nouns', 'toPlural', '"the dogs\' bowls" are here'],
     ['the "big dog" ran', 'nouns', 'toPlural', 'the "big dogs" ran'],
     ["the dogs' bowls are here", 'nouns', 'toPlural', "the dogs' bowls are here"],
     ['I like "dogs", and cats.', 'nouns', 'toSingular', 'I like "a dog", and a cat.'],
@@ -128,6 +130,7 @@ test('the case of a changed first word survives', function (t) {
     // a sentence capital moves to the new first word
     ['Dogs bark loudly', 'nouns', 'toSingular', 'A dog barks loudly'],
     ['Dog barks loudly', 'nouns', 'toPlural', 'Dogs bark loudly'],
+    ["Isn't he happy?", 'verbs', 'toPastTense', "Wasn't he happy?"],
     ['Walked to work', 'verbs', 'toPresentTense', 'Walks to work'],
     ['Walked to work', 'verbs', 'toGerund', 'Is walking to work'],
     ['Did not walk to work', 'verbs', 'toPositive', 'Walked to work'],
@@ -148,6 +151,8 @@ test('the case of a changed first word survives', function (t) {
     ['He Walked To Work', 'sentences', 'toNegative', 'He did not Walk To Work'],
     ['Two Dogs ran', 'numbers', 'toNumber', '2 Dogs ran'],
     // shouting is shouted back
+    ['IS HE HAPPY?', 'verbs', 'toPastTense', 'WAS HE HAPPY?'],
+    ['WILL HE WALK?', 'verbs', 'toPastTense', 'DID HE WALK?'],
     ['WALKED TO WORK', 'verbs', 'toFutureTense', 'WILL WALK TO WORK'],
     ['WALKED TO WORK', 'verbs', 'toGerund', 'IS WALKING TO WORK'],
     ['WALKED TO WORK', 'verbs', 'toNegative', 'DID NOT WALK TO WORK'],

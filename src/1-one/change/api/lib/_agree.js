@@ -1,4 +1,5 @@
 import { isTitleCase, isUpperCase, toTitleCase, toLowerCase } from './_case.js'
+import { openSingle } from '../../../tokenize/model/pairs.js'
 
 // Heal the edges of a sentence, when its first or last words change.
 // Shared by insert and remove, and by the noun and verb conversions.
@@ -56,7 +57,7 @@ const isPossessive = function (terms, i) {
   if (!/^['’]/.test(terms[i].post)) {
     return false
   }
-  return !terms.slice(0, i + 1).some(term => /['‘]/.test(term.pre))
+  return !terms.slice(0, i + 1).some(term => openSingle.test(term.pre))
 }
 
 // the period of 'Dr. Smith' belongs to its word, but not the one in '"I like cats. Dogs are nice."'

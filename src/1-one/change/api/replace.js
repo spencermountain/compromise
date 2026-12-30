@@ -2,6 +2,7 @@ import { isTitleCase, toTitleCase, toLowerCase, matchCase } from './lib/_case.js
 import { abbreviationDot } from './lib/_agree.js'
 import { retag } from '../../../API/_helpers.js'
 import getUnion from '../../pointers/api/lib/union.js'
+import { rememberReplaced } from '../../pointers/methods/replacedIds.js'
 const dollarStub = /\$[0-9a-z]+/g
 const fns = {}
 
@@ -142,6 +143,14 @@ fns.replaceWith = function (input, keep = {}) {
     const more = main.grow('@hasContraction+')
     more.contractions().expand()
   }
+  // other views of the original terms now start or end on the new ones
+  const { docs } = main
+  original.docs.forEach((terms, i) => {
+    const newTerms = docs[i].slice(terms.length)
+    if (newTerms.length > 0) {
+      rememberReplaced(terms, newTerms)
+    }
+  })
   // delete the original terms
   // (we restore the start of the phrase ourselves, below)
   // the new words take the sentence's capital, unless {case: false}

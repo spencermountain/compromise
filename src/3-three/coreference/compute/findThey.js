@@ -6,12 +6,12 @@ const getThey = function (s) {
   const nouns = s.nouns()
 
   // 'the bananas'
-  let things = nouns.isPlural().notIf('#Pron')
+  let things = nouns.isPlural().notIf('(#Pron|his|her|their|your)')
   if (things.found) {
     return things.last()
   }
   // A repeated determiner can separate two singular members of a group.
-  things = nouns.filter(pluralPhrase).notIf('#Pron')
+  things = nouns.filter(pluralPhrase).notIf('(#Pron|his|her|their|your)')
   if (things.found) {
     return things.last()
   }

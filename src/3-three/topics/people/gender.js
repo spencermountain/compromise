@@ -63,10 +63,10 @@ const predictGender = function (parsed, person) {
       return m
     }
   }
-  // offer used-pronouns as a signal
+  // offer used-pronouns as a signal, including possessive determiners
   const after = person.after()
-  if (!after.has('#Pers') && after.has('#Pron')) {
-    const pro = after.match('#Pron')
+  if (!after.has('#Pers') && after.has('(#Pron|his|her|their)')) {
+    const pro = after.match('(#Pron|his|her|their)')
     // manual use of gender-neutral
     if (pro.has('(they|their)')) {
       return null

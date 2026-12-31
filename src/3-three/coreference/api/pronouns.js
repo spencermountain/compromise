@@ -29,6 +29,8 @@ const api = function (View) {
   }
   keepClass(Pronouns, 'Pronouns')
 
-  View.prototype.pronouns = select(Pronouns, '#Pron')
+  // possessive determiners are referring expressions too, although they are
+  // tagged #Possessive rather than #Pronoun in determiner use: her book
+  View.prototype.pronouns = select(Pronouns, '(#Pron|his|her|their|your)')
 }
 export default api

@@ -1,3 +1,6 @@
+// '00:30' or '16:05' are already unambiguous
+const is24Hour = str => /^(0[0-9]|1[3-9]|2[0-3]):/.test(str)
+
 // spoken times of day, and the clock-time we assume for them
 const knownTimes = {
   daybreak: '7:00am', //ergh
@@ -40,4 +43,4 @@ const relativeYear = function (doc, context) {
   return year
 }
 
-export { knownTimes, relativeYear }
+export { knownTimes, relativeYear, is24Hour }

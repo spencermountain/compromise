@@ -39,3 +39,23 @@ test(here + 'overnight time-ranges cross midnight', (t) => {
   t.equal(getEnd('11pm to 2am january 5th'), '2027-01-06T02:00:00.000-05:00', 'explicit-am end')
   t.end()
 })
+
+test(here + 'time ranges ending at midnight or in 24-hour time', (t) => {
+  const context = { today: '2026-09-10T10:00:00', timezone: 'Etc/UTC' }
+  const rows = [
+    ['8pm to midnight', '2026-09-10T20:00:00', '2026-09-11T00:00:00'],
+    ['from 7pm until midnight', '2026-09-10T19:00:00', '2026-09-11T00:00:00'],
+    ['noon to midnight', '2026-09-10T12:00:00', '2026-09-11T00:00:00'],
+    ['tomorrow from 8pm to midnight', '2026-09-11T20:00:00', '2026-09-12T00:00:00'],
+    ['march 3 from 8pm to midnight', '2027-03-03T20:00:00', '2027-03-04T00:00:00'],
+    ['22:00 to 23:00', '2026-09-10T22:00:00', '2026-09-10T23:00:00'],
+    ['22:00 to 03:00', '2026-09-10T22:00:00', '2026-09-11T03:00:00'],
+    ['22:00 to 00:00', '2026-09-10T22:00:00', '2026-09-11T00:00:00'],
+    ['from 00:30 to 01:30', '2026-09-10T00:30:00', '2026-09-10T01:30:00'],
+    // a padded hour after noon can still mean pm
+    ['12:00 to 01:00', '2026-09-10T12:00:00', '2026-09-10T13:00:00'],
+    ['09:00 to 05:00', '2026-09-10T09:00:00', '2026-09-10T17:00:00'],
+  ]
+  rows.forEach(row => checkDate(t, nlp, context, row))
+  t.end()
+})

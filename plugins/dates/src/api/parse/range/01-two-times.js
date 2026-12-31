@@ -1,6 +1,11 @@
 import parseDate from '../one/index.js'
+import { is24Hour } from '../one/_lib.js'
 
-const moveToPM = function (obj) {
+const moveToPM = function (obj, str) {
+  // 'midnight' and '00:30' are not pm, nor is '03:00' after a start like '22:00'
+  if (/am|pm|midnight/.test(str) || (is24Hour(str) && (obj.end.d.hour() === 0 || obj.start.d.hour() > 12))) {
+    return obj
+  }
   const start = obj.start
   const end = obj.end
   if (start.d.isAfter(end.d)) {
@@ -36,9 +41,7 @@ export default [
           end: end,
           unit: 'time',
         }
-        if (/(am|pm)/.test(to.text()) === false) {
-          obj = moveToPM(obj)
-        }
+        obj = moveToPM(obj, to.text())
         obj = rollMidnight(obj)
         return obj
       }
@@ -64,9 +67,7 @@ export default [
           end: end,
           unit: 'time',
         }
-        if (/(am|pm)/.test(b.text()) === false) {
-          obj = moveToPM(obj)
-        }
+        obj = moveToPM(obj, b.text())
         obj = rollMidnight(obj)
         return obj
       }
@@ -93,9 +94,7 @@ export default [
           end: end,
           unit: 'time',
         }
-        if (/(am|pm)/.test(to.text()) === false) {
-          obj = moveToPM(obj)
-        }
+        obj = moveToPM(obj, to.text())
         obj = rollMidnight(obj)
         return obj
       }

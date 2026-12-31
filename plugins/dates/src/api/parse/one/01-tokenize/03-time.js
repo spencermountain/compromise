@@ -1,5 +1,5 @@
 import spacetime from 'spacetime'
-import { knownTimes as hardCoded } from '../_lib.js'
+import { knownTimes as hardCoded, is24Hour } from '../_lib.js'
 
 const minMap = {
   quarter: 15,
@@ -27,9 +27,6 @@ const isImpossible = function (str) {
   }
   return hour > 23 || min > 59 || sec > 59
 }
-
-// '00:30' or '16:05' are already unambiguous
-const is24Hour = str => /^(0[0-9]|1[3-9]|2[0-3]):/.test(str)
 
 // keep seconds, when given
 const toTime = function (s) {

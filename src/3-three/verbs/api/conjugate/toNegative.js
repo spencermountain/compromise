@@ -96,8 +96,10 @@ const forms = {
     return vb
   },
   [AuxPast]: (vb) => {
-    // used to walk
+    // used to walk -> did not use to walk
     if (vb.has('used')) {
+      vb.replace('used', 'use', keep)
+      vb.match('to').tag('Conjunction')
       vb.prepend('did not')
       return vb
     }

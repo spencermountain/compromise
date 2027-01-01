@@ -1,4 +1,4 @@
-import { NN, Conj, Prep, Past, Pers, Adj, Imp, Phrasal } from '../../preTagger/tagSet/_lib.js'
+import { NN, Conj, Prep, Past, Pers, Adj, Imp, Phrasal, Val } from '../../preTagger/tagSet/_lib.js'
 import expandRules from './expand-rules.js'
 import hangingAdverbs from './hanging-adverbs.js'
 import { subject, predicate } from './_phrases.js'
@@ -81,6 +81,8 @@ const rules = [
   ['#Imp #Det #NN+ [%Adj|Past%]', Adj],
   // [twenty ten] km → not a year, once the unit is known
   ['[(twenty && #Year) #Year #Year?] #Unit', null, { u: 'Date' }],
+  // [point] five → a decimal when it is the whole sentence (but not 'point five, hire more staff')
+  ['^[point] (zero|one|two|three|four|five|six|seven|eight|nine)+$', Val],
   // console.log('  ', rules.length, 'matches second-pass\n\n')
 ]
 

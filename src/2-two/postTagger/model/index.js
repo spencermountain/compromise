@@ -69,6 +69,8 @@ const copula = '(#Cop|be|been|being|remain|remains|remained) #Adv+?'
 const theGroup = 'the (poor|rich|young|old|elderly|unemployed|homeless|disabled)'
 // gerunds that take an object, so the next word is a noun
 const activeGer = 'impersonating|practicing|considering|assuming'
+// a spoken decimal digit, like 'point two five'
+const digit = '(zero|one|two|three|four|five|six|seven|eight|nine)'
 
 // [match, tag, group, options]; omit group to tag the full match.
 
@@ -624,6 +626,16 @@ const rules = [
   ...['hundred', 'thousand', 'million', 'billion', 'trillion'].map(word => [`!once? [(a|an)] ${word}`, Val]),
   // with [a] dozen eggs → Value
   ['!once? [a] dozen', Val, { hook: 'dozen' }],
+  // ==== Decimals without a leading zero ====
+  // [point] zero five → Value
+  [`[(minus|negative)? point] zero ${digit}`, Val],
+  // [minus point] five → Value
+  [`[(minus|negative) point] ${digit}`, Val],
+  // rose [point] five percent → Value (but not 'at this point five percent left')
+  [`^[point] ${digit}+ percent`, Val],
+  [`(#Verb|#Adverb|#Preposition|#Conjunction|rose|a|another) [point] ${digit}+ percent`, Val, { n: '#Gerund' }],
+  // costs [point] five dollars → Value (but not 'a point five miles away', or 'a turning point two days later')
+  [`(#Verb|#Adverb|#Preposition|#Conjunction) [point] ${digit}+ (#Unit|#Currency|degrees)`, Val, { n: '#Gerund' }],
   // ==== PhoneNumber ====
   // 1 800 555-1234 → PhoneNumber
   ['(1|+1) #Val #PhoneNumber', PhoneNumber],

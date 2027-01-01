@@ -249,6 +249,16 @@ const predicateNot = function (terms, end) {
   return -1
 }
 
+// Parse some text of this sentence, without splitting it again: '"Why? How does it work?" he asked'
+const parseOne = function (sentence, str) {
+  const doc = sentence.fromText(str)
+  if (doc.document.length > 1) {
+    doc.document = [doc.document.flat()]
+    doc.compute('index')
+  }
+  return doc
+}
+
 const rechunk = sentence => sentence.fullSentence().compute('chunks')
 
 // The auxiliary is already fronted, so 'not' just follows the subject.
@@ -307,11 +317,11 @@ const question = function (sentence, target) {
   // A trimmed subject reads as one clause with its verb, despite any comma.
   const source = subject.text() + ' ' + words[finite] + negative + ' ' + tail
   // The scratch copies need ids, so that hardened pointers can survive their edits.
-  const scratch = str => sentence.fromText(str).compute(tagged)
+  const scratch = str => parseOne(sentence, str).compute(tagged)
   let work = scratch(source)
   // Subject-first order keeps the scratch copy on the ordinary conversion path.
   firstGroup(work.verbs())[methods[target]]()
-  if (work.text('normal') === sentence.fromText(source).text('normal')) return sentence
+  if (work.text('normal') === parseOne(sentence, source).text('normal')) return sentence
   work = scratch(work.text())
   const subjectLength = end - start
   let rest = work.terms().slice(subjectLength)
@@ -330,7 +340,7 @@ const question = function (sentence, target) {
     head = target === 'past' ? 'did' : doDoes(work.verbs(0))
     // The original verb is already bare. Tagging can miss the inflected one: 'really needed paint'
     if (target !== 'infinitive' && bareVerb.test(words[finite])) {
-      rest = sentence.fromText(tail).terms()
+      rest = parseOne(sentence, tail).terms()
     } else {
       firstGroup(work.verbs()).toInfinitive()
       rest = work.terms().slice(subjectLength)
@@ -358,7 +368,7 @@ const question = function (sentence, target) {
   const result = [prefix, head, subject.text(keepPunct), rest.text(keepPunct)].filter(Boolean).join(' ')
   // Partial text can lose or mangle the ending: '?"'
   const ending = sentence.docs.at(-1).at(-1).post
-  const changed = sentence.replaceWith(result).fullSentence().compute(['contractions', 'tagger', 'contractionTwo', 'chunks'])
+  const changed = sentence.replaceWith(parseOne(sentence, result).compute('id')).fullSentence().compute(['contractions', 'tagger', 'contractionTwo', 'chunks'])
   changed.docs.at(-1).at(-1).post = ending
   // The wh-prefix is unchanged. Preserve its analysis too, so a reconstructed
   // 'Which books ...' cannot acquire a spurious verb tag on the next conversion.

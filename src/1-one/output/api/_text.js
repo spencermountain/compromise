@@ -47,6 +47,9 @@ const textFromTerms = function (terms, opts, keepSpace = true) {
       pre = pre.replace(trimStart, '')
       if (post === '-') {
         post = ' '
+      } else if (opts.whitespace === 'some' && post.endsWith(' ')) {
+        // the punctuation comes before the space - 'dogs. '
+        post = trimEnd(post.trimEnd()).trimEnd() + ' '
       } else {
         post = trimEnd(post)
       }

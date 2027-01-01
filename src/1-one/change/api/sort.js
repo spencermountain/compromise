@@ -68,7 +68,8 @@ const reverse = function () {
 const unique = function () {
   const already = new Set()
   const res = this.filter(m => {
-    const txt = m.text('machine')
+    // without the punctuation around it - 'Dogs!' is the same as 'dogs'
+    const txt = m.json({ machine: true, text: false, terms: false })[0].machine
     if (already.has(txt)) {
       return false
     }

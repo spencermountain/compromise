@@ -116,7 +116,7 @@ class WrapDoc {
   unique() {
     const seen = new Set()
     return this.filter(m => {
-      const txt = m.text('machine')
+      const txt = m.json({ machine: true, text: false, terms: false })[0].machine
       const isNew = !seen.has(txt)
       seen.add(txt)
       return isNew

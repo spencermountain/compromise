@@ -592,7 +592,8 @@ const rules = [
   // [two thirds] of it → Fraction
   // (a singular one is an ordinal: the twenty first of may)
   // [100th] of it → Fraction
-  ['[(#Numeric && #Ord)] of .', Frac],
+  // (but not a date: the 3rd of May, the 1st of every month)
+  ['[(#Numeric && #Ord)] of . .?', Frac, { n: 'of (the|this|that|each|every|last|next)? (#Month|month)' }],
   // [a twenty fifth] of it → Fraction
   // (but not: the one hundred third of them)
   ['the? [(a|one) #Card?+ #Ord] of', Frac, { n: 'the one #Mult+ (#Val && !#Mult)' }],

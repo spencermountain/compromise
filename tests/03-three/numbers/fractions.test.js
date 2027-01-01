@@ -207,6 +207,25 @@ test('compound ordinal before of is not a fraction', function (t) {
   t.end()
 })
 
+test('day of the month is not a fraction', function (t) {
+  const arr = [
+    ['the 3rd of May', 'the third of May'],
+    ['on the 21st of June', 'on the twenty first of June'],
+    ['the 1st of the month', 'the first of the month'],
+    ['the 15th of each month', 'the fifteenth of each month'],
+  ]
+  arr.forEach(([str, text]) => {
+    const doc = nlp(str)
+    t.equal(doc.fractions().found, false, here + str)
+    doc.numbers().toText()
+    t.equal(doc.text(), text, here + str + ' toText')
+  })
+  // these still are
+  t.equal(nlp('100th of a month').fractions().get()[0].denominator, 100, here + '100th of a month')
+  t.equal(nlp('10th of it').fractions().get()[0].denominator, 10, here + '10th of it')
+  t.end()
+})
+
 test('ordinal at the end of a bigger number is not a fraction', function (t) {
   const arr = [
     ['she was the twenty-one millionth', 21000000],

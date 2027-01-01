@@ -4,7 +4,8 @@ const moveToPM = function (obj) {
   const start = obj.start
   const end = obj.end
   if (start.d.isAfter(end.d)) {
-    if (end.d.hour() < 10) {
+    // midnight stays midnight - rollMidnight moves it to the next day
+    if (end.d.hour() > 0 && end.d.hour() < 10) {
       end.d = end.d.ampm('pm')
     }
   }

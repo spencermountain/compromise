@@ -65,9 +65,10 @@ class Unit {
       } else {
         this.d = this.d.time(str)
       }
-      // wiggle the best am/pm
+      // wiggle the best am/pm - but not for unambiguous 24-hour times
       const amPM = /[ap]m/.test(str)
-      if (!amPM) {
+      const is24Hour = /^(0[0-9]|1[3-9]|2[0-3]):/.test(str) || Number(str) > 12
+      if (!amPM && !is24Hour) {
         const tooEarly = this.d.time('6:00am')
         if (this.d.isBefore(tooEarly)) {
           this.d = this.d.ampm('pm')

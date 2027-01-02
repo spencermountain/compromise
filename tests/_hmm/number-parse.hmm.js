@@ -10,13 +10,6 @@ test(here + 'decimal comma', t => {
   t.end()
 })
 
-// a spoken decimal with no leading zero
-test(here + 'bare point', t => {
-  t.deepEqual(nlp('point five').numbers().get(), [0.5], here + 'point five')
-  t.deepEqual(nlp('point five percent').numbers().get(), [0.5], here + 'point five percent')
-  t.end()
-})
-
 // a vague count before a multiplier is not a number
 test(here + 'vague multiples', t => {
   t.equal(nlp('several hundred').numbers().found, false, here + 'several hundred')

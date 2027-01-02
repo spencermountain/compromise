@@ -75,7 +75,7 @@ const parseExplicit = function (doc, context) {
   }
 
   // '5th of next month'
-  m = doc.match('^the? [<date>#Value+]? of? [<rel>(this|next|last|current)] month')
+  m = doc.match('^on? the? [<date>#Value+]? of? [<rel>(this|next|last|current)] month')
   if (m.found) {
     let month = context.today.month()
     let year = context.today.year()
@@ -101,6 +101,9 @@ const parseExplicit = function (doc, context) {
     const unit = new CalendarDate(obj, null, context)
     if (unit.d.isValid() === true) {
       return unit
+    }
+    if (obj.date !== undefined) {
+      return null
     }
   }
 
@@ -167,20 +170,23 @@ const parseExplicit = function (doc, context) {
     return null
   }
   // support date-only 'the 21st'
-  m = doc.match('the [<date>#Value]')
+  m = doc.match('the [<date>#Value]$')
   if (m.found) {
-    const obj = {
-      month: context.today.month(),
-      date: m.groups('date').text('reduced'),
-      year: context.today.year(),
-    }
-    const unit = new CalendarDate(obj, null, context)
-    if (unit.d.isValid() === true) {
-      // assume it's forward
-      if (unit.d.isBefore(context.today)) {
-        unit.d = unit.d.add(1, 'month')
+    const today = context.today.startOf('day')
+    const date = m.groups('date').text('reduced')
+    let month = today.month()
+    let year = today.year()
+    // shorter months can lack the 29th, 30th or 31st - advance to the next month that has it
+    for (let i = 0; i < 3; i += 1) {
+      const unit = new CalendarDate({ month, date, year }, null, context)
+      if (unit.d.isValid() === true && !unit.d.isBefore(today)) {
+        return unit
       }
-      return unit
+      month += 1
+      if (month > 11) {
+        month = 0
+        year += 1
+      }
     }
     return null
   }

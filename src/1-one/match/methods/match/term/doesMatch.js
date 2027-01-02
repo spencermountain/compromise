@@ -6,10 +6,6 @@ import { hasFastOr } from '../../_fastOr.js'
 let wrapMatch = function () { }
 /** ignore optional/greedy logic, straight-up term match*/
 const doesMatch = function (term, reg, index, length) {
-  // support '.'
-  if (reg.anything === true) {
-    return true
-  }
   // support '^' (in parentheses)
   if (reg.start === true && index !== 0) {
     return false
@@ -17,6 +13,10 @@ const doesMatch = function (term, reg, index, length) {
   // support '$' (in parentheses)
   if (reg.end === true && index !== length - 1) {
     return false
+  }
+  // support '.'
+  if (reg.anything === true) {
+    return true
   }
   // match an id
   if (reg.id !== undefined && reg.id === term.id) {

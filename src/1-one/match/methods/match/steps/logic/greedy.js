@@ -36,21 +36,20 @@ const getGreedy = function (state, endReg) {
   return state.t
 }
 
-const greedyTo = function (state, nextReg) {
-  let t = state.t
-  //if there's no next one, just go off the end!
-  if (!nextReg) {
-    return state.terms.length
-  }
-  //otherwise, we're looking for the next one
+const greedyTo = function (state, t) {
+  const rest = state.regs.slice(state.r + 1)
+  // the next one could be missing, if it's optional - '.+ foo? bar'
+  const need = rest.findIndex(reg => reg.optional !== true)
+  const nextRegs = need === -1 ? rest : rest.slice(0, need + 1)
   for (; t < state.terms.length; t += 1) {
-    if (matchAt(state, nextReg, t) === true) {
+    if (nextRegs.some(reg => matchAt(state, reg, t) === true)) {
       // console.log(`greedyTo ${state.terms[t].normal}`)
       return t
     }
   }
-  //guess it doesn't exist, then.
-  return null
+  //if we don't need a next one, just go off the end!
+  //otherwise, guess it doesn't exist, then.
+  return need === -1 ? state.terms.length : null
 }
 
 const isEndGreedy = function (reg, state) {

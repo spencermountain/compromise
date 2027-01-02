@@ -28,3 +28,21 @@ test('people: keep a hyphenated surname after a middle name', function (t) {
   t.equal(nlp('The Johnson-era homes.').match('era').has('#Person'), false, 'lower-case second half')
   t.end()
 })
+
+test('people: surnames with more than two parts', function (t) {
+  const arr = [
+    ['Jacob Rees-Mogg-Brown spoke.', 'Jacob Rees-Mogg-Brown', 'rees-mogg-brown'],
+    ['Mary Smith-Jones-Brown left.', 'Mary Smith-Jones-Brown', 'smith-jones-brown'],
+    ['Jane Smith-Jones-Finch left.', 'Jane Smith-Jones-Finch', 'smith-jones-finch'],
+    ['Mary Smith-Mogg-Brown-Jones left.', 'Mary Smith-Mogg-Brown-Jones', 'smith-mogg-brown-jones'],
+  ]
+  arr.forEach(([str, name, last]) => {
+    const people = nlp(str).people()
+    t.equal(people.text(), name, str)
+    t.deepEqual(people.json().map(p => p.person.lastName), [last], 'lastName - ' + str)
+  })
+  const str = 'Jacob William Rees-Mogg-Brown spoke.'
+  t.equal(nlp(str).people().text(), 'Jacob William Rees-Mogg-Brown', str)
+  t.equal(nlp('The Rees-Mogg-led talks.').match('led').has('#Person'), false, 'lower-case third part')
+  t.end()
+})

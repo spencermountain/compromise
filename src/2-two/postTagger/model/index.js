@@ -707,8 +707,8 @@ const rules = [
   ['#Pers [#Prop #Prop]', Pers, { n: '#Poss', s: true }],
   // John [Foo] → LastName - but not John's [Honda], or Herman [USA]
   ['(#First && !#Poss) #Acronym? [(#Prop && !#Acronym)]', Last],
-  // John William Rees-[Mogg] → LastName
-  ['(#Last && @hasHyphen) [(#Prop && #Hyphenated)]', Last, { s: true }],
+  // John William Rees-[Mogg], Mary Rees-[Mogg-Brown] → LastName
+  ['(#Last && @hasHyphen) [(#Prop && #Hyphenated && @hasHyphen)? (#Prop && #Hyphenated && @hasHyphen)? (#Prop && #Hyphenated)]', Last, { s: true }],
   // Joe K. Sombrero → Person
   ['#First #Acronym #NN', Pers, { s: true }],
   // Anthony [de] Marco → LastName

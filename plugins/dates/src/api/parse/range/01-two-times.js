@@ -1,8 +1,12 @@
 import parseDate from '../one/index.js'
 
-const moveToPM = function (obj) {
+const moveToPM = function (obj, endTime) {
   const start = obj.start
   const end = obj.end
+  // A zero-padded morning time after a PM start can cross midnight.
+  if (start.d.hour() > 12 && /^0[1-9]:/.test(endTime)) {
+    return obj
+  }
   if (start.d.isAfter(end.d)) {
     // midnight stays midnight - rollMidnight moves it to the next day
     if (end.d.hour() > 0 && end.d.hour() < 10) {
@@ -38,7 +42,7 @@ export default [
           unit: 'time',
         }
         if (/(am|pm)/.test(to.text()) === false) {
-          obj = moveToPM(obj)
+          obj = moveToPM(obj, to.text())
         }
         obj = rollMidnight(obj)
         return obj
@@ -66,7 +70,7 @@ export default [
           unit: 'time',
         }
         if (/(am|pm)/.test(b.text()) === false) {
-          obj = moveToPM(obj)
+          obj = moveToPM(obj, b.text())
         }
         obj = rollMidnight(obj)
         return obj
@@ -95,7 +99,7 @@ export default [
           unit: 'time',
         }
         if (/(am|pm)/.test(to.text()) === false) {
-          obj = moveToPM(obj)
+          obj = moveToPM(obj, to.text())
         }
         obj = rollMidnight(obj)
         return obj

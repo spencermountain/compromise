@@ -1,3 +1,5 @@
+const given = /^(Male|Female|First)Name$/
+
 const parse = function (m) {
   const res = {}
   res.firstName = m.match('#First+')
@@ -6,17 +8,16 @@ const parse = function (m) {
   if (res.lastName.has('@hasHyphen')) {
     res.lastName = res.lastName.union(m.match('(#Last && @hasHyphen) #Hyphenated'))
   }
+  // John [William] Smith - a middle name has this tag, too
+  if (!res.lastName.has('(abu|abdul|ben)')) {
+    const middle = res.lastName.terms().slice(0, -1).not('@hasHyphen')
+    res.lastName = res.lastName.not(middle.filter(t => given.test(m.model.one.lexicon[t.text('normal')])))
+  }
   res.honorific = m.match('#Hon+')
 
-  const last = res.lastName
-  const first = res.firstName
-  if (!first.found || !last.found) {
-    // let p = m.clone()
-    // assume 'Mr Springer', or 'Vice President Springer' is a last-name
-    if (!first.found && !last.found && m.has('^#Hon #Hon? .$')) {
-      res.lastName = m.match('.$')
-      return res
-    }
+  // assume 'Mr Springer', or 'Vice President Springer' is a last-name
+  if (!res.firstName.found && !res.lastName.found && m.has('^#Hon #Hon? .$')) {
+    res.lastName = m.match('.$')
   }
   return res
 }

@@ -2,17 +2,28 @@ import debug from './debug.js'
 import wrap from './wrap.js'
 import hash from '../methods/hash.js'
 import toSpec from './_spec.js'
-import { rawText } from './_text.js'
+import { rawText, textFromTerms } from './_text.js'
+import fmts from './_fmts.js'
 import isObject from '../../../API/_is.js'
 
 // sort by frequency
-const topk = function (arr) {
+const topk = function (view) {
   const counts = new Map()
-  arr.forEach(word => {
-    counts.set(word, (counts.get(word) ?? 0) + 1)
+  view.json({ normal: true }).forEach(({ normal }, i) => {
+    // 'dogs', 'dogs.' and 'dogs!' are the same word
+    const key = textFromTerms(view.docs[i], fmts.normal, false) || normal
+    const found = counts.get(key)
+    if (!found) {
+      counts.set(key, { normal, count: 1 })
+      return
+    }
+    found.count += 1
+    // show the one without punctuation, if there is one
+    if (normal.length < found.normal.length) {
+      found.normal = normal
+    }
   })
-  const res = Array.from(counts, ([normal, count]) => ({ normal, count }))
-  return res.sort((a, b) => b.count - a.count)
+  return Array.from(counts.values()).sort((a, b) => b.count - a.count)
 }
 
 // named output formats
@@ -33,7 +44,7 @@ const outputs = {
   },
   array: view => view.docs.map(rawText).filter(str => str),
   // return terms sorted by frequency
-  freq: view => topk(view.json({ normal: true }).map(o => o.normal)),
+  freq: view => topk(view),
   // some handy ad-hoc outputs
   terms: view => view.docs.flatMap(terms => terms.map(t => t.text).filter(Boolean)),
   tags: view => {

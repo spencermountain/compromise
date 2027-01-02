@@ -7,8 +7,6 @@ const defaults = {
   terms: true,
 }
 
-const opts = { case: 'none', unicode: 'some', form: 'machine', punctuation: 'some' }
-
 // text in this format, keeping punctuation
 const punct = (terms, fmt) => textFromTerms(terms, { ...fmt, keepPunct: true }, false)
 
@@ -17,19 +15,20 @@ const fns = {
   normal: terms => punct(terms, fmts.normal),
   implicit: terms => punct(terms, fmts.implicit),
 
-  machine: terms => textFromTerms(terms, opts, false),
-  root: terms => textFromTerms(terms, { ...opts, form: 'root' }, false),
+  machine: terms => textFromTerms(terms, fmts.machine, false),
+  root: terms => textFromTerms(terms, fmts.root, false),
 
   hash: terms => hash(punct(terms)),
 
   offset: terms => {
     const len = fns.text(terms).length
     // the text keeps leading punctuation but trims whitespace, so start where the text starts
-    const raw = terms[0].pre + terms[0].text
-    const lead = terms[0].pre.length - (raw.length - raw.trimStart().length)
+    // this can be in a later term - the 'not' of "isn't cool" has no text of its own
+    const raw = terms.map(t => t.pre + t.text + t.post).join('')
+    const space = raw.length - raw.trimStart().length
     return {
       index: terms[0].offset.index,
-      start: terms[0].offset.start - lead,
+      start: terms[0].offset.start - terms[0].pre.length + space,
       length: len,
     }
   },

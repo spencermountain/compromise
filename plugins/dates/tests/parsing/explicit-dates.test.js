@@ -472,3 +472,30 @@ test(here + 'spelled-out compound ordinals before of — today=2026-01-01, timez
   rows.forEach(row => checkDate(t, nlp, context, row))
   t.end()
 })
+
+test(here + 'date-only ordinals roll over shorter months and keep today', t => {
+  const getStart = (str, today, timezone = 'Etc/UTC') => {
+    const res = nlp(str).dates({ today, timezone }).get()[0]
+    return res ? res.start : null
+  }
+  t.equal(getStart('due on the 31st', '2026-04-15'), '2026-05-31T00:00:00.000Z', '31st from april advances to may 31')
+  t.equal(getStart('due on the 31st', '2026-02-10'), '2026-03-31T00:00:00.000Z', '31st from february advances to march 31')
+  t.equal(getStart('due on the 30th', '2026-02-10'), '2026-03-30T00:00:00.000Z', '30th from february advances to march 30')
+  t.equal(getStart('due on the 29th', '2026-02-10'), '2026-03-29T00:00:00.000Z', '29th from non-leap february advances to march 29')
+  t.equal(getStart('due on the 30th', '2026-01-31'), '2026-03-30T00:00:00.000Z', '30th after jan 31 skips february')
+  t.equal(getStart('due on the 29th', '2026-01-30'), '2026-03-29T00:00:00.000Z', '29th after jan 30 skips non-leap february')
+  t.equal(getStart('due on the 29th', '2028-01-30'), '2028-02-29T00:00:00.000Z', '29th after jan 30 lands on leap-year feb 29')
+  t.equal(getStart('due on the 30th', '2026-12-31'), '2027-01-30T00:00:00.000Z', '30th after dec 31 wraps year')
+  t.equal(getStart('due on the 10th', '2026-09-10T10:00:00'), '2026-09-10T00:00:00.000Z', 'same day with time stays on today')
+  t.equal(getStart('due on the 31st', '2026-03-31T10:00:00'), '2026-03-31T00:00:00.000Z', '31st with time stays on today')
+  t.equal(getStart('due on the 10th at 3pm', '2026-09-10T10:00:00'), '2026-09-10T15:00:00.000Z', 'same day with explicit time stays on today')
+  t.equal(getStart('due on the 32nd', '2026-04-15'), null, 'impossible 32nd still returns null')
+  t.equal(getStart('on the 31st of next month', '2026-03-15'), null, 'non-existent 31st of next month returns null')
+  t.equal(getStart('on the 31st of last month', '2026-03-15'), null, 'non-existent 31st of last month returns null')
+  t.equal(getStart('on the 30th of this month', '2026-02-15'), null, 'non-existent 30th of this month returns null')
+  t.equal(getStart('by the 31st of next month', '2026-03-15'), null, 'by + non-existent 31st of next month returns null')
+  t.equal(getStart('until the 31st of next month', '2026-03-15'), null, 'until + non-existent 31st of next month returns null')
+  t.equal(getStart('due on the 31st of next month', '2026-03-15'), null, 'due on + non-existent 31st of next month returns null')
+  t.equal(getStart('due on the 15th of next month', '2026-03-15'), '2026-04-15T00:00:00.000Z', 'due on + valid day of next month resolves next month')
+  t.end()
+})

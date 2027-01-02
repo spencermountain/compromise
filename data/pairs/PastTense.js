@@ -2498,6 +2498,17 @@ export default [
   ['wronged', 'wrong'],
   ['yakked', 'yak'],
   ['zeroed', 'zero'],
+  ['overate', 'overeat'],
+  ['overfed', 'overfeed'],
+  ['underfed', 'underfeed'],
+  ['breastfed', 'breastfeed'],
+  ['outspent', 'outspend'],
+  ['misspent', 'misspend'],
+  ['inlaid', 'inlay'],
+  ['resat', 'resit'],
+  ['housesat', 'housesit'],
+  ['begot', 'beget'],
+  ['gainsaid', 'gainsay'],
 
   // ['', ''],
 ]

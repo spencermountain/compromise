@@ -14,13 +14,31 @@ import getSubject from './parse/getSubject.js'
 import getGrammar from './parse/grammar/index.js'
 import toNegative from './conjugate/toNegative.js'
 import { inflect, infinitive } from './conjugate/inflect.js'
-import { doTense } from './lib.js'
+import { doTense, retag, wasWere } from './lib.js'
 import { Inf, Aux, Neg } from '../../../2-two/preTagger/tagSet/_lib.js'
 import { Imperative, SimplePres } from './parse/grammar/forms.js'
+
+// did not [use to] walk
+const useTo = '(use && #Aux) to'
+
+// 'did not use to walk' -> 'did not walk'
+const dropUseTo = function (vb) {
+  // 'did not use to be' -> 'was not'
+  if (vb.has(useTo + ' be')) {
+    vb.replace('did', wasWere(vb, parseVerb(vb)))
+    vb.remove(useTo + ' be')
+    return retag(vb)
+  }
+  return vb.remove(useTo)
+}
 
 // convert each verb to a target form, leaving bare infinitives alone
 const convert = (target, fn) => function (n) {
   return coordinate(this.getNth(n), target, vb => {
+    // 'use to' only has a past-tense
+    if (target !== 'past' && vb.has(useTo)) {
+      dropUseTo(vb)
+    }
     const parsed = parseVerb(vb)
     const info = getGrammar(vb, parsed)
     if (info.isInfinitive) {
@@ -101,6 +119,11 @@ const api = function (View) {
         }
         // The 'not' in 'not only' is tagged as an adverb.
         vb.match('not').tag(Neg)
+        // 'did not use to walk' -> 'used to walk'
+        if (vb.has(useTo)) {
+          vb.replace('use', 'used', keep)
+          return vb.remove('(did|#Neg)')
+        }
         // 'does not walk' -> 'walks'
         const parsed = parseVerb(vb)
         const tense = doTense(parsed)

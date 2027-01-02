@@ -14,6 +14,10 @@ test(here + 'time ranges and dayparts — today=2026-09-10T10:00:00, timezone=Et
     ['tomorrow from 11am to 1pm', '2026-09-11T11:00:00', '2026-09-11T13:00:00'],
     ['tomorrow from 09:30 to 17:45', '2026-09-11T09:30:00', '2026-09-11T17:45:00'],
     ['tonight from 11pm to 1am', '2026-09-10T23:00:00', '2026-09-11T01:00:00'],
+    // unambiguous times must not flip am/pm (#1487)
+    ['today 8pm to midnight', '2026-09-10T20:00:00', '2026-09-11T00:00:00'],
+    ['today 22:00 to 23:00', '2026-09-10T22:00:00', '2026-09-10T23:00:00'],
+    ['today from 00:30 to 01:30', '2026-09-10T00:30:00', '2026-09-10T01:30:00'],
   ]
   rows.forEach(row => checkDate(t, nlp, context, row))
   t.end()

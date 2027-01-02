@@ -1,3 +1,4 @@
+import { Aux } from '../../../../2-two/preTagger/tagSet/_lib.js'
 import { doDoes, getTense } from '../lib.js'
 import { keepWord as keep } from '../../../_lib.js'
 import { Imperative, WantInf, SimplePres, SimplePast, AuxPast, PassivePast, InfForm } from '../parse/grammar/forms.js'
@@ -99,7 +100,7 @@ const forms = {
     // used to walk -> did not use to walk
     if (vb.has('used')) {
       vb.replace('used', 'use', keep)
-      vb.match('to').tag('Conjunction')
+      vb.match('use').tag(Aux)
       vb.prepend('did not')
       return vb
     }

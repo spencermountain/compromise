@@ -935,6 +935,8 @@ const rules = [
   ['[(be|been)] (#Adv|not)+? #Ger', Aux],
   // [used to] walk → Auxiliary
   ['[used to] #Pres', Aux],
+  // did not [use to] walk → Auxiliary - but not 'what did they use to build it'
+  ['did not #Adv? [use (to && !@hasHyphen)] #Pres', Aux],
   // was [going to] walk → Auxiliary
   ['#Cop (#Adv|not)+? [going to] #Adv+? #Pres', Aux],
   // going to [be] watched → Auxiliary

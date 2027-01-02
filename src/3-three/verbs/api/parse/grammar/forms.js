@@ -171,6 +171,8 @@ const verbForms = {
     ['^did #Inf #Particle? #Ger?$', 'Ps'],
     // used to walk
     ['^used to #Inf$', 'Pc'],
+    // did not use to walk
+    ['^did use to #Inf$', 'Pc'],
   ],
   [AuxPres]: [
     // we do walk, we do give up walking

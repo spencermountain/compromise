@@ -32,7 +32,7 @@ test('keep cache', function (t) {
 
   // reverse
   cache = doc.reverse()._cache || []
-  t.ok(cache[0] && cache[0].has('one'), here + 'reverse')
+  t.ok(cache[0] && cache[0].has('seven'), here + 'reverse')
 
   // sort
   // cache = doc.sort('alpha')._cache || []

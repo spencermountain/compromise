@@ -16,6 +16,18 @@ test('people-parse:', function (t) {
     ['captain john D Springer', 'john', 'springer', 'captain'],
     ['his majesty kevin adams', 'kevin', 'adams', 'his majesty'],
     ['queen elizabeth', 'elizabeth', '', 'queen'],
+    // a middle name is not part of the last name
+    ['John William Smith', 'john', 'smith', ''],
+    ['Mr. John William Smith', 'john', 'smith', 'mr'],
+    ['Mary Jane K. Smith', 'mary', 'smith', ''],
+    ['John William James Smith', 'john', 'smith', ''],
+    ['Mary Jane', 'mary', 'jane', ''],
+    // double surnames
+    ['Gabriel García Márquez', 'gabriel', 'garcia marquez', ''],
+    ['Mary James-Smith', 'mary', 'james smith', ''],
+    ['Muhammad Abu Ali', 'muhammad', 'abu ali', ''],
+    ['Mohammed Abu Ali Khan', 'mohammed', 'abu ali khan', ''],
+    ['Mohammed Abdul Ali', 'mohammed', 'abdul ali', ''],
     // [','',''],
   ]
   arr.forEach(a => {

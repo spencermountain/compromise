@@ -23,7 +23,7 @@ test('people: keep a hyphenated surname after a middle name', function (t) {
     t.equal(nlp(str).people().text(), name, str)
   })
   const json = nlp('Jacob William Rees-Mogg spoke.').people().json()
-  t.equal(json[0].person.lastName, 'william rees-mogg', 'both parts in lastName')
+  t.equal(json[0].person.lastName, 'rees-mogg', 'both parts in lastName')
   t.equal(nlp('Smith-Paris spoke.').places().text(), 'Paris', 'second half stays a place')
   t.equal(nlp('The Johnson-era homes.').match('era').has('#Person'), false, 'lower-case second half')
   t.end()

@@ -39,3 +39,17 @@ test(here + 'overnight time-ranges cross midnight', (t) => {
   t.equal(getEnd('11pm to 2am january 5th'), '2027-01-06T02:00:00.000-05:00', 'explicit-am end')
   t.end()
 })
+
+test(here + 'hours before a month and day', t => {
+  const context = { today: '2026-09-10T10:00:00', timezone: 'Etc/UTC' }
+  const rows = [
+    ['3-4 on march 2nd, 2025', '2025-03-02T15:00:00', '2025-03-02T16:00:00'],
+    ['3 to 4 on march 2nd, 2025', '2025-03-02T15:00:00', '2025-03-02T16:00:00'],
+    ['10am-3pm July 5 2025', '2025-07-05T10:00:00', '2025-07-05T15:00:00'],
+    // the day is not an hour
+    ['9-5 July 4', '2027-07-04T09:00:00', '2027-07-04T17:00:00'],
+    ['9 to 5 on July 4, 2025', '2025-07-04T09:00:00', '2025-07-04T17:00:00'],
+  ]
+  rows.forEach(row => checkDate(t, nlp, context, row))
+  t.end()
+})

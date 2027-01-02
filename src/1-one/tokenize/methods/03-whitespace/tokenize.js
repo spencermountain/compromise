@@ -40,7 +40,9 @@ const normalizePunctuation = function (str, model) {
 
   // punctuation-only words, like '<3'
   if (Object.hasOwn(emoticons, trimmed)) {
-    return { str: trimmed, pre, post: ' ' } //not great
+    // keep the whitespace around it
+    [pre, post] = str.split(trimmed)
+    return { str: trimmed, pre, post }
   }
 
   // Locate the first retained code point without shifting the array.

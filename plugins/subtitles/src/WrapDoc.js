@@ -85,11 +85,17 @@ class WrapDoc {
     const view = this.views[0]
     return view.get === view.eq ? this.eq(n) : forward(this, 'get', [n])
   }
-  first() {
-    return this.eq(0)
+  first(n = 1) {
+    if (!(n >= 1)) {
+      return this.none()
+    }
+    return this.slice(0, n)
   }
-  last() {
-    return this.eq(this.length - 1)
+  last(n = 1) {
+    if (!(n >= 1)) {
+      return this.none()
+    }
+    return this.slice(-n)
   }
   slice(start, end) {
     const keep = new Set([...Array(this.length).keys()].slice(start, end))

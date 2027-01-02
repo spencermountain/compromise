@@ -63,6 +63,8 @@ const rules = [
   ['being #Adv+? [%Adj|Past%] (and|or) #Adv+? (#Past|#VBN)', Past],
   // dogs, [including] the poodle → Preposition
   ['(#NN && @hasComma) [including] all? #Det? #Card+? #Adv+? #Adj+? #NN', Prep],
+  // [Alert] users when errors occur. A following main predicate would leave 'alert' adjectival.
+  ['^[(%Adj|Present% && #Adj)] #NN (when|if) #Det? #NN (#Pres|#Past|#Inf)$', Imp, { hook: '%Adj|Present%' }],
   // can you [walk], please? → Imperative
   ['^(can|could|will|would) you (#Adv|not)+? [(#Inf && @hasComma)] please$', Imp],
   // can you [walk] the dog, please? → Imperative

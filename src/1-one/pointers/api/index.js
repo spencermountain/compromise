@@ -43,12 +43,9 @@ methods.complement = function () {
 
 // remove overlaps
 methods.settle = function () {
-  let ptrs = this.fullPointer
-  ptrs.forEach(ptr => {
-    ptrs = getUnion(ptrs, [ptr])
-  })
-  ptrs = addIds(ptrs, this.document)
-  return this.update(ptrs)
+  // a union with ourselves merges every overlap at once
+  const ptrs = this.fullPointer
+  return this.update(addIds(getUnion(ptrs, ptrs), this.document))
 }
 
 const addAPI = function (View) {

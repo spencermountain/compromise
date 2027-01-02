@@ -156,9 +156,37 @@ export default [
     desc: 'between friday and sunday',
     parse: (m, context) => {
       const startM = m.groups('start')
-      const start = parseDate(startM, context)
+      let start = parseDate(startM, context)
       const endM = m.groups('end')
       let end = parseDate(endM, context)
+      // 'between march 1 and march 5, 2024' - the year applies to both dates
+      const year = endM.match('#Year$')
+      if (
+        startM.has('#Month') &&
+        !startM.has('#Year') &&
+        !startM.has('(this|last|next|previous) #Month') &&
+        year.found &&
+        (
+          endM.has('^#Month #Value #Year$') ||
+          endM.has('^#Value of? #Month #Year$') ||
+          endM.has('^#Value #Year$')
+        )
+      ) {
+        const y = Number(year.text('reduced'))
+        const withYear = startM.clone().append(String(y))
+        let inherited = parseDate(withYear, context)
+        if (endM.has('^#Value #Year$')) {
+          const month = startM.match('#Month').text('reduced')
+          end = parseDate(endM.eq(0).clone().prepend(month).append(String(y)), context)
+        }
+        if (inherited && end && inherited.d.month() > end.d.month()) {
+          // 'between december 30 and january 2, 2025'
+          inherited = parseDate(startM.clone().append(String(y - 1)), context)
+        }
+        if (inherited) {
+          start = inherited
+        }
+      }
       // 'between june 2nd and 5th' - inherit the month
       if (start && !end && endM.has('^#Value$') && startM.has('#Month')) {
         end = start.clone()
@@ -260,7 +288,8 @@ export default [
   },
   {
     // one month, one year, second form - '5 to 7 of january 1998'
-    match: '#Value (to|until|upto|through|thru) the? #Value of? #Month #Date+?',
+    // not the year, in '1980 to 5 may 1999'
+    match: '(#Value && !#Year) (to|until|upto|through|thru) the? #Value of? #Month #Date+?',
     desc: '5 to 7 of january 1998',
     parse: (m, context) => {
       // sub-matches, not groups - 'the tenth' may have shifted group pointers
@@ -280,7 +309,8 @@ export default [
 
   {
     // one month, no year - 'january 5 to 7'
-    match: '[<from>#Month #Value] (to|until|upto|through|thru) [<to>#Value]',
+    // not 'january 1998 to 7 june 1999'
+    match: '[<from>#Month (#Value && !#Year)] (to|until|upto|through|thru) [<to>#Value]',
     desc: 'january 5 to 7',
     parse: (m, context) => {
       let from = m.groups('from')

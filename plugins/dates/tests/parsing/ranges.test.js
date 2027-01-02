@@ -25,11 +25,11 @@ test(here + 'start dates — ' + JSON.stringify({ today: [2016, may, 11], timezo
     ['by end of day', [2016, may, 11]],
     // ['after next week', [2016, may, 20]],
     ['june 5th to august 19th', [2016, june, 5]],
-    ['between june 5th and august 19th 2017', [2016, june, 5]],
+    ['between june 5th and august 19th 2017', [2017, june, 5]],
     ['by next week', [2016, may, 11]],
     ['before next week', [2016, may, 11]],
     // ['after next week', [2016, may, 20]],
-    ['between june 5th and august 19th 2017', [2016, june, 5]], //....
+    ['between june 5th and august 19th 2017', [2017, june, 5]], //....
   ]
   checkStarts(t, context, rows)
   t.end()
@@ -132,7 +132,7 @@ test(here + 'equivalent ranges — ' + JSON.stringify({ today: [2016, 7, 13], ti
     ['june 5 to 7, 1999', 'Jun 5-7, 1999'],
     ['june 5th to 7, 1999', 'Jun 5-7, 1999'],
     // ['5th to 7 june, 1999', 'Jun 5-7, 1999'],
-    // ['5 to 7 august 1999', 'Aug 5-7, 1999'],
+    ['5 to 7 august 1999', 'Aug 5-7, 1999'],
     // ['15 to 20 of august 1999', 'Aug 15-20, 1999'],
     ['28th of September to 5th of October 2008', 'Sep 28 - Oct 5, 2008'],
     ['1st of March to 15th of March 1999', 'Mar 1-15, 1999'],
@@ -281,6 +281,30 @@ test(here + 'explicit date ranges — today=2026-09-10T10:00:00, timezone=Etc/UT
     ['Monday to Friday next week', '2026-09-14', '2026-09-18'],
     ['September through November 2026', '2026-09-01', '2026-11-30'],
     ['December 2026 through February 2027', '2026-12-01', '2027-02-28'],
+  ]
+  rows.forEach(row => checkDate(t, nlp, context, row))
+  t.end()
+})
+
+test(here + 'day-first ranges with a year', t => {
+  const context = { today: '2026-09-10T10:00:00', timezone: 'Etc/UTC' }
+  const rows = [
+    // the days are not clock hours
+    ['10-15 July 2025', '2025-07-10T00:00:00', '2025-07-15T23:59:59'],
+    ['10–15 July 2025', '2025-07-10', '2025-07-15'],
+    ['10-15 July, 2025', '2025-07-10', '2025-07-15'],
+    ['1-2 May 1856', '1856-05-01T00:00:00', '1856-05-02T23:59:59'],
+    ['23-28 Mar 1951', '1951-03-23', '1951-03-28'],
+    ['10th-15th July 2025', '2025-07-10', '2025-07-15'],
+    ['5 to 9 January 2024', '2024-01-05', '2024-01-09'],
+    ['from 5 to 9 January 2024', '2024-01-05', '2024-01-09'],
+    ['22-23 Feb 2016 at 7pm', '2016-02-22T19:00:00', '2016-02-23'],
+    // a year on both dates
+    ['7 March 2025 to 9 March 2025', '2025-03-07', '2025-03-09'],
+    ['15 August 1769 – 5 May 1821', '1769-08-15', '1821-05-05'],
+    ['from 1st July 1993 until 30th June 1994', '1993-07-01', '1994-06-30'],
+    ['August 1769 to 5 May 1821', '1769-08-01', '1821-05-05'],
+    ['1934 – 2 December 2011', '1934-01-01', '2011-12-02'],
   ]
   rows.forEach(row => checkDate(t, nlp, context, row))
   t.end()

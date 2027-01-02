@@ -1,15 +1,15 @@
 import parseDate from '../one/index.js'
-import { is24Hour } from '../one/_lib.js'
 
-const moveToPM = function (obj, str) {
-  // 'midnight' and '00:30' are not pm, nor is '03:00' after a start like '22:00'
-  if (/am|pm|midnight/.test(str) || (is24Hour(str) && (obj.end.d.hour() === 0 || obj.start.d.hour() > 12))) {
-    return obj
-  }
+const moveToPM = function (obj, endTime) {
   const start = obj.start
   const end = obj.end
+  // A zero-padded morning time after a PM start can cross midnight.
+  if (start.d.hour() > 12 && /^0[1-9]:/.test(endTime)) {
+    return obj
+  }
   if (start.d.isAfter(end.d)) {
-    if (end.d.hour() < 10) {
+    // midnight stays midnight - rollMidnight moves it to the next day
+    if (end.d.hour() > 0 && end.d.hour() < 10) {
       end.d = end.d.ampm('pm')
     }
   }
@@ -41,7 +41,9 @@ export default [
           end: end,
           unit: 'time',
         }
-        obj = moveToPM(obj, to.text())
+        if (/(am|pm)/.test(to.text()) === false) {
+          obj = moveToPM(obj, to.text())
+        }
         obj = rollMidnight(obj)
         return obj
       }
@@ -67,7 +69,9 @@ export default [
           end: end,
           unit: 'time',
         }
-        obj = moveToPM(obj, b.text())
+        if (/(am|pm)/.test(b.text()) === false) {
+          obj = moveToPM(obj, b.text())
+        }
         obj = rollMidnight(obj)
         return obj
       }
@@ -94,7 +98,9 @@ export default [
           end: end,
           unit: 'time',
         }
-        obj = moveToPM(obj, to.text())
+        if (/(am|pm)/.test(to.text()) === false) {
+          obj = moveToPM(obj, to.text())
+        }
         obj = rollMidnight(obj)
         return obj
       }

@@ -1,5 +1,5 @@
 import spacetime from 'spacetime'
-import { knownTimes, is24Hour } from '../_lib.js'
+import { knownTimes } from '../_lib.js'
 
 class Unit {
   constructor(input, unit, context, setTime) {
@@ -65,9 +65,10 @@ class Unit {
       } else {
         this.d = this.d.time(str)
       }
-      // wiggle the best am/pm
-      const amPM = /[ap]m/.test(str) || is24Hour(str)
-      if (!amPM) {
+      // wiggle the best am/pm - but not for unambiguous 24-hour times
+      const amPM = /[ap]m/.test(str)
+      const is24Hour = /^(0[0-9]|1[3-9]|2[0-3]):/.test(str) || Number(str) > 12
+      if (!amPM && !is24Hour) {
         const tooEarly = this.d.time('6:00am')
         if (this.d.isBefore(tooEarly)) {
           this.d = this.d.ampm('pm')

@@ -58,10 +58,11 @@ const sort = function (input) {
 /** reverse the order of the matches, but not the words or index */
 const reverse = function () {
   const ptrs = [].concat(rawPointer(this)).reverse()
+  const result = this.update(ptrs)
   if (this._cache) {
-    this._cache = this._cache.reverse()
+    result._cache = this._cache.slice().reverse()
   }
-  return this.update(ptrs)
+  return result
 }
 
 /** remove any duplicate matches */

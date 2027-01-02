@@ -16,19 +16,11 @@ const addSentence = function (res, n) {
   return res
 }
 
-const handleStart = function (terms, regs, n, attempt) {
-  let res = attempt(terms, regs, 0, terms.length)
-  if (res) {
-    res = addSentence(res, n)
-    return res //getGroup([res], group)
-  }
-  return null
-}
-
 // ok, here we go.
 const runMatch = function (docs, todo, cache) {
   cache ||= []
-  const { regs, group, justOne, checkFirst } = todo
+  const { regs, justOne, checkFirst } = todo
+  const group = typeof todo.group === 'number' ? String(todo.group) : todo.group
   let results = []
   if (!regs || regs.length === 0) {
     return { ptrs: [], byGroup: Object.create(null) }
@@ -41,6 +33,19 @@ const runMatch = function (docs, todo, cache) {
   if (minLength === undefined) {
     minLength = getMinLength(regs)
   }
+  // ensure any end-match ($) goes to the last term
+  // check it right away, so that .has() and .matchOne() don't stop at the wrong one
+  const isEnd = regs[regs.length - 1].end === true
+  const tryMatch = function (terms, i, n) {
+    const res = attempt(terms, regs, i, terms.length, i)
+    if (!res || (isEnd && res.pointer[2] !== terms.length)) {
+      return null
+    }
+    return addSentence(res, n)
+  }
+  // with a group, a match without it isn't a result
+  const isResult = res => !group || Object.hasOwn(res.groups, group)
+
   docs: for (let n = 0; n < docs.length; n += 1) {
     const terms = docs[n]
     // let index = terms[0].index || []
@@ -50,9 +55,12 @@ const runMatch = function (docs, todo, cache) {
     }
     // ^start regs only run once, per phrase
     if (regs[0].start === true) {
-      const foundStart = handleStart(terms, regs, n, attempt)
+      const foundStart = tryMatch(terms, 0, n)
       if (foundStart) {
         results.push(foundStart)
+        if (justOne === true && isResult(foundStart)) {
+          break
+        }
       }
       continue
     }
@@ -66,14 +74,12 @@ const runMatch = function (docs, todo, cache) {
       if (checkFirst && !matchTerm(terms[i], regs[0], i, terms.length)) {
         continue
       }
-      let res = attempt(terms, regs, i, terms.length, i)
+      const res = tryMatch(terms, i, n)
       // did we find a result?
       if (res) {
-        // res = addSentence(res, index[0])
-        res = addSentence(res, n)
         results.push(res)
         // should we stop here?
-        if (justOne === true) {
+        if (justOne === true && isResult(res)) {
           break docs
         }
         // skip ahead, over these results
@@ -83,13 +89,6 @@ const runMatch = function (docs, todo, cache) {
         }
       }
     }
-  }
-  // ensure any end-results ($) match until the last term
-  if (regs[regs.length - 1].end === true) {
-    results = results.filter(res => {
-      const n = res.pointer[0]
-      return docs[n].length === res.pointer[2]
-    })
   }
   if (todo.notIf) {
     results = notIf(results, todo.notIf, docs)

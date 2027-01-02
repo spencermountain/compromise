@@ -14,6 +14,6 @@ export default [
   'thee',
   'il',
   'elle',
-  'yours',
+  // yours is a possessive pronoun, in src/2-two/preTagger/model/lexicon/misc.js
   // `'em`,
 ]

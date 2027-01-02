@@ -12,7 +12,13 @@ const secondPass = function (sentences, world) {
   const local = localCorrections(sentences)
   const found = methods.one.bulkMatch(sentences, secondNet, methods)
   methods.one.bulkTagger(found, sentences, world)
-  local.forEach(([terms, tag, reason]) => methods.one.setTag(terms, tag, world, null, `[post-local] ${reason}`))
+  local.forEach(([terms, tag, reason, unTag]) => {
+    if (unTag) {
+      methods.one.unTag(terms, unTag, world.model.one.tagSet, `[post-local] ${reason}`)
+      return
+    }
+    methods.one.setTag(terms, tag, world, null, `[post-local] ${reason}`)
+  })
 }
 
 // Compiled tag-only passes avoid building match-result Views that are discarded.

@@ -8,6 +8,8 @@ import {
 const NNP = 'NNP'
 const VB = 'VB'
 const MD = 'MD'
+// her book, my book: possessive determiners, against it was her / the book is hers
+const possessiveDeterminers = new Set(['my', 'your', 'his', 'her', 'its', 'our', 'their', 'thy'])
 
 const mapping = {
   // adverbs
@@ -63,8 +65,11 @@ const toPenn = function (term) {
   if (term.tags.has(Prop) && term.tags.has(Plur)) {
     return 'NNPS'
   }
-  if (term.tags.has(Poss) && term.tags.has(Pron)) {
+  if (term.tags.has(Poss) && !term.tags.has(Pron) && possessiveDeterminers.has(term.normal)) {
     return 'PRP$'
+  }
+  if (term.tags.has(Pron)) {
+    return 'PRP'
   }
   if (term.normal === 'there') {
     return 'EX'

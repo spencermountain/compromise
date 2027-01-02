@@ -58,7 +58,8 @@ const misc = {
   am: [Cop, Pres],
   were: [Cop, Past],
 
-  // possessive pronouns
+  // possessive pronouns. her/his/their/your also determine a following noun
+  // phrase; that use is settled in postTagger/compute/local-corrections.js
   her: prp,
   his: prp,
   hers: prp,
@@ -66,6 +67,7 @@ const misc = {
   their: prp,
   theirs: prp,
   your: prp,
+  yours: prp,
 
   // misc
   vs: [Conj, Abbr],

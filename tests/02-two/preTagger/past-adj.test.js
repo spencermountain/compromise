@@ -49,7 +49,7 @@ const arr = [
   // === PastTense ===
   [`quickly detailed`, '. #PastTense'],
   [`closed it`, `#PastTense .`],
-  [`cramped his style`, `#PastTense #Pronoun #Noun`],
+  [`cramped his style`, `#PastTense #Possessive #Noun`],
   [`he detailed`, '. #PastTense'],
   ['jack cheered', '#Person #PastTense'],
   ['jack guarded', '#Person #PastTense'],

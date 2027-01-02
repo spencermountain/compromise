@@ -103,7 +103,7 @@ test('inline verb negate:', function (t) {
     [`he would have been walked`, `he would not have been walked`],
     [`he is going to walk`, `he is not going to walk`],
     [`he did walk`, `he did not walk`],
-    [`he used to walk`, `he did not used to walk`],
+    [`he used to walk`, `he did not use to walk`],
     [`we do walk`, `we do not walk`],
     [`he does walk`, `he does not walk`],
     [`he could have walked`, `he could not have walked`],
